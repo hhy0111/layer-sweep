@@ -1,0 +1,16 @@
+{
+  "steps": [
+    { "buttons": ["left_mouse_button"], "mouse_x": 742, "mouse_y": 451, "frames": 2 },
+    { "buttons": [], "frames": 30 },
+    { "buttons": ["left_mouse_button"], "mouse_x": 640, "mouse_y": 294, "frames": 2 },
+    { "buttons": [], "frames": 10 },
+    { "buttons": ["left_mouse_button"], "mouse_x": 720, "mouse_y": 251, "frames": 2 },
+    { "buttons": [], "frames": 10 },
+    { "buttons": ["left_mouse_button"], "mouse_x": 726, "mouse_y": 366, "frames": 2 },
+    { "buttons": [], "frames": 10 },
+    { "buttons": ["left_mouse_button"], "mouse_x": 556, "mouse_y": 276, "frames": 2 },
+    { "buttons": [], "frames": 10 },
+    { "buttons": ["left_mouse_button"], "mouse_x": 628, "mouse_y": 435, "frames": 2 },
+    { "buttons": [], "frames": 20 }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "id": "stage-018",
+  "name": "Divider Parcel",
+  "theme": "Travel Split Return",
+  "description": "Work around the divider, free the card stack, and unlock the travel jar.",
+  "moves": 8,
+  "targetCoins": 50,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "tags",
+    "box",
+    "cable",
+    "scissors",
+    "pouch",
+    "buttoncard",
+    "notebook",
+    "keyring",
+    "jar"
+  ],
+  "objects": [
+    {
+      "id": "acorn",
+      "label": "Acorn Charm",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 170,
+      "y": 332,
+      "width": 82,
+      "height": 82,
+      "layer": 0,
+      "palette": "moss",
+      "hiddenBy": [
+        "tags"
+      ],
+      "rewardCoins": 10
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 206,
+      "height": 244,
+      "layer": 1,
+      "palette": "glass",
+      "goal": true,
+      "lockedBy": [
+        "keyring",
+        "notebook"
+      ]
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 320,
+      "y": 706,
+      "width": 150,
+      "height": 96,
+      "layer": 1,
+      "palette": "brass",
+      "goal": true,
+      "hiddenBy": [
+        "pouch"
+      ]
+    },
+    {
+      "id": "pouch",
+      "label": "Coin Pouch",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 222,
+      "height": 188,
+      "layer": 2,
+      "palette": "coral",
+      "goal": true,
+      "lockedBy": [
+        "cable",
+        "scissors"
+      ]
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 248,
+      "height": 188,
+      "layer": 2,
+      "palette": "navy",
+      "goal": true,
+      "hiddenBy": [
+        "buttoncard"
+      ]
+    },
+    {
+      "id": "divider",
+      "label": "Divider",
+      "type": "obstacle",
+      "shape": "sheet",
+      "x": 320,
+      "y": 504,
+      "width": 108,
+      "height": 360,
+      "layer": 3,
+      "palette": "kraft",
+      "removable": false
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "normal",
+      "shape": "sheet",
+      "x": 170,
+      "y": 332,
+      "width": 166,
+      "height": 120,
+      "layer": 4,
+      "palette": "cream",
+      "goal": true
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 184,
+      "height": 144,
+      "layer": 4,
+      "palette": "olive",
+      "goal": true
+    },
+    {
+      "id": "buttoncard",
+      "label": "Button Card",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 500,
+      "y": 332,
+      "width": 170,
+      "height": 136,
+      "layer": 5,
+      "palette": "sage",
+      "goal": true,
+      "hiddenBy": [
+        "box"
+      ]
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 170,
+      "y": 548,
+      "width": 176,
+      "height": 116,
+      "layer": 6,
+      "palette": "white",
+      "goal": true,
+      "linkedGroup": "divider-parcel"
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 500,
+      "y": 548,
+      "width": 126,
+      "height": 118,
+      "layer": 7,
+      "palette": "metal",
+      "goal": true,
+      "linkedGroup": "divider-parcel"
+    }
+  ]
+}

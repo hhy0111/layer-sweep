@@ -1,0 +1,194 @@
+{
+  "id": "stage-024",
+  "name": "Pocket Lattice",
+  "theme": "Desk Bank Return",
+  "description": "Run the notebook stack, crack the wash pair, and clear the banked jar.",
+  "moves": 9,
+  "targetCoins": 62,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "tags",
+    "notebook",
+    "box",
+    "buttoncard",
+    "cable",
+    "soap",
+    "cup",
+    "pouch",
+    "keyring",
+    "jar"
+  ],
+  "objects": [
+    {
+      "id": "shell",
+      "label": "Shell Button",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 170,
+      "y": 548,
+      "width": 74,
+      "height": 74,
+      "layer": 0,
+      "palette": "cream",
+      "hiddenBy": [
+        "cable"
+      ],
+      "rewardCoins": 10
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 206,
+      "height": 244,
+      "layer": 1,
+      "palette": "glass",
+      "goal": true,
+      "lockedBy": [
+        "keyring",
+        "cable"
+      ]
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 320,
+      "y": 706,
+      "width": 150,
+      "height": 96,
+      "layer": 1,
+      "palette": "brass",
+      "goal": true,
+      "hiddenBy": [
+        "pouch"
+      ]
+    },
+    {
+      "id": "pouch",
+      "label": "Coin Pouch",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 222,
+      "height": 188,
+      "layer": 2,
+      "palette": "coral",
+      "goal": true,
+      "lockedBy": [
+        "soap",
+        "cup"
+      ]
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 170,
+      "y": 548,
+      "width": 176,
+      "height": 116,
+      "layer": 2,
+      "palette": "white",
+      "goal": true,
+      "hiddenBy": [
+        "buttoncard"
+      ]
+    },
+    {
+      "id": "buttoncard",
+      "label": "Button Card",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 500,
+      "y": 332,
+      "width": 170,
+      "height": 136,
+      "layer": 3,
+      "palette": "sage",
+      "goal": true,
+      "hiddenBy": [
+        "box"
+      ]
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "normal",
+      "shape": "sheet",
+      "x": 170,
+      "y": 332,
+      "width": 166,
+      "height": 120,
+      "layer": 4,
+      "palette": "cream",
+      "goal": true
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 248,
+      "height": 188,
+      "layer": 4,
+      "palette": "navy",
+      "goal": true
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 184,
+      "height": 144,
+      "layer": 5,
+      "palette": "olive",
+      "goal": true,
+      "hiddenBy": [
+        "notebook"
+      ]
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 178,
+      "height": 214,
+      "layer": 6,
+      "palette": "sage",
+      "goal": true,
+      "linkedGroup": "pocket-lattice"
+    },
+    {
+      "id": "cup",
+      "label": "Measuring Cup",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 548,
+      "width": 196,
+      "height": 160,
+      "layer": 7,
+      "palette": "glass",
+      "goal": true,
+      "linkedGroup": "pocket-lattice"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "stage-007",
+  "name": "Tea Stack",
+  "theme": "Tea Corner",
+  "description": "Clear the tea tray in order to uncover the hidden bowl and spoon.",
+  "moves": 8,
+  "targetCoins": 28,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "mug",
+    "tin",
+    "plate",
+    "napkin",
+    "spoon",
+    "bowl"
+  ],
+  "objects": [
+    {
+      "id": "note",
+      "label": "Folded Note",
+      "type": "collectible",
+      "shape": "sheet",
+      "x": 500,
+      "y": 282,
+      "width": 120,
+      "height": 92,
+      "layer": 0,
+      "palette": "cream",
+      "hiddenBy": [
+        "tin"
+      ],
+      "rewardCoins": 8
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "type": "hidden",
+      "shape": "circle",
+      "x": 320,
+      "y": 692,
+      "width": 208,
+      "height": 208,
+      "layer": 1,
+      "palette": "coral",
+      "goal": true,
+      "hiddenBy": [
+        "plate",
+        "napkin"
+      ]
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 494,
+      "y": 510,
+      "width": 72,
+      "height": 216,
+      "layer": 1,
+      "palette": "wood",
+      "goal": true,
+      "hiddenBy": [
+        "tin"
+      ]
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 176,
+      "y": 338,
+      "width": 174,
+      "height": 174,
+      "layer": 2,
+      "palette": "sky",
+      "goal": true
+    },
+    {
+      "id": "tin",
+      "label": "Tea Tin",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 282,
+      "width": 172,
+      "height": 150,
+      "layer": 3,
+      "palette": "tin",
+      "goal": true
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "normal",
+      "shape": "circle",
+      "x": 320,
+      "y": 692,
+      "width": 236,
+      "height": 236,
+      "layer": 4,
+      "palette": "ivory",
+      "goal": true
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "normal",
+      "shape": "sheet",
+      "x": 318,
+      "y": 686,
+      "width": 220,
+      "height": 154,
+      "layer": 5,
+      "palette": "sage",
+      "goal": true
+    }
+  ]
+}

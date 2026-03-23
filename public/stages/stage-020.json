@@ -1,0 +1,225 @@
+{
+  "id": "stage-020",
+  "name": "Grand Circuit",
+  "theme": "Final Drawer Return",
+  "description": "Finish the new set with a reveal stack, a linked pair, and a double-lock finale.",
+  "moves": 10,
+  "targetCoins": 54,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "notebook",
+    "box",
+    "mug",
+    "plate",
+    "soap",
+    "cup",
+    "cable",
+    "buttoncard",
+    "pouch",
+    "keyring",
+    "jar"
+  ],
+  "objects": [
+    {
+      "id": "acorn",
+      "label": "Acorn Charm",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 170,
+      "y": 548,
+      "width": 82,
+      "height": 82,
+      "layer": 0,
+      "palette": "moss",
+      "hiddenBy": [
+        "cable"
+      ],
+      "rewardCoins": 10
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 206,
+      "height": 244,
+      "layer": 1,
+      "palette": "glass",
+      "goal": true,
+      "lockedBy": [
+        "keyring",
+        "buttoncard"
+      ]
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 320,
+      "y": 706,
+      "width": 150,
+      "height": 96,
+      "layer": 1,
+      "palette": "brass",
+      "goal": true,
+      "hiddenBy": [
+        "pouch"
+      ]
+    },
+    {
+      "id": "pouch",
+      "label": "Coin Pouch",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 222,
+      "height": 188,
+      "layer": 2,
+      "palette": "coral",
+      "goal": true,
+      "lockedBy": [
+        "soap",
+        "cup"
+      ]
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 170,
+      "y": 548,
+      "width": 176,
+      "height": 116,
+      "layer": 2,
+      "palette": "white",
+      "goal": true,
+      "hiddenBy": [
+        "soap",
+        "cup"
+      ]
+    },
+    {
+      "id": "buttoncard",
+      "label": "Button Card",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 500,
+      "y": 332,
+      "width": 170,
+      "height": 136,
+      "layer": 2,
+      "palette": "sage",
+      "goal": true,
+      "hiddenBy": [
+        "box"
+      ]
+    },
+    {
+      "id": "divider",
+      "label": "Divider",
+      "type": "obstacle",
+      "shape": "sheet",
+      "x": 320,
+      "y": 504,
+      "width": 108,
+      "height": 360,
+      "layer": 3,
+      "palette": "kraft",
+      "removable": false
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "hidden",
+      "shape": "circle",
+      "x": 170,
+      "y": 706,
+      "width": 236,
+      "height": 236,
+      "layer": 3,
+      "palette": "ivory",
+      "goal": true,
+      "hiddenBy": [
+        "mug"
+      ]
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 248,
+      "height": 188,
+      "layer": 4,
+      "palette": "navy",
+      "goal": true
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 184,
+      "height": 144,
+      "layer": 5,
+      "palette": "olive",
+      "goal": true,
+      "hiddenBy": [
+        "notebook"
+      ]
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 174,
+      "height": 174,
+      "layer": 6,
+      "palette": "sky",
+      "goal": true
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 178,
+      "height": 214,
+      "layer": 6,
+      "palette": "sage",
+      "goal": true,
+      "linkedGroup": "grand-circuit"
+    },
+    {
+      "id": "cup",
+      "label": "Measuring Cup",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 548,
+      "width": 196,
+      "height": 160,
+      "layer": 7,
+      "palette": "glass",
+      "goal": true,
+      "linkedGroup": "grand-circuit"
+    }
+  ]
+}

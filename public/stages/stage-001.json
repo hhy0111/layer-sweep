@@ -1,0 +1,81 @@
+{
+  "id": "stage-001",
+  "name": "Counter Warmup",
+  "theme": "Kitchen Morning",
+  "description": "Clear the visible clutter and reveal the hidden bowl.",
+  "moves": 8,
+  "targetCoins": 14,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": ["mug", "plate", "napkin", "spoon", "bowl"],
+  "objects": [
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "type": "hidden",
+      "shape": "circle",
+      "x": 304,
+      "y": 346,
+      "width": 202,
+      "height": 202,
+      "layer": 1,
+      "palette": "coral",
+      "goal": true,
+      "hiddenBy": ["plate"]
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "normal",
+      "shape": "circle",
+      "x": 302,
+      "y": 340,
+      "width": 232,
+      "height": 232,
+      "layer": 2,
+      "palette": "ivory",
+      "goal": true
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "normal",
+      "shape": "sheet",
+      "x": 184,
+      "y": 302,
+      "width": 212,
+      "height": 154,
+      "layer": 3,
+      "palette": "sage",
+      "goal": true
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 438,
+      "y": 492,
+      "width": 72,
+      "height": 224,
+      "layer": 4,
+      "palette": "wood",
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 432,
+      "y": 248,
+      "width": 172,
+      "height": 172,
+      "layer": 5,
+      "palette": "sky",
+      "goal": true
+    }
+  ]
+}

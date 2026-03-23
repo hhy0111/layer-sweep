@@ -1,0 +1,123 @@
+{
+  "id": "stage-009",
+  "name": "Pocket Sort",
+  "theme": "Wash Shelf",
+  "description": "Reveal the keyring with a dual-cover clear and finish the locked jar.",
+  "moves": 8,
+  "targetCoins": 30,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "soap",
+    "sponge",
+    "cup",
+    "mug",
+    "keyring",
+    "jar"
+  ],
+  "objects": [
+    {
+      "id": "marble",
+      "label": "Marble",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 500,
+      "y": 292,
+      "width": 68,
+      "height": 68,
+      "layer": 0,
+      "palette": "sky",
+      "hiddenBy": [
+        "cup"
+      ],
+      "rewardCoins": 8
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 210,
+      "height": 246,
+      "layer": 1,
+      "palette": "glass",
+      "goal": true,
+      "lockedBy": [
+        "keyring"
+      ]
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 168,
+      "y": 706,
+      "width": 174,
+      "height": 174,
+      "layer": 2,
+      "palette": "sky",
+      "goal": true
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 322,
+      "y": 528,
+      "width": 150,
+      "height": 96,
+      "layer": 2,
+      "palette": "brass",
+      "goal": true,
+      "hiddenBy": [
+        "soap",
+        "sponge"
+      ]
+    },
+    {
+      "id": "sponge",
+      "label": "Sponge",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 172,
+      "y": 338,
+      "width": 186,
+      "height": 118,
+      "layer": 3,
+      "palette": "teal",
+      "goal": true
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 322,
+      "y": 524,
+      "width": 178,
+      "height": 214,
+      "layer": 4,
+      "palette": "sage",
+      "goal": true
+    },
+    {
+      "id": "cup",
+      "label": "Measuring Cup",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 296,
+      "width": 196,
+      "height": 160,
+      "layer": 5,
+      "palette": "glass",
+      "goal": true
+    }
+  ]
+}

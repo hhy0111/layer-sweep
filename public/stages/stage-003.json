@@ -1,0 +1,109 @@
+{
+  "id": "stage-003",
+  "name": "Desk Tangle",
+  "theme": "Study Nook",
+  "description": "Work around the divider and clear the linked desk pair in time.",
+  "moves": 8,
+  "targetCoins": 20,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": ["notebook", "tags", "box", "cable", "scissors"],
+  "objects": [
+    {
+      "id": "acorn",
+      "label": "Acorn Charm",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 296,
+      "y": 558,
+      "width": 82,
+      "height": 82,
+      "layer": 0,
+      "palette": "moss",
+      "hiddenBy": ["notebook"],
+      "rewardCoins": 10
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 298,
+      "y": 554,
+      "width": 262,
+      "height": 198,
+      "layer": 1,
+      "palette": "navy",
+      "goal": true
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 270,
+      "width": 182,
+      "height": 140,
+      "layer": 2,
+      "palette": "olive",
+      "goal": true
+    },
+    {
+      "id": "divider",
+      "label": "Divider",
+      "type": "obstacle",
+      "shape": "sheet",
+      "x": 320,
+      "y": 302,
+      "width": 104,
+      "height": 324,
+      "layer": 3,
+      "palette": "kraft",
+      "removable": false
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "normal",
+      "shape": "sheet",
+      "x": 462,
+      "y": 226,
+      "width": 154,
+      "height": 112,
+      "layer": 4,
+      "palette": "cream",
+      "goal": true
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 478,
+      "y": 580,
+      "width": 124,
+      "height": 116,
+      "layer": 5,
+      "palette": "metal",
+      "goal": true,
+      "linkedGroup": "desk-pair"
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 472,
+      "y": 430,
+      "width": 168,
+      "height": 112,
+      "layer": 6,
+      "palette": "white",
+      "goal": true,
+      "linkedGroup": "desk-pair"
+    }
+  ]
+}

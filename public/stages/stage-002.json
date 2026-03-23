@@ -1,0 +1,82 @@
+{
+  "id": "stage-002",
+  "name": "Pantry Latch",
+  "theme": "Soft Pantry",
+  "description": "Grab the keyring, unlock the jar, and scoop the hidden bonus.",
+  "moves": 9,
+  "targetCoins": 18,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": ["tin", "keyring", "jar", "sponge"],
+  "objects": [
+    {
+      "id": "note",
+      "label": "Bonus Note",
+      "type": "collectible",
+      "shape": "sheet",
+      "x": 330,
+      "y": 344,
+      "width": 128,
+      "height": 96,
+      "layer": 0,
+      "palette": "cream",
+      "hiddenBy": ["jar"],
+      "rewardCoins": 8
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 332,
+      "y": 346,
+      "width": 214,
+      "height": 250,
+      "layer": 1,
+      "palette": "glass",
+      "goal": true,
+      "lockedBy": ["keyring"]
+    },
+    {
+      "id": "tin",
+      "label": "Tin",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 156,
+      "y": 248,
+      "width": 176,
+      "height": 156,
+      "layer": 3,
+      "palette": "tin",
+      "goal": true
+    },
+    {
+      "id": "sponge",
+      "label": "Sponge",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 470,
+      "y": 476,
+      "width": 184,
+      "height": 118,
+      "layer": 4,
+      "palette": "teal",
+      "goal": true
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 462,
+      "y": 226,
+      "width": 156,
+      "height": 96,
+      "layer": 5,
+      "palette": "brass",
+      "goal": true
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+﻿Original prompt: 이제 이미지를 만들면 전달해줄테니 너는 개발 시작해줘
+
+## 2026-03-19
+
+- Starting a new TypeScript + Vite + PixiJS puzzle game project from the design brief in `agent.md`.
+- Initial MVP target: one playable layer-based organizing puzzle loop with stage JSON, move limit, clickable layered objects, win/lose flow, menu, stage progression, debug overlay, `render_game_to_text`, and `advanceTime`.
+- Art pipeline is pending user-provided images, so the first build will use procedural placeholder visuals designed to be swapped later.
+- Implemented a playable MVP with Vite + TypeScript + PixiJS, stage JSON loading, menu, HUD, result overlay, restart/continue flow, debug overlay, `render_game_to_text`, and deterministic `advanceTime` stepping.
+- Added three test stages covering hidden reveal, locked object gating, linked removals, and a static obstacle.
+- Verified `npx tsc --noEmit` passes and `npm run build` passes.
+- Playwright validation completed through the required client script against the dev server:
+  - Stage 1 clear path succeeded with no console errors.
+  - Stage 2 lock interaction and clear path succeeded with no console errors.
+  - Stage 3 obstacle and linked-pair clear path succeeded with no console errors.
+- Current art is procedural placeholder rendering intended to be swapped with generated assets when the user provides them.
+- Remaining next-step candidates: swap placeholder object visuals for imported sprites, add stage-select persistence, add richer win feedback, and tune bundle size if needed.
+- Imported and validated 35 generated PNG assets from `image/`; all files are 1024x1024, but most arrived without real transparency so they were preprocessed before wiring into gameplay.
+- Reworked `scripts/process_image_imports.py` to use a GrabCut-based background removal pass with bbox/report regeneration and automatic `src/game/data/assetManifest.ts` output.
+- Updated runtime art usage so current gameplay objects, lock/link overlays, and core collectible art load from processed PNGs; the charging cable prompt produced a mismatched duplicate scissors image, so `cable` still intentionally falls back to placeholder rendering.
+- Adjusted sprite presentation in `src/game/ObjectEntity.ts` so imported art uses a compact oval shadow instead of the old shape-sized panel shadow.
+- Re-verified visuals and interactions after the art pass:
+  - Manual browser captures confirm stage 1, 2, and 3 now render imported object art cleanly.
+  - Stage 2 clear path still succeeds and reaches the result overlay.
+  - Stage 3 clear path still succeeds and reaches the result overlay.
+- Remaining art follow-up: provide a correct cable asset (and optionally a proper tape dispenser image) if those placeholders should also be replaced.
+- Added the new user-supplied cable image as `obj_charging_cable_soft_loop.png` and mapped `cable` to the real sprite instead of the placeholder fallback.
+- Verified the new cable asset content is correct and sized 1024x1024, but like the other generated art it arrived as RGB without transparency, so it was background-removed before import.
+- Updated the import pipeline script so one optional newest extra PNG can be processed as the cable asset on future reruns.
+- Rechecked stage 3 with the Playwright client; the cable now renders as imported art in the desk puzzle and state output still reports the expected clickable object set.
+- Added the new user-supplied tape dispenser image as `obj_tape_dispenser_soft_sage.png` and validated that the content matches the intended desk tool.
+- The new tape image arrived as RGB without transparency, so it was background-removed and added to the imported asset manifest/report like the other generated art.
+- Expanded the import pipeline to support both optional extra assets (`cable` and `tape`) on future reruns instead of only one latest extra file.
+- Rebuilt the generated asset manifest and confirmed the project still type-checks, builds, and loads in-browser after the tape asset was added.
+- Created `music-prompt-pack.md` with standalone prompt blocks for menu BGM, gameplay BGM, pressure loop, clear/fail cues, and short reward/hint/continue stings so audio generation can follow the same asset handoff flow as the image pipeline.
+- Added persistent stage progression with `localStorage` via `src/game/ProgressManager.ts`.
+- Menu cards now show locked/unlocked/completed state, best coin record, best moves-left record, and a recommended next stage.
+- Clearing a stage now unlocks the next stage, updates saved best results, and exposes the next stage immediately through the result screen and saved menu state.
+- `render_game_to_text` now includes progression fields (`unlockedStageCount`, `completedStageIds`, `lastPlayedStageIndex`) so automated debugging can verify saved progression.
+- Verified progression flow with the Playwright client and manual browser checks:
+  - Stage 1 clear now reaches a result screen that reports the next stage unlock.
+  - Reloading the game restores the unlocked stage and completed-stage menu presentation.
+- Fixed menu text separators to ASCII (`|`) so the current font does not render broken glyphs.
+- Integrated user-provided audio from `sound/` through `src/game/data/audioManifest.ts` and `src/game/AudioManager.ts`, using bundled Vite asset URLs instead of direct root-path fetches.
+- Added menu/gameplay/danger/result/continue audio routing, first-gesture activation handling, a persistent audio enabled toggle, and debug exposure through `window.render_audio_debug`.
+- Updated controls and HUD so audio can be toggled from both keyboard (`S`) and the on-canvas `Audio On/Off` button; the enabled state now persists across reloads.
+- Re-verified audio behavior with browser automation:
+  - Menu starts in a gesture-locked idle state with the menu loop queued.
+  - Entering a stage activates the correct gameplay loop.
+  - Toggling audio off clears the active loop and updates the HUD button label.
+  - Reloading preserves the disabled state.
+- Added `stage-004` (`Supply Drawer`) plus new asset wiring for `tape`, `pencilcase`, `pouch`, `buttoncard`, and `shell` so the newly generated tape dispenser art is used in actual gameplay.
+- Verified new stage flow in-browser:
+  - Stage 4 opens from the menu once unlocked.
+  - Removing `tags` reveals `keyring`.
+  - `pouch` stays locked until both `keyring` and `buttoncard` are cleared.
+  - Clearing `tape` removes the linked `pencilcase` pair in one move.
+  - Stage 4 clears successfully and exposes the bonus `shell` collectible afterward.
+- Re-verified `npx tsc --noEmit` and `npm run build` after the audio and stage-4 pass.
+- Current follow-up candidate: trim production bundle size, since shipping multiple MP3s pushes the main build to a Vite chunk-size warning even though the build succeeds.
+- Added `stage-005` (`Rinse Rack`) plus asset wiring for `soap`, `cup`, `leaf`, and `marble` so more of the generated art now appears in live gameplay instead of sitting unused.
+- New stage 5 loop combines visible goals, a linked wash pair, a hidden key reveal, a locked jar finish, and optional collectible pickups that exactly consume the stage move budget when fully optimized.
+- Verified new stage 5 flow in-browser:
+  - Stage 5 opens from the menu when progression is unlocked.
+  - Removing `mug` reveals the `leaf` collectible.
+  - Removing the linked `soap` / `cup` pair reveals both `keyring` and `marble`.
+  - `jar` stays locked until `keyring` is removed.
+  - The full clear path succeeds and ends with `resultClear` audio on stage 5.
+- Re-ran a stage-1 regression capture after the stage-5 content pass; core menu-to-clear flow still works with the expanded 5-stage menu.
+- Re-verified `npx tsc --noEmit` and `npm run build` after the stage-5 pass.
+- Remaining follow-up candidates: add stage 6 with another new mechanic combination, or reduce JS chunk size to eliminate the current Vite >500 kB warning.
+- Expanded the stage roster from 5 to 10 total boards by adding `stage-006` through `stage-010` in `public/stages/` and extending `src/game/data/stageManifest.ts` accordingly.
+- Added menu pagination in `src/game/UIManager.ts` so the stage-select screen now shows 5 cards per page with `Prev` / `Next`, and it opens directly to the page containing the recommended stage.
+- Added extra asset wiring for `soap`, `cup`, `leaf`, and `marble` so those generated images can be used in later stages.
+- New stage coverage:
+  - `stage-006` Packing Pair: reveal + lock + linked pair.
+  - `stage-007` Tea Stack: multi-hidden reveal order.
+  - `stage-008` Divider Draft: obstacle + linked pair + lock.
+  - `stage-009` Pocket Sort: dual-cover hidden reveal + lock.
+  - `stage-010` Final Shelf: obstacle + linked pair + reveal + double-lock finale.
+- Verification completed after the 10-stage pass:
+  - Official Playwright client regression rerun succeeded against stage 1 with the updated menu-card click coordinate.
+  - Menu pagination visually shows a 10-stage roster over 2 pages.
+  - Manual browser automation opened and cleared every new board from `stage-006` to `stage-010` through the actual menu flow.
+  - Clear-state captures exist for each new board under `output/web-game/stage6-10-batch/`.
+  - `npx tsc --noEmit` passes.
+  - `npm run build` passes.
+- Current follow-up candidates: add stage 11+ content, add a page-jump indicator for long stage lists, or reduce JS/audio bundle weight to remove the Vite >500 kB warning.
+## 2026-03-20
+
+- Added first-pass meta progression in src/game/ProgressManager.ts with persistent banked coins, saved hint charges, collectible keepsake tracking, and a 7-day daily reward table backed by the existing localStorage save blob.
+- Extended runtime/state contracts in src/game/core/types.ts and board resolution in src/game/LayerBoardManager.ts so collectible removals are surfaced to progression storage and render_game_to_text now reports meta fields (totalCoins, hintCharges, collectionCount, daily reward status).
+- Updated src/game/GameManager.ts to wire the new meta loop into actual play: daily reward claiming from menu, hint spending before ad fallback, collectible persistence on pickup, bank total in clear results, and richer debug/meta text.
+- Updated src/game/UIManager.ts so the menu now shows wallet / hint / keepsake counts, daily reward streak plus button, and the in-stage hint button reflects saved hint inventory.
+- Added scripts/verify_meta_flow.mjs to seed save data and automate the full browser validation path for meta persistence: claim daily reward, spend one hint, collect the leaf keepsake in stage 5, return to menu, reload, and clear stage 1 to confirm banked coin carryover.
+- Visual follow-up after the first meta pass: the menu Audio On button overlapped the title, so UIButton now supports repositioning and the audio button shifts to the upper-right in menu mode while keeping the previous HUD position during gameplay.
+- Verification completed for the meta pass:
+  - npx tsc --noEmit passes.
+  - Official Playwright client regression rerun succeeds for the stage-1 clear path with no console errors under output/web-game/stage1-clear-meta-regression-3/.
+  - Custom browser automation passes under output/web-game/meta-flow-3/, confirming daily reward claim, hint persistence, keepsake persistence, reload persistence, and bank total growth from 20 to 30 after clearing stage 1.
+  - npm run build passes again; the existing Vite chunk-size warning remains because audio assets and the main JS bundle still exceed the default 500 kB warning threshold.
+- Current follow-up candidates: add stage 11+ content to make the new meta loop worthwhile, persist spendable meta currency for boosters/shop use, and split the main/audio bundle to reduce the current production warning.
+- Expanded the stage roster from 10 to 15 total boards by adding `stage-011` through `stage-015` in `public/stages/` and extending `src/game/data/stageManifest.ts` accordingly.
+- New stage coverage:
+  - `stage-011` Drying Relay: linked wash pair + single reveal + double-lock finish.
+  - `stage-012` Divider Bundle: divider obstacle + stacked reveal + linked pair + pouch lock.
+  - `stage-013` Tea Cascade: three-step reveal chain plus dual-cover key reveal and locked jar.
+  - `stage-014` Travel Pocket: divider obstacle + linked pair unlock + hidden keyring payout.
+  - `stage-015` Grand Tidy: stacked center reveal + linked wash pair + double-lock finale.
+- Added `scripts/verify_stage_batch_11_15.mjs` to seed late-game progress and automate menu-page-3 coverage for stages 11~15 through real browser play.
+- Updated `test-actions-stage1.json` so the official Playwright client still clicks the correct first stage card after the expanded 15-stage menu layout.
+- Verification completed after the 15-stage pass:
+  - `npx tsc --noEmit` passes.
+  - `npm run build` passes; the existing Vite chunk-size warning remains.
+  - Official Playwright client regression rerun succeeds for the stage-1 clear path under `output/web-game/stage1-clear-stage15-regression-3/`.
+  - Custom browser automation passes under `output/web-game/stage11-15-batch-4/`, opening and clearing every new board from `stage-011` to `stage-015` with no captured console errors.
+- Current follow-up candidates: add stage 16+ content, connect the new meta bank to a spendable shop/booster loop, or split audio / main bundles to reduce the remaining production warning.
+## 2026-03-21
+
+- Documented the AdMob preparation plan for Android only in `admob-setup.md`.
+- Locked the monetization scope to Android app registration only; iOS ad setup is not planned.
+- Recorded the full Android ad unit list to create up front:
+  - `rewarded_hint`
+  - `rewarded_continue`
+  - `rewarded_extra_moves`
+  - `rewarded_daily_bonus`
+  - `interstitial_stage_break`
+  - `app_open_launch`
+  - `banner_meta_menu`
+  - `native_offer_card`
+  - `rewarded_interstitial_transition`
+- Added an Android key handoff template to the doc so the real App ID and ad unit IDs can be dropped into the next integration pass without re-deciding naming.
+- Recorded the real Android AdMob identifiers in `admob-setup.md`:
+  - App ID: `ca-app-pub-4402708884038037~3332300646`
+  - `app_open_launch`: `ca-app-pub-4402708884038037/9402618072`
+  - `banner_meta_menu`: `ca-app-pub-4402708884038037/6429237270`
+  - `interstitial_stage_break`: `ca-app-pub-4402708884038037/3028781418`
+  - `native_offer_card`: `ca-app-pub-4402708884038037/7961543896`
+  - `rewarded_continue`: `ca-app-pub-4402708884038037/8277505563`
+  - `rewarded_daily_bonus`: `ca-app-pub-4402708884038037/7742318948`
+  - `rewarded_extra_moves`: `ca-app-pub-4402708884038037/4189819842`
+  - `rewarded_hint`: `ca-app-pub-4402708884038037/2238443922`
+  - `rewarded_interstitial_transition`: `ca-app-pub-4402708884038037/6648462224`
+- Applied all recorded ad units into the current game codebase with a provider-ready simulated `AdManager` and a checked-in Android ad manifest:
+  - `app_open_launch` fires once on boot.
+  - `banner_meta_menu` renders on the menu screen.
+  - `native_offer_card` renders on the menu screen as a sponsored offer card.
+  - `rewarded_daily_bonus` now gates the daily reward claim.
+  - `rewarded_hint` is used when hint stock is empty.
+  - `rewarded_continue` still powers the fail-state continue flow.
+  - `rewarded_extra_moves` now powers a new in-stage `Ad +2 Moves` button.
+  - `interstitial_stage_break` now fires before `Next` stage transitions after a clear.
+  - `rewarded_interstitial_transition` now powers a clear-result bonus button that grants bank coins and advances.
+- Added ad state debug exposure through `window.render_ad_debug()` and extended `render_game_to_text()` to include ad config/show-count state for verification.
+- Added small verification action payloads for the new ad flows:
+  - `test-actions-ads-menu.json`
+  - `test-actions-ads-clear.json`
+  - `test-actions-ads-transition.json`
+  - `test-actions-ads-next.json`
+- Verification after the ad integration pass:
+  - `npx tsc --noEmit` passes.
+  - `npm run build` passes.
+  - Playwright client menu capture confirms the banner/native menu placements render on screen under `output/web-game/ads-menu-4/`.
+  - Playwright client clear capture confirms the rewarded transition button renders on the clear result under `output/web-game/ads-clear/`.
+  - Playwright client transition run confirms daily reward, extra moves, and rewarded transition all increment ad show counts and land in `stage-002` under `output/web-game/ads-transition/`.
+  - Playwright client next-stage run confirms the stage-break interstitial increments and lands in `stage-002` under `output/web-game/ads-next/`.
+- Added the real Android AdMob integration pass on top of the web prototype:
+  - installed and pinned Capacitor 7 + `@capacitor-community/admob@7.2.0`
+  - added `capacitor.config.ts` and Android platform scaffolding
+  - wired the real AdMob App ID into `AndroidManifest.xml` and `strings.xml`
+  - added a custom Android plugin `LayerSweepAdsPlugin` for `app_open_launch` and `native_offer_card`
+  - switched `src/game/AdManager.ts` to use real Android SDK calls on Android and simulated behavior on the web
+  - added menu native overlay frame syncing from Pixi scene coordinates to the Android overlay
+- Android verification after the native integration pass:
+  - `npx tsc --noEmit` passes
+  - `npm run build` passes
+  - `npm run android:sync` passes
+  - `android\\gradlew.bat assembleDebug` passes
+  - debug APK output is available at `android\\app\\build\\outputs\\apk\\debug\\app-debug.apk`
+- Added the Android consent/testing follow-up pass:
+  - AdMob UMP consent is requested before ads initialize for use
+  - menu now has a `Privacy` button wired to `AdMob.showPrivacyOptionsForm()`
+  - Android ads are blocked until `canRequestAds` is true, and the menu falls back to consent messaging when ads cannot load yet
+  - debug hooks were added for testing config and consent reset:
+    - `window.render_ad_debug()`
+    - `window.show_ad_privacy_options()`
+    - `window.reset_admob_consent()`
+    - `window.set_admob_debug_config(...)`
+  - local debug config now supports:
+    - test mode on/off
+    - test device IDs
+    - UMP debug geography
+    - under-age-of-consent flag
+- Verification after the consent/testing pass:
+  - `npx tsc --noEmit` passes
+  - `npm run build` passes
+  - `npm run android:sync` passes
+  - `android\\gradlew.bat assembleDebug` passes
+- Added an Android emulator verification and packaging-fix pass:
+  - found that Capacitor Android was loading `https://localhost/` but not the built JS/CSS because Vite emitted absolute `/assets/...` URLs
+  - fixed this by setting `base: './'` in `vite.config.mjs`
+  - added boot-stage logging plus bootstrap error surfacing to make Android WebView startup failures visible
+  - confirmed the emulator now loads the bundled CSS/JS, imported assets, audio, and reaches the in-game menu
+  - confirmed the remaining Android ad blocker is now AdMob UMP publisher configuration, not app code
+- Emulator findings after the packaging fix:
+  - `AdMob.requestConsentInfo()` returns `Publisher misconfiguration`
+  - the plugin error says the app ID is present but publisher account configuration / privacy form setup is missing
+  - menu falls back to the consent-failed state and ads remain disabled until AdMob Privacy & messaging is configured
+- Added an Android native validator remediation pass:
+  - traced the menu native ad warning through WebView DevTools and identified the exact validator issue as `Advertiser assets outside native ad view`
+  - compacted `android/app/src/main/res/layout/native_offer_card.xml`
+  - changed `LayerSweepAdsPlugin.java` to clip the native offer host instead of letting children overflow
+  - rebuilt the Android app and re-ran emulator validation
+- Added a direct placement debug hook for future Android testing:
+  - `window.run_ad_placement_test('app_open_launch' | 'rewarded_hint' | 'rewarded_continue' | 'rewarded_extra_moves' | 'rewarded_daily_bonus' | 'interstitial_stage_break' | 'rewarded_interstitial_transition')`
+  - the hook goes through `GameManager.runAdPlacementTest()` so placement wiring can be exercised without depending on live game-state setup
+- Emulator results after the native validator fix:
+  - WebView DevTools now reports the native validator page with `violations=[]`
+  - the in-app validator dialog now shows `No implementation issues found`
+  - menu banner and menu native test ads both render in debug-bypass mode
+  - cold starts on this emulator are still slow enough to cause occasional temporary ANR dialogs before boot completes
+- Added Android ad lifecycle tracing and boot de-risking:
+  - `AdManager.getDebugState()` now includes `recentEvents` with banner / interstitial / rewarded / rewarded-interstitial / consent lifecycle entries
+  - Android AdMob listeners are registered for `loaded`, `failed_to_load`, `showed`, `dismissed`, `rewarded`, and `failed_to_show`
+  - `GameManager.init()` no longer waits on ad-session prep before first render; menu boot now comes up first and ads initialize in the background
+- Emulator + WebView DevTools verification on 2026-03-21:
+  - confirmed `app_open_launch` now times out cleanly instead of blocking startup
+  - confirmed `banner_meta_menu` can reach `loaded` and `impression`, though the emulator also intermittently hits DNS failures to `googleads.g.doubleclick.net`
+  - confirmed `native_offer_card` reaches `shown: loaded` with validator still clean
+  - confirmed `interstitial_stage_break` reaches `prepare_requested`, `prepare_resolved`, `loaded`, `show_requested`, and `showed`
+  - confirmed `rewarded_hint` reaches `prepare_requested`, `prepare_resolved`, and `loaded`, but then fails with `code=3` / `The ad can not be shown when app is not in foreground`
+  - `rewarded_interstitial_transition` is still inconclusive; this session did not capture a stable lifecycle for it
+- Added an in-app Android `Ads QA` menu path for test mode:
+  - menu now shows an `Ads QA` button when `admob_testing=1`
+  - the panel triggers each placement through real in-app taps instead of direct DevTools evaluation
+  - this was added specifically to reduce rewarded foreground false-negatives on the emulator
+- Follow-up emulator attempt after the `Ads QA` panel landed:
+  - build/sync/debug APK all passed again
+  - the emulator still surfaced Android `System UI isn't responding` / related blocking dialogs before a clean tap-driven rewarded run could complete
+  - result: the QA panel is implemented, but emulator stability is still the limiting factor for the remaining rewarded placements
+- Added more Android emulator QA hardening after the `Ads QA` panel:
+  - Android debug/emulator builds now auto-enable `admob_testing=1` unless explicitly forced off
+  - Android debug/emulator builds now allow Google demo ads to proceed when consent refresh fails for emulator-only reasons, not just `Publisher misconfiguration`
+  - `LayerSweepAdsPlugin` now exposes environment info plus a pending automation-placement bridge for adb-driven testing
+  - `GameApp` now polls for pending automation placements so cold-start adb intents can trigger real `runAdPlacementTest()` flows
+- Emulator validation progress after the new automation path:
+  - cold-start logcat confirms `pending automation placement rewarded_continue`
+  - cold-start logcat confirms `rewarded_continue` reaches `prepare_requested` against the Google demo rewarded unit
+  - full rewarded `showed` confirmation is still blocked by this AVD session repeatedly surfacing unrelated apps / ANR conditions
+  - temporarily disabled interfering emulator apps: `com.hhy0111.territoryconquestidle`, `io.prismsweep.game`, `com.godot.game`, `com.game004.territoryrush`
+- Moved the Android ad verification to a wiped Fold AVD and re-ran the remaining placements:
+  - launched a clean `Pixel_Fold_API_35` session on `emulator-5556`
+  - `rewarded_continue`, `rewarded_hint`, `rewarded_daily_bonus`, and `rewarded_interstitial_transition` now all reach `showed` plus reward resolution in logcat
+  - `rewarded_extra_moves` now also reaches reward resolution on the clean AVD
+  - clean-session menu verification still shows `banner_meta_menu` `loaded` / `impression` and `native_offer_card` `shown: loaded`
+  - remaining gap is no longer emulator focus chaos; it is production-side UMP / Privacy & messaging setup for the real app ID
+- Added a longer clean Fold AVD app-open automation capture:
+  - `adb shell am start -W -n com.layersweep.game/.MainActivity --es adPlacementTest app_open_launch`
+  - logcat now confirms `pending automation placement app_open_launch`
+  - UMP still returns `Publisher misconfiguration` for the real app ID
+  - after that failure, the debug demo app-open path still reaches `app_open.show_requested`
+  - the native plugin then settles `app_open_launch` with `not_shown timeout`, which matches the current 4-second timeout behavior in `LayerSweepAdsPlugin.showAppOpen()`
+- Tightened the app-open launch path so one boot session only attempts one `app_open_launch` request:
+  - `AdManager.showAppOpenLaunch()` now keeps a single in-flight promise and marks launch as attempted even when the ad does not show
+  - the debug overlay now reports app-open state as `shown` / `attempted` / `pending`
+  - after rebuild + reinstall, emulator logcat confirms the adb `app_open_launch` automation path now emits a single `app_open.show_requested` before the same `not_shown timeout` settle
+- Added UMP session-result caching so failed emulator consent checks do not re-run on every later placement call in the same app session:
+  - `prepareSession()` now returns immediately after the first success/failure result unless consent is explicitly reset
+  - after rebuild + reinstall, adb automation on the emulator now confirms `consent.request_failed=1`, `app_open.show_requested=1`, and `app_open.not_shown=1` for the `app_open_launch` boot test
+## 2026-03-23
+
+- Expanded the stage roster from 15 to 20 total boards by adding `stage-016` through `stage-020` in `public/stages/` and extending `src/game/data/stageManifest.ts` accordingly.
+- New stage coverage:
+  - `stage-016` Latch Circuit: stacked cover peel + linked unlock pair + pouch reveal + double-lock jar.
+  - `stage-017` Rinse Archive: reveal chain + linked wash pair + delayed cable/keyring jar finish.
+  - `stage-018` Divider Parcel: divider obstacle + linked unlock pair + stacked card reveal + double-lock jar.
+  - `stage-019` Tea Vault: ordered tea reveal stack + dual-cover key reveal + notebook/keyring jar lock.
+  - `stage-020` Grand Circuit: reveal stack + linked pair + delayed pouch/keyring route + double-lock finale.
+- Added `scripts/verify_stage_batch_16_20.mjs` to seed page-4 late-game progress and automate menu-page-4 coverage for stages 16~20 through real browser play.
+- Re-verified `npm run build`; production build still passes and still reports the existing Vite chunk-size warning driven by the main JS chunk and bundled audio assets.
+- Re-ran browser verification after the stage-16~20 content pass:
+  - official Playwright client regression still captures the stage-1 menu/result flow under `output/web-game/stage1-clear-stage20-regression-2/`
+  - custom browser automation now passes under `output/web-game/stage16-20-batch/`, opening and clearing every new board from `stage-016` to `stage-020` with `errors.json = []`
+- Visual cleanup after screenshot inspection:
+  - the disabled web-only `Android Only` privacy button was still occupying the menu header area
+  - `src/game/UIManager.ts` now hides the privacy button on web/simulated-ad runs and keeps it visible on Android where it is actionable
+- Added the second-pass spendable meta loop:
+  - `src/game/ProgressManager.ts` now persists `extraMoveCharges` and `continueCharges` alongside hint inventory and bumps the save version to 3
+  - `src/game/GameManager.ts` now spends saved `+2 moves` and `continue` charges before falling back to rewarded ads
+  - `src/game/UIManager.ts` now exposes a menu `Shop` overlay that sells `Hint +1` for 25 coins, `+2 Moves` for 35 coins, and `Continue` for 50 coins
+  - the fail result CTA now switches to `Use Continue` when a saved continue is available
+- Added `scripts/verify_shop_flow.mjs` to automate the full shop/meta loop:
+  - seed banked currency and stage-16 unlock state
+  - buy all three shop items
+  - reload and confirm inventory persistence
+  - spend a saved hint and saved `+2 moves`
+  - intentionally fail stage 16 after taking the optional `shell` collectible
+  - use a saved continue charge, then clear the stage
+- Shop-flow validation notes:
+  - the first pass exposed that `render_game_to_text().visibleObjects` reports board-space coordinates, not full-scene coordinates
+  - the verification script now resolves canvas clicks dynamically and adds the board frame offset before clicking visible objects
+- Verification completed after the shop pass:
+  - `npm run build` passes again; the main JS chunk warning remains and is now reported at roughly 590.84 kB
+  - official Playwright client regression still succeeds under `output/web-game/stage1-clear-shop-regression/`
+  - custom browser automation now passes under `output/web-game/shop-flow/`, including buy -> reload -> saved boost -> fail -> saved continue -> clear, with `errors.json = []`
+- Current follow-up candidates: add stage 21+ content, expand the shop into a broader booster economy, or reduce bundle size to trim the remaining warning.
+- Started a combined follow-up pass for all three remaining tracks. The code changes below are saved locally but not yet re-verified:
+  - added `stage-021` through `stage-025` in `public/stages/` and extended `src/game/data/stageManifest.ts` to 25 total boards
+  - added `scripts/verify_stage_batch_21_25.mjs` for page-5 late-game automation
+  - expanded the shop with two bundle sinks:
+    - `Focus Pack` for 55 coins (`+1 hint`, `+1 moves boost`)
+    - `Recovery Pack` for 70 coins (`+1 hint`, `+1 continue`)
+  - wired the new packs through `src/game/ProgressManager.ts`, `src/game/GameManager.ts`, and `src/game/UIManager.ts`
+  - added `scripts/verify_shop_bundle_flow.mjs` to seed a save, buy both packs, reload, and confirm persistence
+  - added Rollup `manualChunks` in `vite.config.mjs` to split `pixi` and `capacitor/admob` code out of the main bundle
+- Verification status for this combined pass:
+  - `npm run build` was started, but the run was interrupted by the user before completion
+  - late-game page-5 verification, pack-purchase verification, and post-split regression checks are still pending
+- Immediate next step when resuming:
+  - rerun `npm run build`
+  - run `scripts/verify_stage_batch_21_25.mjs`
+  - run `scripts/verify_shop_bundle_flow.mjs`
+  - rerun `scripts/verify_shop_flow.mjs` and the official Playwright stage-1 regression after the chunk split
+- Added a pre-release documentation split under `docs/release/` so user-owned launch decisions are no longer mixed into the implementation log:
+  - `README.md` index
+  - branding/product
+  - legal/policy
+  - store listing
+  - AdMob console
+  - release ops / QA
+  - pre-release status summary
+- Added a first-run onboarding pass in the live game UI:
+  - menu now has a persistent `Help` button
+  - a first-launch `Welcome to Layer Sweep` overlay now auto-opens only for truly fresh saves
+  - the help panel explains exposed-item tapping, hidden/locked/linked/obstacle rules, saved boost priority over ad fallback, and the menu meta loop
+  - first-run help can launch straight into stage 1 and is remembered with its own localStorage flag `layer-sweep-help-seen-v1`
+  - `render_game_to_text()` and the debug overlay now report help visibility state
+- Re-verified after the help/doc pass:
+  - `npm run build` passes
+  - Rollup chunk split still applies; current build output shows main `index` JS around `115.00 kB`, `capacitor` around `12.51 kB`, and `pixi` around `472.21 kB`
+- Remaining non-code release blockers are now external only:
+  - store listing inputs
+  - privacy policy / support contact / data safety answers
+  - AdMob Privacy & messaging console completion
+  - signing / release packaging
+  - real-device QA
+- Verification caveat after the pre-release pass:
+  - Playwright browser automation still cannot be rerun inside this Codex shell because Chromium launch is blocked here with `spawn EPERM`
+  - therefore stage 21~25 and bundle-pack scripts remain code-complete plus build-verified, but not freshly browser-replayed in this environment
+- Filled the release docs with decided defaults where safe:
+  - app name stays `Layer Sweep`
+  - package stays `com.layersweep.game`
+  - support email is now `young02hwi@gmail.com`
+  - release docs now explicitly mark the app as ad-supported
+- Added a GitHub-publishable privacy policy draft at `docs/release/privacy-policy.md`
+- Added a standalone HTML privacy policy page at `docs/release/privacy-policy.html` and switched release docs to point at the HTML version as the public URL target
+- Added GitHub upload prep:
+  - `.gitignore` for node/build/output/android artifacts
+  - `docs/privacy-policy.html` redirect so GitHub Pages can expose a shorter policy URL
+- Applied the user-provided launch answers from the screenshot to the release docs:
+  - developer display name `AppStudioOn`
+  - release countries `worldwide including Korea`
+  - support/store languages `Korean, English`
+  - release mode `staged rollout`
+  - deployment track `production`

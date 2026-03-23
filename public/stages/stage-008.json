@@ -1,0 +1,137 @@
+{
+  "id": "stage-008",
+  "name": "Divider Draft",
+  "theme": "Split Drawer",
+  "description": "Work around the divider, reveal the keyring, and unlock the pouch.",
+  "moves": 8,
+  "targetCoins": 32,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "box",
+    "tags",
+    "cable",
+    "scissors",
+    "keyring",
+    "pouch"
+  ],
+  "objects": [
+    {
+      "id": "acorn",
+      "label": "Acorn Charm",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 170,
+      "y": 706,
+      "width": 82,
+      "height": 82,
+      "layer": 0,
+      "palette": "moss",
+      "hiddenBy": [
+        "pouch"
+      ],
+      "rewardCoins": 10
+    },
+    {
+      "id": "pouch",
+      "label": "Coin Pouch",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 704,
+      "width": 222,
+      "height": 188,
+      "layer": 1,
+      "palette": "coral",
+      "goal": true,
+      "lockedBy": [
+        "keyring"
+      ]
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 176,
+      "y": 344,
+      "width": 184,
+      "height": 144,
+      "layer": 2,
+      "palette": "olive",
+      "goal": true
+    },
+    {
+      "id": "divider",
+      "label": "Divider",
+      "type": "obstacle",
+      "shape": "sheet",
+      "x": 320,
+      "y": 504,
+      "width": 108,
+      "height": 360,
+      "layer": 3,
+      "palette": "kraft",
+      "removable": false
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 500,
+      "y": 314,
+      "width": 150,
+      "height": 96,
+      "layer": 4,
+      "palette": "brass",
+      "goal": true,
+      "hiddenBy": [
+        "tags"
+      ]
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "normal",
+      "shape": "sheet",
+      "x": 504,
+      "y": 312,
+      "width": 162,
+      "height": 118,
+      "layer": 5,
+      "palette": "cream",
+      "goal": true
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 176,
+      "y": 540,
+      "width": 174,
+      "height": 116,
+      "layer": 6,
+      "palette": "white",
+      "goal": true,
+      "linkedGroup": "cut-pair"
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 500,
+      "y": 566,
+      "width": 126,
+      "height": 118,
+      "layer": 7,
+      "palette": "metal",
+      "goal": true,
+      "linkedGroup": "cut-pair"
+    }
+  ]
+}
