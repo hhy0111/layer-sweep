@@ -36,9 +36,12 @@ This folder tracks the non-code release work for `Layer Sweep`.
 - Android AdMob code is integrated.
 - Google Play Billing bridge code is integrated for Android.
 - Save data version is now `4`.
+- Public privacy policy URL is live on GitHub Pages:
+  - `https://hhy0111.github.io/layer-sweep/privacy-policy.html`
 
 ## Remaining External Work
 
+- Final Play Console Data safety answers.
 - Final Google Play product setup in Play Console.
 - Final AdMob Privacy and messaging setup.
 - Store listing text and screenshots updated for the `200`-stage / daily-play concept.
@@ -53,4 +56,5 @@ This folder tracks the non-code release work for `Layer Sweep`.
 4. [04-admob-console.md](/D:/dev/game302/docs/release/04-admob-console.md)
 5. [05-release-ops-and-qa.md](/D:/dev/game302/docs/release/05-release-ops-and-qa.md)
 6. [06-pre-release-status.md](/D:/dev/game302/docs/release/06-pre-release-status.md)
-7. [privacy-policy.html](/D:/dev/game302/docs/release/privacy-policy.html)
+7. [07-play-data-safety.md](/D:/dev/game302/docs/release/07-play-data-safety.md)
+8. [privacy-policy.html](/D:/dev/game302/docs/release/privacy-policy.html)

@@ -25,6 +25,8 @@
 
 - `npm run generate:stages` passes.
 - `npm run build` passes.
+- Public privacy policy URL is published:
+  - `https://hhy0111.github.io/layer-sweep/privacy-policy.html`
 
 ## What Still Needs Real Validation
 
@@ -36,4 +38,10 @@
 ## Summary
 
 - Code status: late pre-release.
-- Remaining work: console configuration, store text/assets, and device QA.
+- Remaining work:
+  - Play Console Data safety
+  - Play Console billing product and base plan
+  - AdMob Privacy and messaging
+  - final store screenshots / listing pass
+  - real-device QA
+  - staged rollout upload

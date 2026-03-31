@@ -618,3 +618,28 @@
     - signed outputs:
       - `android/app/build/outputs/apk/release/app-release.apk`
       - `android/app/build/outputs/bundle/release/app-release.aab`
+- Release doc status update on 2026-04-01:
+  - confirmed the public privacy-policy URL is live on GitHub Pages:
+    - `https://hhy0111.github.io/layer-sweep/privacy-policy.html`
+  - updated release docs to treat privacy-policy publishing as done
+  - remaining external release tasks are now:
+    - Play Console Data safety
+    - Play Console billing product/base plan
+    - AdMob Privacy and messaging
+    - final store screenshots/listing pass
+    - real-device Android QA
+    - staged rollout upload
+- Play Console Data safety draft added on 2026-04-01:
+  - created [docs/release/07-play-data-safety.md](/D:/dev/game302/docs/release/07-play-data-safety.md)
+  - documented recommended Play Console answers for:
+    - top-level Data safety questions
+    - AdMob-driven data types
+    - Google Play Billing purchase-history disclosure
+  - documented non-declared local-only save data
+  - left only two publisher judgment items:
+    - whether the app is child-directed / Families-targeted
+    - whether to claim a deletion-request mechanism
+- Data safety owner decisions confirmed on 2026-04-01:
+  - child-directed / Families-targeted: `No`
+  - deletion request mechanism: `No`
+  - `docs/release/07-play-data-safety.md` updated to treat the current draft as final guidance for console entry

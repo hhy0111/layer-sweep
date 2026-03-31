@@ -34,9 +34,13 @@ This file covers the release-facing policy work that still needs human completio
 - Support email: `young02hwi@gmail.com`
 - Public privacy policy target: [privacy-policy.html](/D:/dev/game302/docs/release/privacy-policy.html)
 - Short GitHub Pages path: [docs/privacy-policy.html](/D:/dev/game302/docs/privacy-policy.html)
+- Published GitHub Pages URL: `https://hhy0111.github.io/layer-sweep/privacy-policy.html`
+- Recommended Play Console draft: [07-play-data-safety.md](/D:/dev/game302/docs/release/07-play-data-safety.md)
 
 ## Release TODO
 
-1. Update privacy policy text so ads + billing are both covered explicitly.
-2. Fill the final Play Console Data safety answers.
-3. Confirm whether any regional billing disclosures are needed for the chosen subscription setup.
+1. Fill the final Play Console Data safety answers.
+2. Confirm whether any regional billing disclosures are needed for the chosen subscription setup.
+3. Current publisher decisions for the Data safety draft:
+   - child-directed / Families-targeted: `No`
+   - deletion request mechanism: `No`

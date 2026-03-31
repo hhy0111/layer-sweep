@@ -10,7 +10,7 @@
 - Release mode: `Staged rollout`
 - Track: `Production`
 - Support email: `young02hwi@gmail.com`
-- Privacy policy URL: [privacy-policy.html](/D:/dev/game302/docs/release/privacy-policy.html)
+- Privacy policy URL: `https://hhy0111.github.io/layer-sweep/privacy-policy.html`
 
 ## Updated Product Pitch
 
