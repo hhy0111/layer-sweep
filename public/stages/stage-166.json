@@ -1,0 +1,353 @@
+{
+  "id": "stage-166",
+  "name": "Pantry Current II",
+  "theme": "Pantry Cross Current",
+  "description": "Cross the reveal routes, free both keys, and close the reserve finish.",
+  "moves": 17,
+  "targetCoins": 606,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "napkin",
+    "pencilcase",
+    "pouch",
+    "box",
+    "notebook",
+    "bowl",
+    "mug",
+    "cup",
+    "tin",
+    "soap",
+    "sponge",
+    "scissors",
+    "tags",
+    "spoon",
+    "cable",
+    "plate",
+    "keyring",
+    "jar",
+    "tape"
+  ],
+  "objects": [
+    {
+      "id": "note",
+      "label": "Bonus Note",
+      "type": "collectible",
+      "shape": "sheet",
+      "x": 170,
+      "y": 332,
+      "width": 128,
+      "height": 96,
+      "layer": 0,
+      "palette": "cream",
+      "hiddenBy": [
+        "mug"
+      ],
+      "rewardCoins": 8
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 170,
+      "y": 706,
+      "width": 212,
+      "height": 154,
+      "layer": 1,
+      "palette": "sage",
+      "hiddenBy": [
+        "notebook",
+        "cup",
+        "soap",
+        "sponge",
+        "keyring"
+      ],
+      "goal": true
+    },
+    {
+      "id": "pencilcase",
+      "label": "Pencil Case",
+      "type": "locked",
+      "shape": "capsule",
+      "x": 500,
+      "y": 706,
+      "width": 214,
+      "height": 118,
+      "layer": 1,
+      "palette": "navy",
+      "lockedBy": [
+        "napkin",
+        "pouch",
+        "tags",
+        "jar"
+      ],
+      "goal": true,
+      "hiddenBy": [
+        "plate",
+        "cable"
+      ]
+    },
+    {
+      "id": "pouch",
+      "label": "Coin Pouch",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 220,
+      "height": 188,
+      "layer": 1,
+      "palette": "coral",
+      "hiddenBy": [
+        "box",
+        "cup",
+        "soap"
+      ],
+      "goal": true
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 182,
+      "height": 140,
+      "layer": 2,
+      "palette": "olive",
+      "hiddenBy": [
+        "tin",
+        "bowl"
+      ],
+      "goal": true
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 332,
+      "width": 262,
+      "height": 198,
+      "layer": 2,
+      "palette": "navy",
+      "hiddenBy": [
+        "mug"
+      ],
+      "goal": true
+    },
+    {
+      "id": "divider",
+      "label": "Divider",
+      "type": "obstacle",
+      "shape": "sheet",
+      "x": 320,
+      "y": 504,
+      "width": 104,
+      "height": 324,
+      "layer": 3,
+      "palette": "kraft",
+      "removable": false
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "type": "normal",
+      "shape": "circle",
+      "x": 320,
+      "y": 332,
+      "width": 202,
+      "height": 202,
+      "layer": 4,
+      "palette": "coral",
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 332,
+      "width": 172,
+      "height": 172,
+      "layer": 5,
+      "palette": "sky",
+      "goal": true
+    },
+    {
+      "id": "cup",
+      "label": "Measuring Cup",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 196,
+      "height": 160,
+      "layer": 6,
+      "palette": "glass",
+      "linkedGroup": "stage-166-current",
+      "goal": true
+    },
+    {
+      "id": "tin",
+      "label": "Tin",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 176,
+      "height": 156,
+      "layer": 6,
+      "palette": "tin",
+      "goal": true
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 548,
+      "width": 178,
+      "height": 214,
+      "layer": 7,
+      "palette": "sage",
+      "linkedGroup": "stage-166-current",
+      "goal": true
+    },
+    {
+      "id": "sponge",
+      "label": "Sponge",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 320,
+      "y": 332,
+      "width": 184,
+      "height": 118,
+      "layer": 8,
+      "palette": "teal",
+      "hiddenBy": [
+        "scissors"
+      ],
+      "goal": true
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 320,
+      "y": 332,
+      "width": 124,
+      "height": 116,
+      "layer": 9,
+      "palette": "metal",
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 500,
+      "y": 548,
+      "width": 154,
+      "height": 112,
+      "layer": 10,
+      "palette": "cream",
+      "hiddenBy": [
+        "spoon"
+      ],
+      "goal": true
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 500,
+      "y": 548,
+      "width": 72,
+      "height": 224,
+      "layer": 11,
+      "palette": "wood",
+      "goal": true
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 500,
+      "y": 548,
+      "width": 168,
+      "height": 112,
+      "layer": 12,
+      "palette": "white",
+      "linkedGroup": "stage-166-gate-pencilcase-16",
+      "goal": true
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "linked",
+      "shape": "circle",
+      "x": 170,
+      "y": 548,
+      "width": 232,
+      "height": 232,
+      "layer": 12,
+      "palette": "ivory",
+      "linkedGroup": "stage-166-gate-pencilcase-16",
+      "goal": true
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 170,
+      "y": 706,
+      "width": 156,
+      "height": 96,
+      "layer": 13,
+      "palette": "brass",
+      "goal": true
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 214,
+      "height": 250,
+      "layer": 14,
+      "palette": "glass",
+      "hiddenBy": [
+        "tape"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tape",
+      "label": "Tape Dispenser",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 196,
+      "height": 158,
+      "layer": 15,
+      "palette": "sage",
+      "goal": true
+    }
+  ]
+}

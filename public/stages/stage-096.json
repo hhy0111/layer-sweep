@@ -1,0 +1,272 @@
+{
+  "id": "stage-096",
+  "name": "Parcel Ledger III",
+  "theme": "Parcel Divider Gate",
+  "description": "Work around the divider, crack the pair gate, and finish the delayed vault.",
+  "moves": 15,
+  "targetCoins": 360,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "cable",
+    "mug",
+    "sponge",
+    "napkin",
+    "pouch",
+    "keyring",
+    "tags",
+    "cup",
+    "plate",
+    "spoon",
+    "notebook",
+    "pencilcase",
+    "buttoncard",
+    "soap"
+  ],
+  "objects": [
+    {
+      "id": "note",
+      "label": "Bonus Note",
+      "type": "collectible",
+      "shape": "sheet",
+      "x": 170,
+      "y": 332,
+      "width": 128,
+      "height": 96,
+      "layer": 0,
+      "palette": "cream",
+      "hiddenBy": [
+        "tags"
+      ],
+      "rewardCoins": 8
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 320,
+      "y": 706,
+      "width": 168,
+      "height": 112,
+      "layer": 1,
+      "palette": "white",
+      "hiddenBy": [
+        "napkin",
+        "keyring"
+      ],
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 172,
+      "height": 172,
+      "layer": 1,
+      "palette": "sky",
+      "lockedBy": [
+        "sponge",
+        "cable",
+        "buttoncard"
+      ],
+      "goal": true
+    },
+    {
+      "id": "sponge",
+      "label": "Sponge",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 184,
+      "height": 118,
+      "layer": 1,
+      "palette": "teal",
+      "hiddenBy": [
+        "pouch",
+        "notebook"
+      ],
+      "goal": true
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 500,
+      "y": 332,
+      "width": 212,
+      "height": 154,
+      "layer": 2,
+      "palette": "sage",
+      "hiddenBy": [
+        "cup"
+      ],
+      "goal": true
+    },
+    {
+      "id": "pouch",
+      "label": "Coin Pouch",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 220,
+      "height": 188,
+      "layer": 2,
+      "palette": "coral",
+      "lockedBy": [
+        "plate",
+        "spoon"
+      ],
+      "goal": true
+    },
+    {
+      "id": "divider",
+      "label": "Divider",
+      "type": "obstacle",
+      "shape": "sheet",
+      "x": 320,
+      "y": 504,
+      "width": 104,
+      "height": 324,
+      "layer": 3,
+      "palette": "kraft",
+      "removable": false
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 170,
+      "y": 332,
+      "width": 156,
+      "height": 96,
+      "layer": 3,
+      "palette": "brass",
+      "hiddenBy": [
+        "tags"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "normal",
+      "shape": "sheet",
+      "x": 170,
+      "y": 332,
+      "width": 154,
+      "height": 112,
+      "layer": 4,
+      "palette": "cream",
+      "goal": true
+    },
+    {
+      "id": "cup",
+      "label": "Measuring Cup",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 196,
+      "height": 160,
+      "layer": 5,
+      "palette": "glass",
+      "goal": true
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "linked",
+      "shape": "circle",
+      "x": 170,
+      "y": 548,
+      "width": 232,
+      "height": 232,
+      "layer": 6,
+      "palette": "ivory",
+      "linkedGroup": "stage-096-ledger",
+      "goal": true
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 500,
+      "y": 548,
+      "width": 72,
+      "height": 224,
+      "layer": 7,
+      "palette": "wood",
+      "linkedGroup": "stage-096-ledger",
+      "goal": true
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 500,
+      "y": 548,
+      "width": 262,
+      "height": 198,
+      "layer": 8,
+      "palette": "navy",
+      "hiddenBy": [
+        "pencilcase"
+      ],
+      "goal": true
+    },
+    {
+      "id": "pencilcase",
+      "label": "Pencil Case",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 500,
+      "y": 548,
+      "width": 214,
+      "height": 118,
+      "layer": 9,
+      "palette": "navy",
+      "goal": true
+    },
+    {
+      "id": "buttoncard",
+      "label": "Button Card",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 320,
+      "y": 706,
+      "width": 170,
+      "height": 136,
+      "layer": 10,
+      "palette": "sage",
+      "hiddenBy": [
+        "soap"
+      ],
+      "goal": true
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 178,
+      "height": 214,
+      "layer": 11,
+      "palette": "sage",
+      "goal": true
+    }
+  ]
+}

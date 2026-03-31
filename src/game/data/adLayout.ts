@@ -6,8 +6,8 @@ export interface OverlayFrame {
 }
 
 export const MENU_NATIVE_AD_FRAME: OverlayFrame = {
-  x: 282,
-  y: 276,
-  width: 356,
-  height: 86
+  x: 336,
+  y: 320,
+  width: 328,
+  height: 126
 };

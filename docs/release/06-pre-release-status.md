@@ -1,40 +1,39 @@
 # Pre-Release Status
 
-## 완료된 개발 항목
+## Implemented In Code
 
-- 플레이 가능한 메인 루프
-- stage `1`~`25`
-- 저장/해금/최고 기록
-- coins / hints / keepsakes / daily reward
-- 상점 단품과 번들 팩
-- 오디오 토글 및 루프
-- Android AdMob 연동 코드
-- 광고 QA 디버그 훅
-- 첫 실행 도움말 + 메뉴 Help 오버레이
-- 개인정보처리방침 게시용 Markdown 초안
-- `render_game_to_text`, `advanceTime`, 광고/오디오 debug hooks
+- `200` playable stages.
+- Difficulty ramp for generated late-game content.
+- Persistent progression and unlocks.
+- Coins / hints / keepsakes / daily reward.
+- Saved boosts and bundle shop items.
+- Daily play system:
+  - `10` base plays per day
+  - rewarded refill `+5`
+  - paid daily pass `+10`
+- Android AdMob integration.
+- Android Google Play Billing bridge.
+- Help / onboarding overlay.
+- Debug hooks:
+  - `render_game_to_text`
+  - `render_audio_debug`
+  - `render_ad_debug`
+  - `render_billing_debug`
+  - `advanceTime`
 
-## 로컬 확인 완료
+## Build Status
 
-- `npm run build` 통과
-- 번들 분할 적용 확인
-- 메인 JS 청크 축소 확인
+- `npm run generate:stages` passes.
+- `npm run build` passes.
 
-## 이 환경에서 새로 확인하지 못한 것
+## What Still Needs Real Validation
 
-- Playwright 기반 브라우저 자동화 재실행
-  - 이유: 현재 실행 환경에서 Chromium spawn 제한(`spawn EPERM`)
-- 실기기 광고 재검증
-  - 이유: 외부 디바이스/콘솔 작업 필요
+- Full browser replay for the new daily-play limit and refill flow.
+- Full browser replay for the new shop daily pass row.
+- Android Gradle verification for the new billing dependency and plugin.
+- Real-device ad + billing QA.
 
-## 현재 판단
+## Summary
 
-- 코드 상태: 프리릴리즈 수준까지 완료
-- 남은 일: 외부 콘솔/정책/스토어/실기기 검증
-
-## 다음 실행 명령
-
-- 개발 서버: `npm run dev`
-- 프로덕션 빌드: `npm run build`
-- Android 동기화: `npm run android:sync`
-- Android 디버그 APK: `android\\gradlew.bat assembleDebug`
+- Code status: late pre-release.
+- Remaining work: console configuration, store text/assets, and device QA.

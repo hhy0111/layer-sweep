@@ -1,51 +1,56 @@
 # Store Listing
 
-스토어 등록용 문안/미디어 항목입니다.
+## Current Listing Facts
 
-## 꼭 답해야 하는 항목
+- Category: `Puzzle`
+- App name: `Layer Sweep`
+- Package: `com.layersweep.game`
+- Developer display name: `AppStudioOn`
+- Languages: `Korean`, `English`
+- Release mode: `Staged rollout`
+- Track: `Production`
+- Support email: `young02hwi@gmail.com`
+- Privacy policy URL: [privacy-policy.html](/D:/dev/game302/docs/release/privacy-policy.html)
 
-- 최종 타깃 연령대
-- 연락처 이메일
-- 개인정보처리방침 URL
-- 스크린샷 세트
-- 앱 아이콘
-- 피처 그래픽
+## Updated Product Pitch
 
-## 기본 초안
+- `200` stages total.
+- Early stages teach the rule set.
+- Late stages ramp into longer dependency chains, more locks, more reveal stacks, and linked gates.
+- Daily structure:
+  - `10` base plays per day
+  - rewarded ads add `+5` more plays
+  - Daily Sweep Pass adds `+10` more plays per day
 
-- 앱 카테고리: `Puzzle`
-- 개발자 표시명: `AppStudioOn`
-- 출시 국가: `대한민국 포함 전 세계`
-- 지원 언어(스토어/운영 기준): `한국어, 영어`
-- 연락처 이메일: `young02hwi@gmail.com`
-- 광고 포함 여부: `Yes`
-- 출시 방식: `Staged rollout`
-- 배포 트랙: `Production`
-- 짧은 설명 초안:
-  - `Clear layered clutter, reveal hidden items, and finish each tidy puzzle before your moves run out.`
-- 긴 설명 초안:
-  - `Layer Sweep is a stage-based organizing puzzle where every tap removes the topmost piece of clutter and reveals the route underneath. Clear hidden objects in the right order, open locked items, break linked pairs, and finish each board before your moves run out.`
-  - `Build your coin bank, claim daily rewards, collect keepsakes, and stock saved hints, +2 move boosts, and continues for harder boards. Rewarded ads stay optional and are used only when your saved inventory runs out.`
-  - `The current release includes 25 handcrafted stages, persistent progression, a shop for saved boosts, and an Android ad-supported meta loop.`
+## Short Description Draft
 
-## 추천 문안 초안 방향
+`Clear layered clutter, reveal hidden objects, and push through 200 tidy-up puzzle boards with daily rewards, saved boosts, and late-game challenge ramps.`
 
-- 핵심 훅: 겹쳐진 물건을 순서대로 치우며 숨은 조각을 드러내는 퍼즐
-- 차별점: 정리감, reveal satisfaction, 저장형 부스터, 메타 진행
-- 과장 금지: 실시간 PvP, 현금 보상, 무한 무료 아이템 같은 표현 금지
+## Long Description Draft
 
-## 코드 기준 현재 강점
+`Layer Sweep is a stage-based puzzle game about removing the topmost object, revealing what is underneath, and planning the right clear order. Hidden objects, locked objects, linked pairs, and blockers all change the route through each board.`
 
-- 스테이지 `25`개
-- 메뉴/페이지네이션
-- 일일 보상
-- 상점과 저장형 부스터
-- keepsake 컬렉션
-- Android 광고 연동
+`The game now includes 200 stages, starting with hand-authored teaching boards and growing into longer late-game challenge chapters. Build your coin bank, collect keepsakes, stock saved hints and recovery tools, and keep your run going through the daily progression loop.`
 
-## 출시 전에 최종 확보할 미디어
+`Each day starts with 10 plays. Rewarded ads can add 5 more plays at a time, and the optional Daily Sweep Pass adds 10 extra plays every day while active. Ads also remain available for optional rewards like hints, continues, and extra moves when your saved inventory runs out.`
 
-- 세로 스크린샷 최소 세트
-- 첫 실행 도움말 화면 캡처
-- 메뉴/상점/결과 화면 캡처
-- late-game stage 스크린샷
+## Screenshot Checklist
+
+- Menu with daily plays visible.
+- Shop screen with Daily Sweep Pass row visible.
+- Stage clear result screen.
+- Mid-game puzzle board.
+- Late-game puzzle board from the 100+ range.
+- Daily reward / ad refill state.
+
+## Current Graphic Asset Files
+
+- Play icon `1024x1024`: [layer-sweep-play-icon-1024.png](/D:/dev/game302/docs/release/store-assets/layer-sweep-play-icon-1024.png)
+- Feature graphic source `1536x1024`: [layer-sweep-feature-graphic-source-1536x1024.png](/D:/dev/game302/docs/release/store-assets/layer-sweep-feature-graphic-source-1536x1024.png)
+- Feature graphic upload candidate `1024x500`: [layer-sweep-feature-graphic-1024x500.png](/D:/dev/game302/docs/release/store-assets/layer-sweep-feature-graphic-1024x500.png)
+
+## Listing Notes
+
+- Store copy should explicitly mention the `200` stage count.
+- Store copy should not imply infinite daily play.
+- Store copy should describe the Daily Sweep Pass as `+10 plays per day`, not as coins or permanent unlocks.

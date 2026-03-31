@@ -1,0 +1,194 @@
+{
+  "id": "stage-028",
+  "name": "Studio Lattice I",
+  "theme": "Studio Stored Gate",
+  "description": "Peel the stack, open the stored gate, and clear the final lock.",
+  "moves": 13,
+  "targetCoins": 132,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "cup",
+    "jar",
+    "tape",
+    "bowl",
+    "cable",
+    "tags",
+    "scissors",
+    "sponge",
+    "mug",
+    "spoon"
+  ],
+  "objects": [
+    {
+      "id": "marble",
+      "label": "Marble",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 500,
+      "y": 548,
+      "width": 68,
+      "height": 68,
+      "layer": 0,
+      "palette": "sky",
+      "hiddenBy": [
+        "mug"
+      ],
+      "rewardCoins": 10
+    },
+    {
+      "id": "cup",
+      "label": "Measuring Cup",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 196,
+      "height": 160,
+      "layer": 1,
+      "palette": "glass",
+      "hiddenBy": [
+        "bowl"
+      ],
+      "goal": true
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 214,
+      "height": 250,
+      "layer": 1,
+      "palette": "glass",
+      "lockedBy": [
+        "cup",
+        "tape"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tape",
+      "label": "Tape Dispenser",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 196,
+      "height": 158,
+      "layer": 1,
+      "palette": "sage",
+      "hiddenBy": [
+        "cable"
+      ],
+      "goal": true
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "type": "locked",
+      "shape": "circle",
+      "x": 170,
+      "y": 706,
+      "width": 202,
+      "height": 202,
+      "layer": 2,
+      "palette": "coral",
+      "lockedBy": [
+        "mug",
+        "spoon"
+      ],
+      "goal": true
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 500,
+      "y": 332,
+      "width": 168,
+      "height": 112,
+      "layer": 2,
+      "palette": "white",
+      "hiddenBy": [
+        "sponge"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 170,
+      "y": 332,
+      "width": 154,
+      "height": 112,
+      "layer": 3,
+      "palette": "cream",
+      "hiddenBy": [
+        "scissors"
+      ],
+      "goal": true
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 170,
+      "y": 332,
+      "width": 124,
+      "height": 116,
+      "layer": 4,
+      "palette": "metal",
+      "goal": true
+    },
+    {
+      "id": "sponge",
+      "label": "Sponge",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 184,
+      "height": 118,
+      "layer": 5,
+      "palette": "teal",
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 172,
+      "height": 172,
+      "layer": 6,
+      "palette": "sky",
+      "linkedGroup": "stage-028-lattice",
+      "goal": true
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 500,
+      "y": 548,
+      "width": 72,
+      "height": 224,
+      "layer": 7,
+      "palette": "wood",
+      "linkedGroup": "stage-028-lattice",
+      "goal": true
+    }
+  ]
+}

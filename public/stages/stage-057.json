@@ -1,0 +1,191 @@
+{
+  "id": "stage-057",
+  "name": "Cupboard Archive I",
+  "theme": "Cupboard Twin Stack",
+  "description": "Run two stacked reveal lines and unlock the archive finish.",
+  "moves": 13,
+  "targetCoins": 231,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "buttoncard",
+    "cable",
+    "pouch",
+    "keyring",
+    "notebook",
+    "spoon",
+    "jar",
+    "tin",
+    "box",
+    "scissors"
+  ],
+  "objects": [
+    {
+      "id": "leaf",
+      "label": "Leaf Charm",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 170,
+      "y": 706,
+      "width": 76,
+      "height": 76,
+      "layer": 0,
+      "palette": "moss",
+      "hiddenBy": [
+        "box"
+      ],
+      "rewardCoins": 10
+    },
+    {
+      "id": "buttoncard",
+      "label": "Button Card",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 320,
+      "y": 706,
+      "width": 170,
+      "height": 136,
+      "layer": 1,
+      "palette": "sage",
+      "hiddenBy": [
+        "keyring",
+        "jar"
+      ],
+      "goal": true
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 170,
+      "y": 706,
+      "width": 168,
+      "height": 112,
+      "layer": 1,
+      "palette": "white",
+      "hiddenBy": [
+        "notebook",
+        "scissors"
+      ],
+      "goal": true
+    },
+    {
+      "id": "pouch",
+      "label": "Coin Pouch",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 220,
+      "height": 188,
+      "layer": 1,
+      "palette": "coral",
+      "lockedBy": [
+        "cable",
+        "buttoncard"
+      ],
+      "goal": true
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 500,
+      "y": 332,
+      "width": 156,
+      "height": 96,
+      "layer": 2,
+      "palette": "brass",
+      "hiddenBy": [
+        "tin",
+        "spoon"
+      ],
+      "goal": true
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 262,
+      "height": 198,
+      "layer": 2,
+      "palette": "navy",
+      "hiddenBy": [
+        "box"
+      ],
+      "goal": true
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 170,
+      "y": 332,
+      "width": 72,
+      "height": 224,
+      "layer": 4,
+      "palette": "wood",
+      "goal": true
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 214,
+      "height": 250,
+      "layer": 5,
+      "palette": "glass",
+      "goal": true
+    },
+    {
+      "id": "tin",
+      "label": "Tin",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 176,
+      "height": 156,
+      "layer": 6,
+      "palette": "tin",
+      "goal": true
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 182,
+      "height": 140,
+      "layer": 7,
+      "palette": "olive",
+      "goal": true
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 500,
+      "y": 548,
+      "width": 124,
+      "height": 116,
+      "layer": 8,
+      "palette": "metal",
+      "goal": true
+    }
+  ]
+}

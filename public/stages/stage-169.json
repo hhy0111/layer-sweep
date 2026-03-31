@@ -1,0 +1,324 @@
+{
+  "id": "stage-169",
+  "name": "Pantry Vault III",
+  "theme": "Pantry Twin Vault",
+  "description": "Open the twin vaults in order and finish the banked latch.",
+  "moves": 17,
+  "targetCoins": 615,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "napkin",
+    "notebook",
+    "pencilcase",
+    "plate",
+    "box",
+    "mug",
+    "spoon",
+    "jar",
+    "sponge",
+    "buttoncard",
+    "soap",
+    "tape",
+    "cable",
+    "cup",
+    "scissors",
+    "pouch",
+    "bowl",
+    "tin"
+  ],
+  "objects": [
+    {
+      "id": "shell",
+      "label": "Shell Button",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 170,
+      "y": 332,
+      "width": 74,
+      "height": 74,
+      "layer": 0,
+      "palette": "cream",
+      "hiddenBy": [
+        "spoon"
+      ],
+      "rewardCoins": 10
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 170,
+      "y": 706,
+      "width": 212,
+      "height": 154,
+      "layer": 1,
+      "palette": "sage",
+      "hiddenBy": [
+        "box",
+        "buttoncard",
+        "pouch"
+      ],
+      "goal": true
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 262,
+      "height": 198,
+      "layer": 1,
+      "palette": "navy",
+      "hiddenBy": [
+        "mug"
+      ],
+      "goal": true
+    },
+    {
+      "id": "pencilcase",
+      "label": "Pencil Case",
+      "type": "locked",
+      "shape": "capsule",
+      "x": 500,
+      "y": 706,
+      "width": 214,
+      "height": 118,
+      "layer": 1,
+      "palette": "navy",
+      "lockedBy": [
+        "notebook",
+        "plate",
+        "tape",
+        "bowl"
+      ],
+      "goal": true,
+      "hiddenBy": [
+        "scissors",
+        "cup"
+      ]
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "hidden",
+      "shape": "circle",
+      "x": 500,
+      "y": 548,
+      "width": 232,
+      "height": 232,
+      "layer": 1,
+      "palette": "ivory",
+      "hiddenBy": [
+        "sponge"
+      ],
+      "goal": true
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 182,
+      "height": 140,
+      "layer": 2,
+      "palette": "olive",
+      "lockedBy": [
+        "spoon",
+        "jar"
+      ],
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 172,
+      "height": 172,
+      "layer": 2,
+      "palette": "sky",
+      "lockedBy": [
+        "napkin",
+        "sponge"
+      ],
+      "goal": true
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 170,
+      "y": 332,
+      "width": 72,
+      "height": 224,
+      "layer": 4,
+      "palette": "wood",
+      "goal": true
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 214,
+      "height": 250,
+      "layer": 5,
+      "palette": "glass",
+      "goal": true
+    },
+    {
+      "id": "sponge",
+      "label": "Sponge",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 184,
+      "height": 118,
+      "layer": 6,
+      "palette": "teal",
+      "goal": true
+    },
+    {
+      "id": "buttoncard",
+      "label": "Button Card",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 170,
+      "y": 706,
+      "width": 170,
+      "height": 136,
+      "layer": 7,
+      "palette": "sage",
+      "hiddenBy": [
+        "soap"
+      ],
+      "goal": true
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 178,
+      "height": 214,
+      "layer": 8,
+      "palette": "sage",
+      "goal": true
+    },
+    {
+      "id": "tape",
+      "label": "Tape Dispenser",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 320,
+      "y": 332,
+      "width": 196,
+      "height": 158,
+      "layer": 9,
+      "palette": "sage",
+      "hiddenBy": [
+        "cable"
+      ],
+      "goal": true
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 320,
+      "y": 332,
+      "width": 168,
+      "height": 112,
+      "layer": 10,
+      "palette": "white",
+      "goal": true
+    },
+    {
+      "id": "cup",
+      "label": "Measuring Cup",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 196,
+      "height": 160,
+      "layer": 11,
+      "palette": "glass",
+      "linkedGroup": "stage-169-gate-pencilcase-14",
+      "goal": true
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 170,
+      "y": 332,
+      "width": 124,
+      "height": 116,
+      "layer": 11,
+      "palette": "metal",
+      "linkedGroup": "stage-169-gate-pencilcase-14",
+      "goal": true
+    },
+    {
+      "id": "pouch",
+      "label": "Coin Pouch",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 220,
+      "height": 188,
+      "layer": 12,
+      "palette": "coral",
+      "goal": true
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "type": "hidden",
+      "shape": "circle",
+      "x": 500,
+      "y": 548,
+      "width": 202,
+      "height": 202,
+      "layer": 13,
+      "palette": "coral",
+      "hiddenBy": [
+        "tin"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tin",
+      "label": "Tin",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 548,
+      "width": 176,
+      "height": 156,
+      "layer": 14,
+      "palette": "tin",
+      "goal": true
+    }
+  ]
+}

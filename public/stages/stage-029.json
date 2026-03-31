@@ -1,0 +1,194 @@
+{
+  "id": "stage-029",
+  "name": "Studio Relay I",
+  "theme": "Studio Split Relay",
+  "description": "Split the reveal routes, clear the linked pair, and open the late lock.",
+  "moves": 13,
+  "targetCoins": 135,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "pencilcase",
+    "plate",
+    "spoon",
+    "pouch",
+    "soap",
+    "tin",
+    "tags",
+    "mug",
+    "napkin",
+    "tape"
+  ],
+  "objects": [
+    {
+      "id": "shell",
+      "label": "Shell Button",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 170,
+      "y": 332,
+      "width": 74,
+      "height": 74,
+      "layer": 0,
+      "palette": "cream",
+      "hiddenBy": [
+        "tags"
+      ],
+      "rewardCoins": 10
+    },
+    {
+      "id": "pencilcase",
+      "label": "Pencil Case",
+      "type": "locked",
+      "shape": "capsule",
+      "x": 500,
+      "y": 706,
+      "width": 214,
+      "height": 118,
+      "layer": 1,
+      "palette": "navy",
+      "lockedBy": [
+        "spoon",
+        "plate"
+      ],
+      "goal": true
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "hidden",
+      "shape": "circle",
+      "x": 320,
+      "y": 706,
+      "width": 232,
+      "height": 232,
+      "layer": 1,
+      "palette": "ivory",
+      "hiddenBy": [
+        "soap"
+      ],
+      "goal": true
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 170,
+      "y": 706,
+      "width": 72,
+      "height": 224,
+      "layer": 1,
+      "palette": "wood",
+      "hiddenBy": [
+        "pouch"
+      ],
+      "goal": true
+    },
+    {
+      "id": "pouch",
+      "label": "Coin Pouch",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 220,
+      "height": 188,
+      "layer": 2,
+      "palette": "coral",
+      "hiddenBy": [
+        "napkin",
+        "tape"
+      ],
+      "goal": true
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 178,
+      "height": 214,
+      "layer": 2,
+      "palette": "sage",
+      "hiddenBy": [
+        "mug"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tin",
+      "label": "Tin",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 332,
+      "width": 176,
+      "height": 156,
+      "layer": 3,
+      "palette": "tin",
+      "hiddenBy": [
+        "tags"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "normal",
+      "shape": "sheet",
+      "x": 170,
+      "y": 332,
+      "width": 154,
+      "height": 112,
+      "layer": 4,
+      "palette": "cream",
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 172,
+      "height": 172,
+      "layer": 5,
+      "palette": "sky",
+      "goal": true
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "linked",
+      "shape": "sheet",
+      "x": 170,
+      "y": 548,
+      "width": 212,
+      "height": 154,
+      "layer": 6,
+      "palette": "sage",
+      "linkedGroup": "stage-029-relay",
+      "goal": true
+    },
+    {
+      "id": "tape",
+      "label": "Tape Dispenser",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 548,
+      "width": 196,
+      "height": 158,
+      "layer": 7,
+      "palette": "sage",
+      "linkedGroup": "stage-029-relay",
+      "goal": true
+    }
+  ]
+}

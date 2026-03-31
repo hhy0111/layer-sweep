@@ -5,12 +5,17 @@ output/
 .preview-server.pid
 preview.out.log
 preview.err.log
+preview-layout*.log
 vite-*.log
+dist-temp/
+dist-temp-*/
 
 android/.gradle/
 android/build/
 android/app/build/
 android/capacitor-cordova-android-plugins/build/
+android/keystore.properties
+keystore/
 
 __pycache__/
 *.pyc

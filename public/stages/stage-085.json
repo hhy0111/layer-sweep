@@ -1,0 +1,241 @@
+{
+  "id": "stage-085",
+  "name": "Parcel Lattice II",
+  "theme": "Parcel Stored Gate",
+  "description": "Peel the stack, open the stored gate, and clear the final lock.",
+  "moves": 14,
+  "targetCoins": 327,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "napkin",
+    "notebook",
+    "tags",
+    "bowl",
+    "cable",
+    "pouch",
+    "spoon",
+    "soap",
+    "scissors",
+    "mug",
+    "pencilcase",
+    "jar",
+    "keyring"
+  ],
+  "objects": [
+    {
+      "id": "acorn",
+      "label": "Acorn Charm",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 500,
+      "y": 548,
+      "width": 82,
+      "height": 82,
+      "layer": 0,
+      "palette": "moss",
+      "hiddenBy": [
+        "scissors"
+      ],
+      "rewardCoins": 8
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 170,
+      "y": 706,
+      "width": 212,
+      "height": 154,
+      "layer": 1,
+      "palette": "sage",
+      "hiddenBy": [
+        "bowl",
+        "pencilcase"
+      ],
+      "goal": true
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 262,
+      "height": 198,
+      "layer": 1,
+      "palette": "navy",
+      "lockedBy": [
+        "napkin",
+        "tags",
+        "jar"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 320,
+      "y": 706,
+      "width": 154,
+      "height": 112,
+      "layer": 1,
+      "palette": "cream",
+      "hiddenBy": [
+        "cable"
+      ],
+      "goal": true
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "type": "locked",
+      "shape": "circle",
+      "x": 170,
+      "y": 706,
+      "width": 202,
+      "height": 202,
+      "layer": 2,
+      "palette": "coral",
+      "lockedBy": [
+        "scissors",
+        "mug"
+      ],
+      "goal": true
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 500,
+      "y": 332,
+      "width": 168,
+      "height": 112,
+      "layer": 2,
+      "palette": "white",
+      "hiddenBy": [
+        "soap"
+      ],
+      "goal": true
+    },
+    {
+      "id": "pouch",
+      "label": "Coin Pouch",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 332,
+      "width": 220,
+      "height": 188,
+      "layer": 3,
+      "palette": "coral",
+      "hiddenBy": [
+        "spoon"
+      ],
+      "goal": true
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 170,
+      "y": 332,
+      "width": 72,
+      "height": 224,
+      "layer": 4,
+      "palette": "wood",
+      "goal": true
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 178,
+      "height": 214,
+      "layer": 5,
+      "palette": "sage",
+      "goal": true
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 170,
+      "y": 548,
+      "width": 124,
+      "height": 116,
+      "layer": 6,
+      "palette": "metal",
+      "linkedGroup": "stage-085-lattice",
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 548,
+      "width": 172,
+      "height": 172,
+      "layer": 7,
+      "palette": "sky",
+      "linkedGroup": "stage-085-lattice",
+      "goal": true
+    },
+    {
+      "id": "pencilcase",
+      "label": "Pencil Case",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 170,
+      "y": 548,
+      "width": 214,
+      "height": 118,
+      "layer": 8,
+      "palette": "navy",
+      "goal": true
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 214,
+      "height": 250,
+      "layer": 9,
+      "palette": "glass",
+      "hiddenBy": [
+        "keyring"
+      ],
+      "goal": true
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 170,
+      "y": 706,
+      "width": 156,
+      "height": 96,
+      "layer": 10,
+      "palette": "brass",
+      "goal": true
+    }
+  ]
+}

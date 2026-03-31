@@ -1,0 +1,226 @@
+{
+  "id": "stage-066",
+  "name": "Cupboard Lattice II",
+  "theme": "Cupboard Stored Gate",
+  "description": "Peel the stack, open the stored gate, and clear the final lock.",
+  "moves": 13,
+  "targetCoins": 258,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "jar",
+    "plate",
+    "soap",
+    "buttoncard",
+    "tin",
+    "tags",
+    "cup",
+    "mug",
+    "napkin",
+    "tape",
+    "scissors",
+    "pencilcase"
+  ],
+  "objects": [
+    {
+      "id": "note",
+      "label": "Bonus Note",
+      "type": "collectible",
+      "shape": "sheet",
+      "x": 500,
+      "y": 548,
+      "width": 128,
+      "height": 96,
+      "layer": 0,
+      "palette": "cream",
+      "hiddenBy": [
+        "napkin"
+      ],
+      "rewardCoins": 8
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 214,
+      "height": 250,
+      "layer": 1,
+      "palette": "glass",
+      "lockedBy": [
+        "plate",
+        "soap"
+      ],
+      "goal": true
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "hidden",
+      "shape": "circle",
+      "x": 170,
+      "y": 706,
+      "width": 232,
+      "height": 232,
+      "layer": 1,
+      "palette": "ivory",
+      "hiddenBy": [
+        "tin",
+        "scissors"
+      ],
+      "goal": true
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 178,
+      "height": 214,
+      "layer": 1,
+      "palette": "sage",
+      "hiddenBy": [
+        "buttoncard"
+      ],
+      "goal": true
+    },
+    {
+      "id": "buttoncard",
+      "label": "Button Card",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 500,
+      "y": 332,
+      "width": 170,
+      "height": 136,
+      "layer": 2,
+      "palette": "sage",
+      "hiddenBy": [
+        "mug"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tin",
+      "label": "Tin",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 176,
+      "height": 156,
+      "layer": 2,
+      "palette": "tin",
+      "lockedBy": [
+        "napkin",
+        "tape"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 170,
+      "y": 332,
+      "width": 154,
+      "height": 112,
+      "layer": 3,
+      "palette": "cream",
+      "hiddenBy": [
+        "cup"
+      ],
+      "goal": true
+    },
+    {
+      "id": "cup",
+      "label": "Measuring Cup",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 332,
+      "width": 196,
+      "height": 160,
+      "layer": 4,
+      "palette": "glass",
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 172,
+      "height": 172,
+      "layer": 5,
+      "palette": "sky",
+      "goal": true
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "linked",
+      "shape": "sheet",
+      "x": 170,
+      "y": 548,
+      "width": 212,
+      "height": 154,
+      "layer": 6,
+      "palette": "sage",
+      "linkedGroup": "stage-066-lattice",
+      "goal": true
+    },
+    {
+      "id": "tape",
+      "label": "Tape Dispenser",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 548,
+      "width": 196,
+      "height": 158,
+      "layer": 7,
+      "palette": "sage",
+      "linkedGroup": "stage-066-lattice",
+      "goal": true
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 170,
+      "y": 548,
+      "width": 124,
+      "height": 116,
+      "layer": 8,
+      "palette": "metal",
+      "hiddenBy": [
+        "pencilcase"
+      ],
+      "goal": true
+    },
+    {
+      "id": "pencilcase",
+      "label": "Pencil Case",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 170,
+      "y": 548,
+      "width": 214,
+      "height": 118,
+      "layer": 9,
+      "palette": "navy",
+      "goal": true
+    }
+  ]
+}

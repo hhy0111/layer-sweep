@@ -1,0 +1,324 @@
+{
+  "id": "stage-165",
+  "name": "Pantry Vault II",
+  "theme": "Pantry Twin Vault",
+  "description": "Open the twin vaults in order and finish the banked latch.",
+  "moves": 17,
+  "targetCoins": 603,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "box",
+    "napkin",
+    "soap",
+    "sponge",
+    "bowl",
+    "jar",
+    "plate",
+    "tape",
+    "cup",
+    "keyring",
+    "notebook",
+    "mug",
+    "buttoncard",
+    "spoon",
+    "tags",
+    "tin",
+    "pencilcase",
+    "cable"
+  ],
+  "objects": [
+    {
+      "id": "acorn",
+      "label": "Acorn Charm",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 170,
+      "y": 332,
+      "width": 82,
+      "height": 82,
+      "layer": 0,
+      "palette": "moss",
+      "hiddenBy": [
+        "plate"
+      ],
+      "rewardCoins": 8
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 182,
+      "height": 140,
+      "layer": 1,
+      "palette": "olive",
+      "lockedBy": [
+        "soap",
+        "napkin",
+        "mug",
+        "pencilcase"
+      ],
+      "goal": true,
+      "hiddenBy": [
+        "spoon",
+        "tags"
+      ]
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 500,
+      "y": 548,
+      "width": 212,
+      "height": 154,
+      "layer": 1,
+      "palette": "sage",
+      "hiddenBy": [
+        "cup"
+      ],
+      "goal": true
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 178,
+      "height": 214,
+      "layer": 1,
+      "palette": "sage",
+      "hiddenBy": [
+        "bowl"
+      ],
+      "goal": true
+    },
+    {
+      "id": "sponge",
+      "label": "Sponge",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 184,
+      "height": 118,
+      "layer": 1,
+      "palette": "teal",
+      "hiddenBy": [
+        "jar",
+        "keyring",
+        "tin"
+      ],
+      "goal": true
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "type": "locked",
+      "shape": "circle",
+      "x": 320,
+      "y": 706,
+      "width": 202,
+      "height": 202,
+      "layer": 2,
+      "palette": "coral",
+      "lockedBy": [
+        "sponge",
+        "cup"
+      ],
+      "goal": true
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 214,
+      "height": 250,
+      "layer": 2,
+      "palette": "glass",
+      "lockedBy": [
+        "plate",
+        "tape"
+      ],
+      "goal": true
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "normal",
+      "shape": "circle",
+      "x": 170,
+      "y": 332,
+      "width": 232,
+      "height": 232,
+      "layer": 4,
+      "palette": "ivory",
+      "goal": true
+    },
+    {
+      "id": "tape",
+      "label": "Tape Dispenser",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 196,
+      "height": 158,
+      "layer": 5,
+      "palette": "sage",
+      "goal": true
+    },
+    {
+      "id": "cup",
+      "label": "Measuring Cup",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 196,
+      "height": 160,
+      "layer": 6,
+      "palette": "glass",
+      "goal": true
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 320,
+      "y": 706,
+      "width": 156,
+      "height": 96,
+      "layer": 7,
+      "palette": "brass",
+      "hiddenBy": [
+        "notebook"
+      ],
+      "goal": true
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 262,
+      "height": 198,
+      "layer": 8,
+      "palette": "navy",
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 172,
+      "height": 172,
+      "layer": 9,
+      "palette": "sky",
+      "hiddenBy": [
+        "buttoncard"
+      ],
+      "goal": true
+    },
+    {
+      "id": "buttoncard",
+      "label": "Button Card",
+      "type": "normal",
+      "shape": "sheet",
+      "x": 170,
+      "y": 548,
+      "width": 170,
+      "height": 136,
+      "layer": 10,
+      "palette": "sage",
+      "goal": true
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 320,
+      "y": 332,
+      "width": 72,
+      "height": 224,
+      "layer": 11,
+      "palette": "wood",
+      "linkedGroup": "stage-165-gate-box-14",
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "linked",
+      "shape": "sheet",
+      "x": 500,
+      "y": 548,
+      "width": 154,
+      "height": 112,
+      "layer": 11,
+      "palette": "cream",
+      "linkedGroup": "stage-165-gate-box-14",
+      "goal": true
+    },
+    {
+      "id": "tin",
+      "label": "Tin",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 548,
+      "width": 176,
+      "height": 156,
+      "layer": 12,
+      "palette": "tin",
+      "goal": true
+    },
+    {
+      "id": "pencilcase",
+      "label": "Pencil Case",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 170,
+      "y": 706,
+      "width": 214,
+      "height": 118,
+      "layer": 13,
+      "palette": "navy",
+      "hiddenBy": [
+        "cable"
+      ],
+      "goal": true
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 170,
+      "y": 706,
+      "width": 168,
+      "height": 112,
+      "layer": 14,
+      "palette": "white",
+      "goal": true
+    }
+  ]
+}

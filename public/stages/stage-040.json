@@ -1,0 +1,194 @@
+{
+  "id": "stage-040",
+  "name": "Studio Lattice II",
+  "theme": "Studio Stored Gate",
+  "description": "Peel the stack, open the stored gate, and clear the final lock.",
+  "moves": 12,
+  "targetCoins": 168,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "cup",
+    "mug",
+    "napkin",
+    "notebook",
+    "tape",
+    "jar",
+    "sponge",
+    "buttoncard",
+    "tags",
+    "soap"
+  ],
+  "objects": [
+    {
+      "id": "acorn",
+      "label": "Acorn Charm",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 500,
+      "y": 548,
+      "width": 82,
+      "height": 82,
+      "layer": 0,
+      "palette": "moss",
+      "hiddenBy": [
+        "tags"
+      ],
+      "rewardCoins": 8
+    },
+    {
+      "id": "cup",
+      "label": "Measuring Cup",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 196,
+      "height": 160,
+      "layer": 1,
+      "palette": "glass",
+      "hiddenBy": [
+        "tape"
+      ],
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 172,
+      "height": 172,
+      "layer": 1,
+      "palette": "sky",
+      "lockedBy": [
+        "napkin",
+        "cup"
+      ],
+      "goal": true
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 170,
+      "y": 706,
+      "width": 212,
+      "height": 154,
+      "layer": 1,
+      "palette": "sage",
+      "hiddenBy": [
+        "notebook"
+      ],
+      "goal": true
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 262,
+      "height": 198,
+      "layer": 2,
+      "palette": "navy",
+      "lockedBy": [
+        "tags",
+        "soap"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tape",
+      "label": "Tape Dispenser",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 196,
+      "height": 158,
+      "layer": 2,
+      "palette": "sage",
+      "hiddenBy": [
+        "buttoncard"
+      ],
+      "goal": true
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 332,
+      "width": 214,
+      "height": 250,
+      "layer": 3,
+      "palette": "glass",
+      "hiddenBy": [
+        "sponge"
+      ],
+      "goal": true
+    },
+    {
+      "id": "sponge",
+      "label": "Sponge",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 332,
+      "width": 184,
+      "height": 118,
+      "layer": 4,
+      "palette": "teal",
+      "goal": true
+    },
+    {
+      "id": "buttoncard",
+      "label": "Button Card",
+      "type": "normal",
+      "shape": "sheet",
+      "x": 500,
+      "y": 332,
+      "width": 170,
+      "height": 136,
+      "layer": 5,
+      "palette": "sage",
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "linked",
+      "shape": "sheet",
+      "x": 170,
+      "y": 548,
+      "width": 154,
+      "height": 112,
+      "layer": 6,
+      "palette": "cream",
+      "linkedGroup": "stage-040-lattice",
+      "goal": true
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 548,
+      "width": 178,
+      "height": 214,
+      "layer": 7,
+      "palette": "sage",
+      "linkedGroup": "stage-040-lattice",
+      "goal": true
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 import {
   ChargeSpendResult,
+  DailyPlayBundleClaimResult,
+  DailyPlaySpendResult,
+  DailyPlayStatus,
   DailyRewardClaimResult,
   DailyRewardStatus,
   GameProgressData,
@@ -9,8 +12,10 @@ import {
 } from './core/types';
 
 const STORAGE_KEY = 'layer-sweep-progress-v1';
-const PROGRESS_VERSION = 3;
+const PROGRESS_VERSION = 4;
 const DEFAULT_HINT_CHARGES = 3;
+const DAILY_BASE_PLAY_ATTEMPTS = 10;
+const DAILY_AD_BUNDLE_ATTEMPTS = 5;
 const DAILY_REWARD_TABLE = [
   { coins: 20, hints: 0 },
   { coins: 30, hints: 0 },
@@ -107,7 +112,10 @@ function cloneProgress(progress: GameProgressData): GameProgressData {
     continueCharges: progress.continueCharges,
     collectedItemIds: [...progress.collectedItemIds],
     lastDailyRewardDate: progress.lastDailyRewardDate,
-    dailyRewardStreak: progress.dailyRewardStreak
+    dailyRewardStreak: progress.dailyRewardStreak,
+    dailyPlayDate: progress.dailyPlayDate,
+    dailyAttemptsUsed: progress.dailyAttemptsUsed,
+    dailyAdBundleClaims: progress.dailyAdBundleClaims
   };
 }
 
@@ -295,6 +303,62 @@ export class ProgressManager {
     };
   }
 
+  getDailyPlayStatus(todayKey: string, paidBonusAttempts: number): DailyPlayStatus {
+    this.resetDailyPlayWindowIfNeeded(todayKey);
+    const safePaidBonusAttempts = Math.max(0, Math.floor(paidBonusAttempts));
+    const adBundleClaims = Math.max(0, this.progress.dailyAdBundleClaims);
+    const adBonusAttempts = adBundleClaims * DAILY_AD_BUNDLE_ATTEMPTS;
+    const totalAttempts = DAILY_BASE_PLAY_ATTEMPTS + safePaidBonusAttempts + adBonusAttempts;
+    const attemptsUsed = Math.max(0, Math.min(totalAttempts, this.progress.dailyAttemptsUsed));
+    const attemptsRemaining = Math.max(0, totalAttempts - attemptsUsed);
+
+    return {
+      dateKey: todayKey,
+      baseAttempts: DAILY_BASE_PLAY_ATTEMPTS,
+      paidBonusAttempts: safePaidBonusAttempts,
+      adBundleClaims,
+      adBonusAttempts,
+      attemptsUsed,
+      totalAttempts,
+      attemptsRemaining,
+      canSpendAttempt: attemptsRemaining > 0
+    };
+  }
+
+  spendDailyPlayAttempt(todayKey: string, paidBonusAttempts: number): DailyPlaySpendResult {
+    const status = this.getDailyPlayStatus(todayKey, paidBonusAttempts);
+
+    if (!status.canSpendAttempt) {
+      return {
+        ...status,
+        success: false,
+        progress: this.getSnapshot()
+      };
+    }
+
+    this.progress.dailyAttemptsUsed += 1;
+    this.save();
+
+    return {
+      ...this.getDailyPlayStatus(todayKey, paidBonusAttempts),
+      success: true,
+      progress: this.getSnapshot()
+    };
+  }
+
+  claimDailyAdPlayBundle(todayKey: string, paidBonusAttempts: number): DailyPlayBundleClaimResult {
+    this.getDailyPlayStatus(todayKey, paidBonusAttempts);
+    this.progress.dailyAdBundleClaims += 1;
+    this.save();
+
+    return {
+      ...this.getDailyPlayStatus(todayKey, paidBonusAttempts),
+      claimed: true,
+      bundleSize: DAILY_AD_BUNDLE_ATTEMPTS,
+      progress: this.getSnapshot()
+    };
+  }
+
   private createDefaultProgress(): GameProgressData {
     return {
       version: PROGRESS_VERSION,
@@ -309,7 +373,10 @@ export class ProgressManager {
       continueCharges: 0,
       collectedItemIds: [],
       lastDailyRewardDate: null,
-      dailyRewardStreak: 0
+      dailyRewardStreak: 0,
+      dailyPlayDate: null,
+      dailyAttemptsUsed: 0,
+      dailyAdBundleClaims: 0
     };
   }
 
@@ -359,6 +426,11 @@ export class ProgressManager {
       ? null
       : (candidate.lastDailyRewardDate as string);
     const dailyRewardStreak = clampInteger(candidate.dailyRewardStreak, 0, DAILY_REWARD_TABLE.length, 0);
+    const dailyPlayDate = parseDateKey((candidate as Partial<GameProgressData>).dailyPlayDate) === null
+      ? null
+      : ((candidate as Partial<GameProgressData>).dailyPlayDate as string);
+    const dailyAttemptsUsed = clampInteger((candidate as Partial<GameProgressData>).dailyAttemptsUsed, 0, 999, 0);
+    const dailyAdBundleClaims = clampInteger((candidate as Partial<GameProgressData>).dailyAdBundleClaims, 0, 999, 0);
 
     return {
       version: PROGRESS_VERSION,
@@ -373,8 +445,22 @@ export class ProgressManager {
       continueCharges,
       collectedItemIds,
       lastDailyRewardDate,
-      dailyRewardStreak
+      dailyRewardStreak,
+      dailyPlayDate,
+      dailyAttemptsUsed,
+      dailyAdBundleClaims
     };
+  }
+
+  private resetDailyPlayWindowIfNeeded(todayKey: string): void {
+    if (this.progress.dailyPlayDate === todayKey) {
+      return;
+    }
+
+    this.progress.dailyPlayDate = todayKey;
+    this.progress.dailyAttemptsUsed = 0;
+    this.progress.dailyAdBundleClaims = 0;
+    this.save();
   }
 
   private spendCharge(chargeKey: 'hintCharges' | 'extraMoveCharges' | 'continueCharges'): ChargeSpendResult {

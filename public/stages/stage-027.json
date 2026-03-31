@@ -1,0 +1,176 @@
+{
+  "id": "stage-027",
+  "name": "Studio Archive I",
+  "theme": "Studio Twin Stack",
+  "description": "Run two stacked reveal lines and unlock the archive finish.",
+  "moves": 13,
+  "targetCoins": 129,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "jar",
+    "plate",
+    "tin",
+    "napkin",
+    "soap",
+    "scissors",
+    "mug",
+    "cable",
+    "bowl"
+  ],
+  "objects": [
+    {
+      "id": "leaf",
+      "label": "Leaf Charm",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 170,
+      "y": 706,
+      "width": 76,
+      "height": 76,
+      "layer": 0,
+      "palette": "moss",
+      "hiddenBy": [
+        "bowl"
+      ],
+      "rewardCoins": 10
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 214,
+      "height": 250,
+      "layer": 1,
+      "palette": "glass",
+      "lockedBy": [
+        "tin",
+        "plate"
+      ],
+      "goal": true
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "hidden",
+      "shape": "circle",
+      "x": 320,
+      "y": 706,
+      "width": 232,
+      "height": 232,
+      "layer": 1,
+      "palette": "ivory",
+      "hiddenBy": [
+        "soap",
+        "mug"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tin",
+      "label": "Tin",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 176,
+      "height": 156,
+      "layer": 1,
+      "palette": "tin",
+      "hiddenBy": [
+        "napkin"
+      ],
+      "goal": true
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 170,
+      "y": 706,
+      "width": 212,
+      "height": 154,
+      "layer": 2,
+      "palette": "sage",
+      "hiddenBy": [
+        "bowl"
+      ],
+      "goal": true
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 178,
+      "height": 214,
+      "layer": 2,
+      "palette": "sage",
+      "hiddenBy": [
+        "cable",
+        "scissors"
+      ],
+      "goal": true
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 170,
+      "y": 332,
+      "width": 124,
+      "height": 116,
+      "layer": 4,
+      "palette": "metal",
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 172,
+      "height": 172,
+      "layer": 5,
+      "palette": "sky",
+      "goal": true
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 500,
+      "y": 332,
+      "width": 168,
+      "height": 112,
+      "layer": 6,
+      "palette": "white",
+      "goal": true
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "type": "normal",
+      "shape": "circle",
+      "x": 170,
+      "y": 706,
+      "width": 202,
+      "height": 202,
+      "layer": 7,
+      "palette": "coral",
+      "goal": true
+    }
+  ]
+}

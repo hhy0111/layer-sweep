@@ -1,0 +1,321 @@
+{
+  "id": "stage-141",
+  "name": "Washroom Current II",
+  "theme": "Washroom Cross Current",
+  "description": "Cross the reveal routes, free both keys, and close the reserve finish.",
+  "moves": 16,
+  "targetCoins": 519,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "bowl",
+    "box",
+    "soap",
+    "keyring",
+    "mug",
+    "cable",
+    "spoon",
+    "notebook",
+    "scissors",
+    "sponge",
+    "napkin",
+    "tape",
+    "pencilcase",
+    "jar",
+    "cup",
+    "tags",
+    "buttoncard"
+  ],
+  "objects": [
+    {
+      "id": "note",
+      "label": "Bonus Note",
+      "type": "collectible",
+      "shape": "sheet",
+      "x": 170,
+      "y": 332,
+      "width": 128,
+      "height": 96,
+      "layer": 0,
+      "palette": "cream",
+      "hiddenBy": [
+        "spoon"
+      ],
+      "rewardCoins": 8
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "type": "hidden",
+      "shape": "circle",
+      "x": 170,
+      "y": 706,
+      "width": 202,
+      "height": 202,
+      "layer": 1,
+      "palette": "coral",
+      "hiddenBy": [
+        "keyring",
+        "scissors",
+        "sponge",
+        "napkin",
+        "buttoncard"
+      ],
+      "goal": true
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 182,
+      "height": 140,
+      "layer": 1,
+      "palette": "olive",
+      "lockedBy": [
+        "bowl",
+        "soap",
+        "pencilcase"
+      ],
+      "goal": true,
+      "hiddenBy": [
+        "cup",
+        "tags"
+      ]
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 178,
+      "height": 214,
+      "layer": 1,
+      "palette": "sage",
+      "hiddenBy": [
+        "mug",
+        "scissors",
+        "sponge"
+      ],
+      "goal": true
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 170,
+      "y": 332,
+      "width": 156,
+      "height": 96,
+      "layer": 2,
+      "palette": "brass",
+      "hiddenBy": [
+        "spoon"
+      ],
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 172,
+      "height": 172,
+      "layer": 2,
+      "palette": "sky",
+      "hiddenBy": [
+        "notebook",
+        "cable"
+      ],
+      "goal": true
+    },
+    {
+      "id": "divider",
+      "label": "Divider",
+      "type": "obstacle",
+      "shape": "sheet",
+      "x": 320,
+      "y": 504,
+      "width": 104,
+      "height": 324,
+      "layer": 3,
+      "palette": "kraft",
+      "removable": false
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 320,
+      "y": 332,
+      "width": 168,
+      "height": 112,
+      "layer": 4,
+      "palette": "white",
+      "goal": true
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 170,
+      "y": 332,
+      "width": 72,
+      "height": 224,
+      "layer": 5,
+      "palette": "wood",
+      "goal": true
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 262,
+      "height": 198,
+      "layer": 6,
+      "palette": "navy",
+      "goal": true
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 170,
+      "y": 548,
+      "width": 124,
+      "height": 116,
+      "layer": 6,
+      "palette": "metal",
+      "linkedGroup": "stage-141-current",
+      "goal": true
+    },
+    {
+      "id": "sponge",
+      "label": "Sponge",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 548,
+      "width": 184,
+      "height": 118,
+      "layer": 7,
+      "palette": "teal",
+      "linkedGroup": "stage-141-current",
+      "goal": true
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 320,
+      "y": 706,
+      "width": 212,
+      "height": 154,
+      "layer": 8,
+      "palette": "sage",
+      "hiddenBy": [
+        "tape"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tape",
+      "label": "Tape Dispenser",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 196,
+      "height": 158,
+      "layer": 9,
+      "palette": "sage",
+      "goal": true
+    },
+    {
+      "id": "pencilcase",
+      "label": "Pencil Case",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 170,
+      "y": 548,
+      "width": 214,
+      "height": 118,
+      "layer": 10,
+      "palette": "navy",
+      "hiddenBy": [
+        "jar"
+      ],
+      "goal": true
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 214,
+      "height": 250,
+      "layer": 11,
+      "palette": "glass",
+      "goal": true
+    },
+    {
+      "id": "cup",
+      "label": "Measuring Cup",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 196,
+      "height": 160,
+      "layer": 12,
+      "palette": "glass",
+      "linkedGroup": "stage-141-gate-box-16",
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "linked",
+      "shape": "sheet",
+      "x": 500,
+      "y": 548,
+      "width": 154,
+      "height": 112,
+      "layer": 12,
+      "palette": "cream",
+      "linkedGroup": "stage-141-gate-box-16",
+      "goal": true
+    },
+    {
+      "id": "buttoncard",
+      "label": "Button Card",
+      "type": "normal",
+      "shape": "sheet",
+      "x": 170,
+      "y": 706,
+      "width": 170,
+      "height": 136,
+      "layer": 13,
+      "palette": "sage",
+      "goal": true
+    }
+  ]
+}

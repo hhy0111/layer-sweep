@@ -1,0 +1,194 @@
+{
+  "id": "stage-031",
+  "name": "Studio Lattice I",
+  "theme": "Studio Stored Gate",
+  "description": "Peel the stack, open the stored gate, and clear the final lock.",
+  "moves": 13,
+  "targetCoins": 141,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "napkin",
+    "plate",
+    "tin",
+    "box",
+    "spoon",
+    "tape",
+    "scissors",
+    "keyring",
+    "buttoncard",
+    "cup"
+  ],
+  "objects": [
+    {
+      "id": "note",
+      "label": "Bonus Note",
+      "type": "collectible",
+      "shape": "sheet",
+      "x": 500,
+      "y": 548,
+      "width": 128,
+      "height": 96,
+      "layer": 0,
+      "palette": "cream",
+      "hiddenBy": [
+        "buttoncard"
+      ],
+      "rewardCoins": 8
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 170,
+      "y": 706,
+      "width": 212,
+      "height": 154,
+      "layer": 1,
+      "palette": "sage",
+      "hiddenBy": [
+        "box"
+      ],
+      "goal": true
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "hidden",
+      "shape": "circle",
+      "x": 320,
+      "y": 706,
+      "width": 232,
+      "height": 232,
+      "layer": 1,
+      "palette": "ivory",
+      "hiddenBy": [
+        "spoon"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tin",
+      "label": "Tin",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 176,
+      "height": 156,
+      "layer": 1,
+      "palette": "tin",
+      "lockedBy": [
+        "napkin",
+        "plate"
+      ],
+      "goal": true
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 182,
+      "height": 140,
+      "layer": 2,
+      "palette": "olive",
+      "lockedBy": [
+        "buttoncard",
+        "cup"
+      ],
+      "goal": true
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 500,
+      "y": 332,
+      "width": 72,
+      "height": 224,
+      "layer": 2,
+      "palette": "wood",
+      "hiddenBy": [
+        "keyring"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tape",
+      "label": "Tape Dispenser",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 332,
+      "width": 196,
+      "height": 158,
+      "layer": 3,
+      "palette": "sage",
+      "hiddenBy": [
+        "scissors"
+      ],
+      "goal": true
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 170,
+      "y": 332,
+      "width": 124,
+      "height": 116,
+      "layer": 4,
+      "palette": "metal",
+      "goal": true
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 500,
+      "y": 332,
+      "width": 156,
+      "height": 96,
+      "layer": 5,
+      "palette": "brass",
+      "goal": true
+    },
+    {
+      "id": "buttoncard",
+      "label": "Button Card",
+      "type": "linked",
+      "shape": "sheet",
+      "x": 170,
+      "y": 548,
+      "width": 170,
+      "height": 136,
+      "layer": 6,
+      "palette": "sage",
+      "linkedGroup": "stage-031-lattice",
+      "goal": true
+    },
+    {
+      "id": "cup",
+      "label": "Measuring Cup",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 548,
+      "width": 196,
+      "height": 160,
+      "layer": 7,
+      "palette": "glass",
+      "linkedGroup": "stage-031-lattice",
+      "goal": true
+    }
+  ]
+}

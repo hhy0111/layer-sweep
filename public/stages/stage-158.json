@@ -1,0 +1,336 @@
+{
+  "id": "stage-158",
+  "name": "Pantry Current I",
+  "theme": "Pantry Cross Current",
+  "description": "Cross the reveal routes, free both keys, and close the reserve finish.",
+  "moves": 17,
+  "targetCoins": 582,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "jar",
+    "spoon",
+    "tags",
+    "soap",
+    "sponge",
+    "tin",
+    "keyring",
+    "pouch",
+    "scissors",
+    "buttoncard",
+    "pencilcase",
+    "notebook",
+    "napkin",
+    "plate",
+    "tape",
+    "box",
+    "mug",
+    "bowl"
+  ],
+  "objects": [
+    {
+      "id": "marble",
+      "label": "Marble",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 170,
+      "y": 332,
+      "width": 68,
+      "height": 68,
+      "layer": 0,
+      "palette": "sky",
+      "hiddenBy": [
+        "keyring"
+      ],
+      "rewardCoins": 10
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 214,
+      "height": 250,
+      "layer": 1,
+      "palette": "glass",
+      "lockedBy": [
+        "tags",
+        "spoon",
+        "notebook",
+        "mug"
+      ],
+      "goal": true,
+      "hiddenBy": [
+        "tape",
+        "plate"
+      ]
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 320,
+      "y": 706,
+      "width": 72,
+      "height": 224,
+      "layer": 1,
+      "palette": "wood",
+      "hiddenBy": [
+        "soap",
+        "scissors",
+        "buttoncard"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 170,
+      "y": 706,
+      "width": 154,
+      "height": 112,
+      "layer": 1,
+      "palette": "cream",
+      "hiddenBy": [
+        "sponge",
+        "scissors",
+        "buttoncard",
+        "pencilcase",
+        "box"
+      ],
+      "goal": true
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 178,
+      "height": 214,
+      "layer": 2,
+      "palette": "sage",
+      "hiddenBy": [
+        "pouch",
+        "tin"
+      ],
+      "goal": true
+    },
+    {
+      "id": "sponge",
+      "label": "Sponge",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 332,
+      "width": 184,
+      "height": 118,
+      "layer": 2,
+      "palette": "teal",
+      "hiddenBy": [
+        "keyring"
+      ],
+      "goal": true
+    },
+    {
+      "id": "divider",
+      "label": "Divider",
+      "type": "obstacle",
+      "shape": "sheet",
+      "x": 320,
+      "y": 504,
+      "width": 104,
+      "height": 324,
+      "layer": 3,
+      "palette": "kraft",
+      "removable": false
+    },
+    {
+      "id": "tin",
+      "label": "Tin",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 320,
+      "y": 332,
+      "width": 176,
+      "height": 156,
+      "layer": 4,
+      "palette": "tin",
+      "goal": true
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 170,
+      "y": 332,
+      "width": 156,
+      "height": 96,
+      "layer": 5,
+      "palette": "brass",
+      "goal": true
+    },
+    {
+      "id": "pouch",
+      "label": "Coin Pouch",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 220,
+      "height": 188,
+      "layer": 6,
+      "palette": "coral",
+      "goal": true
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 170,
+      "y": 548,
+      "width": 124,
+      "height": 116,
+      "layer": 6,
+      "palette": "metal",
+      "linkedGroup": "stage-158-current",
+      "goal": true
+    },
+    {
+      "id": "buttoncard",
+      "label": "Button Card",
+      "type": "linked",
+      "shape": "sheet",
+      "x": 500,
+      "y": 548,
+      "width": 170,
+      "height": 136,
+      "layer": 7,
+      "palette": "sage",
+      "linkedGroup": "stage-158-current",
+      "goal": true
+    },
+    {
+      "id": "pencilcase",
+      "label": "Pencil Case",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 500,
+      "y": 548,
+      "width": 214,
+      "height": 118,
+      "layer": 8,
+      "palette": "navy",
+      "goal": true
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 262,
+      "height": 198,
+      "layer": 9,
+      "palette": "navy",
+      "hiddenBy": [
+        "napkin"
+      ],
+      "goal": true
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "normal",
+      "shape": "sheet",
+      "x": 320,
+      "y": 706,
+      "width": 212,
+      "height": 154,
+      "layer": 10,
+      "palette": "sage",
+      "goal": true
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "linked",
+      "shape": "circle",
+      "x": 320,
+      "y": 706,
+      "width": 232,
+      "height": 232,
+      "layer": 11,
+      "palette": "ivory",
+      "linkedGroup": "stage-158-gate-jar-15",
+      "goal": true
+    },
+    {
+      "id": "tape",
+      "label": "Tape Dispenser",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 196,
+      "height": 158,
+      "layer": 11,
+      "palette": "sage",
+      "linkedGroup": "stage-158-gate-jar-15",
+      "goal": true
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 320,
+      "y": 332,
+      "width": 182,
+      "height": 140,
+      "layer": 12,
+      "palette": "olive",
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 172,
+      "height": 172,
+      "layer": 13,
+      "palette": "sky",
+      "hiddenBy": [
+        "bowl"
+      ],
+      "goal": true
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "type": "normal",
+      "shape": "circle",
+      "x": 170,
+      "y": 548,
+      "width": 202,
+      "height": 202,
+      "layer": 14,
+      "palette": "coral",
+      "goal": true
+    }
+  ]
+}

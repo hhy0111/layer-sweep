@@ -1,0 +1,209 @@
+{
+  "id": "stage-062",
+  "name": "Cupboard Lattice II",
+  "theme": "Cupboard Stored Gate",
+  "description": "Peel the stack, open the stored gate, and clear the final lock.",
+  "moves": 12,
+  "targetCoins": 246,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "mug",
+    "sponge",
+    "spoon",
+    "bowl",
+    "napkin",
+    "keyring",
+    "cable",
+    "box",
+    "plate",
+    "tags",
+    "pouch"
+  ],
+  "objects": [
+    {
+      "id": "leaf",
+      "label": "Leaf Charm",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 500,
+      "y": 548,
+      "width": 76,
+      "height": 76,
+      "layer": 0,
+      "palette": "moss",
+      "hiddenBy": [
+        "plate"
+      ],
+      "rewardCoins": 10
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 172,
+      "height": 172,
+      "layer": 1,
+      "palette": "sky",
+      "lockedBy": [
+        "sponge",
+        "spoon"
+      ],
+      "goal": true
+    },
+    {
+      "id": "sponge",
+      "label": "Sponge",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 184,
+      "height": 118,
+      "layer": 1,
+      "palette": "teal",
+      "hiddenBy": [
+        "bowl",
+        "pouch"
+      ],
+      "goal": true
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 320,
+      "y": 706,
+      "width": 72,
+      "height": 224,
+      "layer": 1,
+      "palette": "wood",
+      "hiddenBy": [
+        "napkin"
+      ],
+      "goal": true
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "type": "locked",
+      "shape": "circle",
+      "x": 170,
+      "y": 706,
+      "width": 202,
+      "height": 202,
+      "layer": 2,
+      "palette": "coral",
+      "lockedBy": [
+        "plate",
+        "tags"
+      ],
+      "goal": true
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 500,
+      "y": 332,
+      "width": 212,
+      "height": 154,
+      "layer": 2,
+      "palette": "sage",
+      "hiddenBy": [
+        "box"
+      ],
+      "goal": true
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 170,
+      "y": 332,
+      "width": 156,
+      "height": 96,
+      "layer": 3,
+      "palette": "brass",
+      "hiddenBy": [
+        "cable"
+      ],
+      "goal": true
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 170,
+      "y": 332,
+      "width": 168,
+      "height": 112,
+      "layer": 4,
+      "palette": "white",
+      "goal": true
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 182,
+      "height": 140,
+      "layer": 5,
+      "palette": "olive",
+      "goal": true
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "linked",
+      "shape": "circle",
+      "x": 170,
+      "y": 548,
+      "width": 232,
+      "height": 232,
+      "layer": 6,
+      "palette": "ivory",
+      "linkedGroup": "stage-062-lattice",
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "linked",
+      "shape": "sheet",
+      "x": 500,
+      "y": 548,
+      "width": 154,
+      "height": 112,
+      "layer": 7,
+      "palette": "cream",
+      "linkedGroup": "stage-062-lattice",
+      "goal": true
+    },
+    {
+      "id": "pouch",
+      "label": "Coin Pouch",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 548,
+      "width": 220,
+      "height": 188,
+      "layer": 8,
+      "palette": "coral",
+      "goal": true
+    }
+  ]
+}

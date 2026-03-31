@@ -1,0 +1,226 @@
+{
+  "id": "stage-070",
+  "name": "Cupboard Lattice III",
+  "theme": "Cupboard Stored Gate",
+  "description": "Peel the stack, open the stored gate, and clear the final lock.",
+  "moves": 13,
+  "targetCoins": 270,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "buttoncard",
+    "notebook",
+    "soap",
+    "cup",
+    "mug",
+    "tape",
+    "scissors",
+    "napkin",
+    "spoon",
+    "plate",
+    "box",
+    "tin"
+  ],
+  "objects": [
+    {
+      "id": "acorn",
+      "label": "Acorn Charm",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 500,
+      "y": 548,
+      "width": 82,
+      "height": 82,
+      "layer": 0,
+      "palette": "moss",
+      "hiddenBy": [
+        "spoon"
+      ],
+      "rewardCoins": 8
+    },
+    {
+      "id": "buttoncard",
+      "label": "Button Card",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 320,
+      "y": 706,
+      "width": 170,
+      "height": 136,
+      "layer": 1,
+      "palette": "sage",
+      "hiddenBy": [
+        "cup"
+      ],
+      "goal": true
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 262,
+      "height": 198,
+      "layer": 1,
+      "palette": "navy",
+      "lockedBy": [
+        "soap",
+        "buttoncard"
+      ],
+      "goal": true
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 178,
+      "height": 214,
+      "layer": 1,
+      "palette": "sage",
+      "hiddenBy": [
+        "mug",
+        "box"
+      ],
+      "goal": true
+    },
+    {
+      "id": "cup",
+      "label": "Measuring Cup",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 196,
+      "height": 160,
+      "layer": 2,
+      "palette": "glass",
+      "hiddenBy": [
+        "napkin"
+      ],
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 172,
+      "height": 172,
+      "layer": 2,
+      "palette": "sky",
+      "lockedBy": [
+        "spoon",
+        "plate"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tape",
+      "label": "Tape Dispenser",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 332,
+      "width": 196,
+      "height": 158,
+      "layer": 3,
+      "palette": "sage",
+      "hiddenBy": [
+        "scissors"
+      ],
+      "goal": true
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 170,
+      "y": 332,
+      "width": 124,
+      "height": 116,
+      "layer": 4,
+      "palette": "metal",
+      "goal": true
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "normal",
+      "shape": "sheet",
+      "x": 500,
+      "y": 332,
+      "width": 212,
+      "height": 154,
+      "layer": 5,
+      "palette": "sage",
+      "goal": true
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 170,
+      "y": 548,
+      "width": 72,
+      "height": 224,
+      "layer": 6,
+      "palette": "wood",
+      "linkedGroup": "stage-070-lattice",
+      "goal": true
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "linked",
+      "shape": "circle",
+      "x": 500,
+      "y": 548,
+      "width": 232,
+      "height": 232,
+      "layer": 7,
+      "palette": "ivory",
+      "linkedGroup": "stage-070-lattice",
+      "goal": true
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 320,
+      "y": 332,
+      "width": 182,
+      "height": 140,
+      "layer": 8,
+      "palette": "olive",
+      "hiddenBy": [
+        "tin"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tin",
+      "label": "Tin",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 320,
+      "y": 332,
+      "width": 176,
+      "height": 156,
+      "layer": 9,
+      "palette": "tin",
+      "goal": true
+    }
+  ]
+}

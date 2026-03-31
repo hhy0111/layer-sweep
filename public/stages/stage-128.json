@@ -1,0 +1,288 @@
+{
+  "id": "stage-128",
+  "name": "Washroom Vault I",
+  "theme": "Washroom Twin Vault",
+  "description": "Open the twin vaults in order and finish the banked latch.",
+  "moves": 16,
+  "targetCoins": 480,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "cable",
+    "sponge",
+    "tape",
+    "tin",
+    "pencilcase",
+    "pouch",
+    "spoon",
+    "cup",
+    "bowl",
+    "box",
+    "napkin",
+    "notebook",
+    "plate",
+    "scissors",
+    "tags"
+  ],
+  "objects": [
+    {
+      "id": "marble",
+      "label": "Marble",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 170,
+      "y": 332,
+      "width": 68,
+      "height": 68,
+      "layer": 0,
+      "palette": "sky",
+      "hiddenBy": [
+        "spoon"
+      ],
+      "rewardCoins": 10
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 320,
+      "y": 706,
+      "width": 168,
+      "height": 112,
+      "layer": 1,
+      "palette": "white",
+      "hiddenBy": [
+        "pouch"
+      ],
+      "goal": true
+    },
+    {
+      "id": "sponge",
+      "label": "Sponge",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 184,
+      "height": 118,
+      "layer": 1,
+      "palette": "teal",
+      "hiddenBy": [
+        "pencilcase",
+        "box",
+        "tags"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tape",
+      "label": "Tape Dispenser",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 500,
+      "y": 548,
+      "width": 196,
+      "height": 158,
+      "layer": 1,
+      "palette": "sage",
+      "hiddenBy": [
+        "bowl"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tin",
+      "label": "Tin",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 176,
+      "height": 156,
+      "layer": 1,
+      "palette": "tin",
+      "lockedBy": [
+        "cable",
+        "tape",
+        "napkin"
+      ],
+      "goal": true,
+      "hiddenBy": [
+        "plate",
+        "scissors"
+      ]
+    },
+    {
+      "id": "pencilcase",
+      "label": "Pencil Case",
+      "type": "locked",
+      "shape": "capsule",
+      "x": 170,
+      "y": 706,
+      "width": 214,
+      "height": 118,
+      "layer": 2,
+      "palette": "navy",
+      "lockedBy": [
+        "spoon",
+        "cup"
+      ],
+      "goal": true
+    },
+    {
+      "id": "pouch",
+      "label": "Coin Pouch",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 220,
+      "height": 188,
+      "layer": 2,
+      "palette": "coral",
+      "lockedBy": [
+        "sponge",
+        "bowl"
+      ],
+      "goal": true
+    },
+    {
+      "id": "divider",
+      "label": "Divider",
+      "type": "obstacle",
+      "shape": "sheet",
+      "x": 320,
+      "y": 504,
+      "width": 104,
+      "height": 324,
+      "layer": 3,
+      "palette": "kraft",
+      "removable": false
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 170,
+      "y": 332,
+      "width": 72,
+      "height": 224,
+      "layer": 4,
+      "palette": "wood",
+      "goal": true
+    },
+    {
+      "id": "cup",
+      "label": "Measuring Cup",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 196,
+      "height": 160,
+      "layer": 5,
+      "palette": "glass",
+      "goal": true
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "type": "normal",
+      "shape": "circle",
+      "x": 500,
+      "y": 332,
+      "width": 202,
+      "height": 202,
+      "layer": 6,
+      "palette": "coral",
+      "goal": true
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 182,
+      "height": 140,
+      "layer": 7,
+      "palette": "olive",
+      "goal": true
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 170,
+      "y": 706,
+      "width": 212,
+      "height": 154,
+      "layer": 8,
+      "palette": "sage",
+      "hiddenBy": [
+        "notebook"
+      ],
+      "goal": true
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 262,
+      "height": 198,
+      "layer": 9,
+      "palette": "navy",
+      "goal": true
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "linked",
+      "shape": "circle",
+      "x": 170,
+      "y": 548,
+      "width": 232,
+      "height": 232,
+      "layer": 10,
+      "palette": "ivory",
+      "linkedGroup": "stage-128-gate-tin-13",
+      "goal": true
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 320,
+      "y": 706,
+      "width": 124,
+      "height": 116,
+      "layer": 10,
+      "palette": "metal",
+      "linkedGroup": "stage-128-gate-tin-13",
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "normal",
+      "shape": "sheet",
+      "x": 320,
+      "y": 332,
+      "width": 154,
+      "height": 112,
+      "layer": 11,
+      "palette": "cream",
+      "goal": true
+    }
+  ]
+}

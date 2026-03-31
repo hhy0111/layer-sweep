@@ -1,0 +1,209 @@
+{
+  "id": "stage-051",
+  "name": "Cupboard Relay I",
+  "theme": "Cupboard Split Relay",
+  "description": "Split the reveal routes, clear the linked pair, and open the late lock.",
+  "moves": 13,
+  "targetCoins": 213,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "cable",
+    "mug",
+    "tape",
+    "bowl",
+    "plate",
+    "pencilcase",
+    "sponge",
+    "buttoncard",
+    "soap",
+    "tags",
+    "notebook"
+  ],
+  "objects": [
+    {
+      "id": "note",
+      "label": "Bonus Note",
+      "type": "collectible",
+      "shape": "sheet",
+      "x": 170,
+      "y": 332,
+      "width": 128,
+      "height": 96,
+      "layer": 0,
+      "palette": "cream",
+      "hiddenBy": [
+        "sponge"
+      ],
+      "rewardCoins": 8
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 320,
+      "y": 706,
+      "width": 168,
+      "height": 112,
+      "layer": 1,
+      "palette": "white",
+      "hiddenBy": [
+        "bowl"
+      ],
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 172,
+      "height": 172,
+      "layer": 1,
+      "palette": "sky",
+      "lockedBy": [
+        "tape",
+        "cable"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tape",
+      "label": "Tape Dispenser",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 196,
+      "height": 158,
+      "layer": 1,
+      "palette": "sage",
+      "hiddenBy": [
+        "plate",
+        "notebook"
+      ],
+      "goal": true
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "type": "hidden",
+      "shape": "circle",
+      "x": 500,
+      "y": 332,
+      "width": 202,
+      "height": 202,
+      "layer": 2,
+      "palette": "coral",
+      "hiddenBy": [
+        "buttoncard"
+      ],
+      "goal": true
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "hidden",
+      "shape": "circle",
+      "x": 170,
+      "y": 706,
+      "width": 232,
+      "height": 232,
+      "layer": 2,
+      "palette": "ivory",
+      "hiddenBy": [
+        "soap",
+        "tags"
+      ],
+      "goal": true
+    },
+    {
+      "id": "pencilcase",
+      "label": "Pencil Case",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 170,
+      "y": 332,
+      "width": 214,
+      "height": 118,
+      "layer": 3,
+      "palette": "navy",
+      "hiddenBy": [
+        "sponge"
+      ],
+      "goal": true
+    },
+    {
+      "id": "sponge",
+      "label": "Sponge",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 332,
+      "width": 184,
+      "height": 118,
+      "layer": 4,
+      "palette": "teal",
+      "goal": true
+    },
+    {
+      "id": "buttoncard",
+      "label": "Button Card",
+      "type": "normal",
+      "shape": "sheet",
+      "x": 500,
+      "y": 332,
+      "width": 170,
+      "height": 136,
+      "layer": 5,
+      "palette": "sage",
+      "goal": true
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 178,
+      "height": 214,
+      "layer": 6,
+      "palette": "sage",
+      "linkedGroup": "stage-051-relay",
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "linked",
+      "shape": "sheet",
+      "x": 500,
+      "y": 548,
+      "width": 154,
+      "height": 112,
+      "layer": 7,
+      "palette": "cream",
+      "linkedGroup": "stage-051-relay",
+      "goal": true
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 262,
+      "height": 198,
+      "layer": 8,
+      "palette": "navy",
+      "goal": true
+    }
+  ]
+}

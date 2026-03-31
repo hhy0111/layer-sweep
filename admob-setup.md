@@ -7,6 +7,17 @@
 - Real AdMob IDs are recorded in this document
 - Current game code now contains real Android AdMob integration through Capacitor
 - `src/game/AdManager.ts` uses real Android SDK calls on Android and keeps a simulated fallback on the web prototype
+- The current release concept also includes Google Play Billing for a paid daily-play entitlement
+
+## Related Billing Scope
+
+- Android billing product id: `daily_10_plays_pass`
+- Product concept: `Daily Sweep Pass`
+- Benefit: `+10` daily plays while the pass is active
+- Android billing bridge files:
+  - `src/game/BillingManager.ts`
+  - `src/game/platform/layerSweepBillingPlugin.ts`
+  - `android/app/src/main/java/com/layersweep/game/LayerSweepBillingPlugin.java`
 
 ## Important Note
 

@@ -1,0 +1,353 @@
+{
+  "id": "stage-187",
+  "name": "Reserve Crown II",
+  "theme": "Reserve Obstacle Crown",
+  "description": "Untangle both routes around the divider and finish the crown lock.",
+  "moves": 17,
+  "targetCoins": 681,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "cup",
+    "napkin",
+    "notebook",
+    "scissors",
+    "plate",
+    "pouch",
+    "tags",
+    "keyring",
+    "bowl",
+    "tape",
+    "sponge",
+    "jar",
+    "spoon",
+    "cable",
+    "buttoncard",
+    "soap",
+    "mug",
+    "box",
+    "pencilcase"
+  ],
+  "objects": [
+    {
+      "id": "leaf",
+      "label": "Leaf Charm",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 500,
+      "y": 332,
+      "width": 76,
+      "height": 76,
+      "layer": 0,
+      "palette": "moss",
+      "hiddenBy": [
+        "bowl"
+      ],
+      "rewardCoins": 10
+    },
+    {
+      "id": "cup",
+      "label": "Measuring Cup",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 196,
+      "height": 160,
+      "layer": 1,
+      "palette": "glass",
+      "hiddenBy": [
+        "tags"
+      ],
+      "goal": true
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 320,
+      "y": 332,
+      "width": 212,
+      "height": 154,
+      "layer": 1,
+      "palette": "sage",
+      "hiddenBy": [
+        "plate",
+        "jar",
+        "mug"
+      ],
+      "goal": true
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 262,
+      "height": 198,
+      "layer": 1,
+      "palette": "navy",
+      "lockedBy": [
+        "scissors",
+        "cup",
+        "napkin",
+        "spoon",
+        "box"
+      ],
+      "goal": true,
+      "hiddenBy": [
+        "buttoncard",
+        "soap"
+      ]
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 170,
+      "y": 706,
+      "width": 124,
+      "height": 116,
+      "layer": 1,
+      "palette": "metal",
+      "hiddenBy": [
+        "pouch"
+      ],
+      "goal": true
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "hidden",
+      "shape": "circle",
+      "x": 500,
+      "y": 332,
+      "width": 232,
+      "height": 232,
+      "layer": 2,
+      "palette": "ivory",
+      "hiddenBy": [
+        "bowl"
+      ],
+      "goal": true
+    },
+    {
+      "id": "pouch",
+      "label": "Coin Pouch",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 220,
+      "height": 188,
+      "layer": 2,
+      "palette": "coral",
+      "lockedBy": [
+        "tape",
+        "sponge"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 170,
+      "y": 332,
+      "width": 154,
+      "height": 112,
+      "layer": 2,
+      "palette": "cream",
+      "hiddenBy": [
+        "keyring"
+      ],
+      "goal": true
+    },
+    {
+      "id": "divider",
+      "label": "Divider",
+      "type": "obstacle",
+      "shape": "sheet",
+      "x": 320,
+      "y": 504,
+      "width": 104,
+      "height": 324,
+      "layer": 3,
+      "palette": "kraft",
+      "removable": false
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 170,
+      "y": 332,
+      "width": 156,
+      "height": 96,
+      "layer": 4,
+      "palette": "brass",
+      "goal": true
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "type": "normal",
+      "shape": "circle",
+      "x": 500,
+      "y": 332,
+      "width": 202,
+      "height": 202,
+      "layer": 5,
+      "palette": "coral",
+      "goal": true
+    },
+    {
+      "id": "tape",
+      "label": "Tape Dispenser",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 196,
+      "height": 158,
+      "layer": 6,
+      "palette": "sage",
+      "linkedGroup": "stage-187-crown",
+      "goal": true
+    },
+    {
+      "id": "sponge",
+      "label": "Sponge",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 548,
+      "width": 184,
+      "height": 118,
+      "layer": 7,
+      "palette": "teal",
+      "linkedGroup": "stage-187-crown",
+      "goal": true
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 548,
+      "width": 214,
+      "height": 250,
+      "layer": 8,
+      "palette": "glass",
+      "goal": true
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 320,
+      "y": 706,
+      "width": 72,
+      "height": 224,
+      "layer": 9,
+      "palette": "wood",
+      "hiddenBy": [
+        "cable"
+      ],
+      "goal": true
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 320,
+      "y": 706,
+      "width": 168,
+      "height": 112,
+      "layer": 10,
+      "palette": "white",
+      "goal": true
+    },
+    {
+      "id": "buttoncard",
+      "label": "Button Card",
+      "type": "linked",
+      "shape": "sheet",
+      "x": 170,
+      "y": 706,
+      "width": 170,
+      "height": 136,
+      "layer": 11,
+      "palette": "sage",
+      "linkedGroup": "stage-187-gate-notebook-16",
+      "goal": true
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 178,
+      "height": 214,
+      "layer": 11,
+      "palette": "sage",
+      "linkedGroup": "stage-187-gate-notebook-16",
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 172,
+      "height": 172,
+      "layer": 12,
+      "palette": "sky",
+      "goal": true
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 320,
+      "y": 332,
+      "width": 182,
+      "height": 140,
+      "layer": 13,
+      "palette": "olive",
+      "hiddenBy": [
+        "pencilcase"
+      ],
+      "goal": true
+    },
+    {
+      "id": "pencilcase",
+      "label": "Pencil Case",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 320,
+      "y": 332,
+      "width": 214,
+      "height": 118,
+      "layer": 14,
+      "palette": "navy",
+      "goal": true
+    }
+  ]
+}

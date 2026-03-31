@@ -15,6 +15,7 @@ declare global {
     render_game_to_text: () => string;
     render_audio_debug: () => string;
     render_ad_debug: () => string;
+    render_billing_debug: () => string;
     run_ad_placement_test: (placement: AdPlacementDebugAction) => Promise<string>;
     show_ad_privacy_options: () => Promise<void>;
     reset_admob_consent: () => Promise<boolean>;

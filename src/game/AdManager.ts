@@ -23,7 +23,9 @@ import {
 import { DailyRewardStatus, GameProgressData } from './core/types';
 import type { OverlayFrame } from './data/adLayout';
 import { AD_UNIT_KEYS, AdUnitKey, adMobManifest } from './data/adManifest';
+import { LocalizationManager } from './LocalizationManager';
 import { LayerSweepAds } from './platform/layerSweepAdsPlugin';
+import { ENABLE_AD_TESTING_TOOLS } from './runtimeConfig';
 
 export interface MenuAdSnapshot {
   renderMode: 'canvas' | 'native-overlay';
@@ -100,7 +102,8 @@ function createShowCounts(): Record<AdUnitKey, number> {
 
 export class AdManager {
   private static readonly MAX_DEBUG_EVENTS = 24;
-  private readonly provider: AdProvider = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android'
+  private readonly provider: AdProvider = Capacitor.isNativePlatform()
+    && Capacitor.getPlatform() === 'android'
     ? 'android-native'
     : 'simulated-web';
   private launchAttempted = false;
@@ -118,6 +121,8 @@ export class AdManager {
   private consentInfo: AdmobConsentInfo | null = null;
   private consentRefreshError: string | null = null;
   private nativeListenersBound = false;
+
+  constructor(private readonly i18n: LocalizationManager) {}
 
   async showAppOpenLaunch(): Promise<boolean> {
     if (this.launchShown) {
@@ -161,6 +166,10 @@ export class AdManager {
   }
 
   async showRewardedDailyBonus(): Promise<boolean> {
+    return this.showRewardedUnit('rewarded_daily_bonus');
+  }
+
+  async showRewardedPlayRefill(): Promise<boolean> {
     return this.showRewardedUnit('rewarded_daily_bonus');
   }
 
@@ -252,28 +261,28 @@ export class AdManager {
   getMenuPlacements(progress: GameProgressData, dailyReward: DailyRewardStatus): MenuAdSnapshot {
     const clearedCount = progress.completedStageIds.length;
     const readyDailyBody = dailyReward.rewardHints > 0
-      ? `Claim ${dailyReward.rewardCoins}C + ${dailyReward.rewardHints}H before the next board.`
-      : `Claim ${dailyReward.rewardCoins} bonus coins before the next board.`;
+      ? this.i18n.format('ads.readyDailyBody', { coins: dailyReward.rewardCoins, hints: dailyReward.rewardHints })
+      : this.i18n.format('ads.readyDailyBodyCoinsOnly', { coins: dailyReward.rewardCoins });
     const stockBody = progress.hintCharges === 0
-      ? 'Hint stock is empty. Rewarded ads can refill tactical help mid-board.'
-      : 'Rewarded boosts stay ready when a board gets tight.';
+      ? this.i18n.localize('Hint stock is empty. Rewarded ads can refill tactical help mid-board.')
+      : this.i18n.localize('Rewarded boosts stay ready when a board gets tight.');
     const canShowNativeOverlay = this.provider === 'android-native' && this.canRequestAds();
 
     return {
       renderMode: canShowNativeOverlay ? 'native-overlay' : 'canvas',
       consentStatusLabel: this.getConsentStatusLabel(),
-      testingLabel: this.getTestingStatusLabel(),
-      privacyActionLabel: this.provider === 'android-native' ? 'Privacy' : 'Android Only',
+      testingLabel: this.shouldSurfaceTestingLabel() ? this.getTestingStatusLabel() : '',
+      privacyActionLabel: this.provider === 'android-native' ? this.i18n.localize('Privacy') : this.i18n.localize('Android Only'),
       privacyActionEnabled: this.provider === 'android-native',
-      qaPanelEnabled: this.provider === 'android-native' && this.isTestingEnabled(),
-      bannerLabel: canShowNativeOverlay ? 'Android banner slot active in menu' : this.getBannerFallbackLabel(),
+      qaPanelEnabled: this.shouldEnableQaPanel(),
+      bannerLabel: canShowNativeOverlay ? this.i18n.localize('Android banner slot active in menu') : this.getBannerFallbackLabel(),
       bannerUnitId: this.getAdUnitId('banner_meta_menu'),
-      nativeBadge: canShowNativeOverlay ? 'Sponsored Offer' : this.getNativeFallbackBadge(),
+      nativeBadge: canShowNativeOverlay ? this.i18n.localize('Sponsored Offer') : this.getNativeFallbackBadge(),
       nativeTitle: canShowNativeOverlay
-        ? dailyReward.claimable ? 'Daily Bonus Ready' : clearedCount > 0 ? 'Stage Boost Offer' : 'Fresh Start Tip'
+        ? dailyReward.claimable ? this.i18n.localize('Daily Bonus Ready') : clearedCount > 0 ? this.i18n.localize('Stage Boost Offer') : this.i18n.localize('Fresh Start Tip')
         : this.getNativeFallbackTitle(),
       nativeBody: canShowNativeOverlay ? (dailyReward.claimable ? readyDailyBody : stockBody) : this.getNativeFallbackBody(),
-      nativeCta: canShowNativeOverlay ? (dailyReward.claimable ? 'Daily Ad' : 'Native Ready') : this.getNativeFallbackCta(),
+      nativeCta: canShowNativeOverlay ? (dailyReward.claimable ? this.i18n.localize('Daily Ad') : this.i18n.localize('Native Ready')) : this.getNativeFallbackCta(),
       nativeUnitId: this.getAdUnitId('native_offer_card')
     };
   }
@@ -337,6 +346,10 @@ export class AdManager {
   }
 
   async resetConsentForDebug(): Promise<boolean> {
+    if (!ENABLE_AD_TESTING_TOOLS) {
+      return false;
+    }
+
     if (this.provider === 'simulated-web') {
       return false;
     }
@@ -691,6 +704,10 @@ export class AdManager {
   }
 
   private isTestingEnabled(): boolean {
+    if (!ENABLE_AD_TESTING_TOOLS) {
+      return false;
+    }
+
     if (typeof window === 'undefined') {
       return false;
     }
@@ -832,34 +849,34 @@ export class AdManager {
 
   private getConsentStatusLabel(): string {
     if (this.provider === 'simulated-web') {
-      return 'Web ads simulated';
+      return this.i18n.localize('Web ads simulated');
     }
 
     if (this.shouldAllowDebugAdsWithoutConsent()) {
-      return 'Debug test ads ready';
+      return this.i18n.localize('Debug test ads ready');
     }
 
     if (this.consentRefreshError) {
-      return 'Consent check failed';
+      return this.i18n.localize('Consent check failed');
     }
 
     if (!this.consentInfo) {
-      return 'Consent pending';
+      return this.i18n.localize('Consent pending');
     }
 
     if (this.consentInfo.canRequestAds) {
-      return 'Ads ready on Android';
+      return this.i18n.localize('Ads ready on Android');
     }
 
     switch (this.consentInfo.status) {
       case AdmobConsentStatus.REQUIRED:
-        return 'Consent required before ads';
+        return this.i18n.localize('Consent required before ads');
       case AdmobConsentStatus.OBTAINED:
-        return 'Consent saved';
+        return this.i18n.localize('Consent saved');
       case AdmobConsentStatus.NOT_REQUIRED:
-        return 'Consent not required';
+        return this.i18n.localize('Consent not required');
       default:
-        return 'Consent info refreshing';
+        return this.i18n.localize('Consent info refreshing');
     }
   }
 
@@ -870,93 +887,93 @@ export class AdManager {
 
     const deviceCount = this.getTestingDeviceIds().length;
     const geography = this.getDebugGeographyKey();
-    const geographyLabel = geography === 'DISABLED' ? 'auto geography' : geography;
-    const unitLabel = this.shouldUseDemoAdUnits() ? 'demo units' : 'account units';
+    const geographyLabel = geography === 'DISABLED' ? this.i18n.localize('auto geography') : geography;
+    const unitLabel = this.shouldUseDemoAdUnits() ? this.i18n.localize('demo units') : this.i18n.localize('account units');
     return deviceCount > 0
-      ? `Test ads on (${deviceCount}) ${geographyLabel} ${unitLabel}`
-      : `Test ads on ${geographyLabel} ${unitLabel}`;
+      ? this.i18n.format('ads.testingStatusWithDevices', { count: deviceCount, geography: geographyLabel, units: unitLabel })
+      : this.i18n.format('ads.testingStatusNoDevices', { geography: geographyLabel, units: unitLabel });
   }
 
   private getBannerFallbackLabel(): string {
     if (this.provider === 'simulated-web') {
-      return 'Android banner slot active in menu';
+      return this.i18n.localize('Android banner slot active in menu');
     }
 
     if (this.shouldAllowDebugAdsWithoutConsent()) {
-      return 'Android banner slot active in debug test mode';
+      return this.i18n.localize('Android banner slot active in debug test mode');
     }
 
     if (this.consentRefreshError) {
-      return 'Ads unavailable while consent check is offline';
+      return this.i18n.localize('Ads unavailable while consent check is offline');
     }
 
-    return this.canRequestAds() ? 'Android banner slot active in menu' : 'Ads waiting for consent';
+    return this.canRequestAds() ? this.i18n.localize('Android banner slot active in menu') : this.i18n.localize('Ads waiting for consent');
   }
 
   private getNativeFallbackBadge(): string {
     if (this.provider === 'simulated-web') {
-      return 'Sponsored Offer';
+      return this.i18n.localize('Sponsored Offer');
     }
 
     if (this.shouldAllowDebugAdsWithoutConsent()) {
-      return 'Test Mode';
+      return this.i18n.localize('Test Mode');
     }
 
     if (this.consentRefreshError) {
-      return 'Offline';
+      return this.i18n.localize('Offline');
     }
 
-    return this.canRequestAds() ? 'Sponsored Offer' : 'Privacy Setup';
+    return this.canRequestAds() ? this.i18n.localize('Sponsored Offer') : this.i18n.localize('Privacy Setup');
   }
 
   private getNativeFallbackTitle(): string {
     if (this.shouldAllowDebugAdsWithoutConsent()) {
-      return 'Debug Test Ad Ready';
+      return this.i18n.localize('Debug Test Ad Ready');
     }
 
     if (this.consentRefreshError) {
-      return 'Consent Check Failed';
+      return this.i18n.localize('Consent Check Failed');
     }
 
     if (this.canRequestAds()) {
-      return 'Stage Boost Offer';
+      return this.i18n.localize('Stage Boost Offer');
     }
 
-    return this.provider === 'android-native' ? 'Consent Required' : 'Fresh Start Tip';
+    return this.provider === 'android-native' ? this.i18n.localize('Consent Required') : this.i18n.localize('Fresh Start Tip');
   }
 
   private getNativeFallbackBody(): string {
     if (this.shouldAllowDebugAdsWithoutConsent()) {
-      return 'Debug mode is using Google demo ad units so emulator flows can be verified even when consent info cannot refresh on this device.';
+      return this.i18n.localize('Debug mode is using Google demo ad units so emulator flows can be verified even when consent info cannot refresh on this device.');
     }
 
     if (this.canRequestAds()) {
-      return 'Android native ads render as an overlay on real devices.';
+      return this.i18n.localize('Android native ads render as an overlay on real devices.');
     }
 
     if (this.consentRefreshError) {
-      return 'The emulator could not reach Google services, so Android ads stay disabled until consent info can refresh.';
+      return this.i18n.localize('The emulator could not reach Google services, so Android ads stay disabled until consent info can refresh.');
     }
 
     return this.provider === 'android-native'
-      ? 'Review consent choices once, then the Android banner and native placements can load.'
-      : 'Rewarded boosts stay ready when a board gets tight.';
+      ? this.i18n.localize('Review consent choices once, then the Android banner and native placements can load.')
+      : this.i18n.localize('Rewarded boosts stay ready when a board gets tight.');
   }
 
   private getNativeFallbackCta(): string {
     if (this.shouldAllowDebugAdsWithoutConsent()) {
-      return 'Test Ready';
+      return this.i18n.localize('Test Ready');
     }
 
     if (this.consentRefreshError) {
-      return 'Retry Later';
+      return this.i18n.localize('Retry Later');
     }
 
     if (this.provider === 'android-native' && !this.canRequestAds()) {
-      return 'Open Privacy';
+      return this.i18n.localize('Open Privacy');
     }
 
-    return 'Native Ready';
+    return this.i18n.localize('Native Ready');
   }
 
   private getDebugFormatForUnit(key: AdUnitKey): AdLifecycleDebugEntry['format'] {
@@ -1006,6 +1023,14 @@ export class AdManager {
     return this.provider === 'android-native'
       && this.isTestingEnabled()
       && this.isConsentBypassForDebugEnabled();
+  }
+
+  private shouldSurfaceTestingLabel(): boolean {
+    return ENABLE_AD_TESTING_TOOLS && this.provider === 'android-native' && this.isTestingEnabled();
+  }
+
+  private shouldEnableQaPanel(): boolean {
+    return ENABLE_AD_TESTING_TOOLS && this.provider === 'android-native' && this.isTestingEnabled();
   }
 
   private shouldAllowDebugAdsWithoutConsent(): boolean {

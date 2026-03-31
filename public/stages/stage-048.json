@@ -1,0 +1,176 @@
+{
+  "id": "stage-048",
+  "name": "Studio Archive III",
+  "theme": "Studio Twin Stack",
+  "description": "Run two stacked reveal lines and unlock the archive finish.",
+  "moves": 12,
+  "targetCoins": 192,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "cable",
+    "pouch",
+    "tags",
+    "box",
+    "napkin",
+    "sponge",
+    "bowl",
+    "tape",
+    "spoon"
+  ],
+  "objects": [
+    {
+      "id": "marble",
+      "label": "Marble",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 170,
+      "y": 706,
+      "width": 68,
+      "height": 68,
+      "layer": 0,
+      "palette": "sky",
+      "hiddenBy": [
+        "spoon"
+      ],
+      "rewardCoins": 10
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 320,
+      "y": 706,
+      "width": 168,
+      "height": 112,
+      "layer": 1,
+      "palette": "white",
+      "hiddenBy": [
+        "box",
+        "bowl"
+      ],
+      "goal": true
+    },
+    {
+      "id": "pouch",
+      "label": "Coin Pouch",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 220,
+      "height": 188,
+      "layer": 1,
+      "palette": "coral",
+      "lockedBy": [
+        "tags",
+        "cable"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 170,
+      "y": 706,
+      "width": 154,
+      "height": 112,
+      "layer": 1,
+      "palette": "cream",
+      "hiddenBy": [
+        "napkin"
+      ],
+      "goal": true
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 182,
+      "height": 140,
+      "layer": 2,
+      "palette": "olive",
+      "hiddenBy": [
+        "tape",
+        "sponge"
+      ],
+      "goal": true
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 170,
+      "y": 706,
+      "width": 212,
+      "height": 154,
+      "layer": 2,
+      "palette": "sage",
+      "hiddenBy": [
+        "spoon"
+      ],
+      "goal": true
+    },
+    {
+      "id": "sponge",
+      "label": "Sponge",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 332,
+      "width": 184,
+      "height": 118,
+      "layer": 4,
+      "palette": "teal",
+      "goal": true
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "type": "normal",
+      "shape": "circle",
+      "x": 170,
+      "y": 548,
+      "width": 202,
+      "height": 202,
+      "layer": 5,
+      "palette": "coral",
+      "goal": true
+    },
+    {
+      "id": "tape",
+      "label": "Tape Dispenser",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 196,
+      "height": 158,
+      "layer": 6,
+      "palette": "sage",
+      "goal": true
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 170,
+      "y": 706,
+      "width": 72,
+      "height": 224,
+      "layer": 7,
+      "palette": "wood",
+      "goal": true
+    }
+  ]
+}

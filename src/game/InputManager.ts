@@ -1,4 +1,5 @@
 import { AD_PLACEMENT_DEBUG_ACTIONS, type AdPlacementDebugAction } from './data/adDebugPlacements';
+import { ENABLE_AD_TESTING_TOOLS, ENABLE_INTERNAL_DEBUG_TOOLS } from './runtimeConfig';
 
 interface InputCallbacks {
   onUserGesture: () => void;
@@ -18,7 +19,7 @@ export class InputManager {
     const key = event.key.toLowerCase();
     this.callbacks.onUserGesture();
 
-    if (key === 'd') {
+    if (key === 'd' && ENABLE_INTERNAL_DEBUG_TOOLS) {
       this.callbacks.onToggleDebug();
     } else if (key === 'r') {
       this.callbacks.onRestart();
@@ -26,13 +27,13 @@ export class InputManager {
       this.callbacks.onMenu();
     } else if (key === 'h') {
       this.callbacks.onHint();
-    } else if (key === 'p') {
+    } else if (key === 'p' && ENABLE_INTERNAL_DEBUG_TOOLS) {
       this.callbacks.onManagePrivacyOptions();
     } else if (key === 's') {
       this.callbacks.onToggleAudio();
     } else if (key === 'f') {
       this.callbacks.onFullscreen();
-    } else if (this.callbacks.isAdPlacementTestInputEnabled()) {
+    } else if (ENABLE_AD_TESTING_TOOLS && this.callbacks.isAdPlacementTestInputEnabled()) {
       const action = this.getAdPlacementActionForKey(key);
       if (action) {
         this.callbacks.onRunAdPlacementTest(action);

@@ -1,0 +1,194 @@
+{
+  "id": "stage-038",
+  "name": "Studio Relay II",
+  "theme": "Studio Split Relay",
+  "description": "Split the reveal routes, clear the linked pair, and open the late lock.",
+  "moves": 12,
+  "targetCoins": 162,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "bowl",
+    "mug",
+    "scissors",
+    "cup",
+    "pouch",
+    "jar",
+    "box",
+    "tags",
+    "soap",
+    "spoon"
+  ],
+  "objects": [
+    {
+      "id": "marble",
+      "label": "Marble",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 170,
+      "y": 332,
+      "width": 68,
+      "height": 68,
+      "layer": 0,
+      "palette": "sky",
+      "hiddenBy": [
+        "box"
+      ],
+      "rewardCoins": 10
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "type": "locked",
+      "shape": "circle",
+      "x": 500,
+      "y": 706,
+      "width": 202,
+      "height": 202,
+      "layer": 1,
+      "palette": "coral",
+      "lockedBy": [
+        "mug",
+        "scissors"
+      ],
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 172,
+      "height": 172,
+      "layer": 1,
+      "palette": "sky",
+      "hiddenBy": [
+        "cup"
+      ],
+      "goal": true
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 320,
+      "y": 706,
+      "width": 124,
+      "height": 116,
+      "layer": 1,
+      "palette": "metal",
+      "hiddenBy": [
+        "pouch"
+      ],
+      "goal": true
+    },
+    {
+      "id": "cup",
+      "label": "Measuring Cup",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 196,
+      "height": 160,
+      "layer": 2,
+      "palette": "glass",
+      "hiddenBy": [
+        "soap",
+        "spoon"
+      ],
+      "goal": true
+    },
+    {
+      "id": "pouch",
+      "label": "Coin Pouch",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 220,
+      "height": 188,
+      "layer": 2,
+      "palette": "coral",
+      "hiddenBy": [
+        "tags"
+      ],
+      "goal": true
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 332,
+      "width": 214,
+      "height": 250,
+      "layer": 3,
+      "palette": "glass",
+      "hiddenBy": [
+        "box"
+      ],
+      "goal": true
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 332,
+      "width": 182,
+      "height": 140,
+      "layer": 4,
+      "palette": "olive",
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "normal",
+      "shape": "sheet",
+      "x": 500,
+      "y": 332,
+      "width": 154,
+      "height": 112,
+      "layer": 5,
+      "palette": "cream",
+      "goal": true
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 178,
+      "height": 214,
+      "layer": 6,
+      "palette": "sage",
+      "linkedGroup": "stage-038-relay",
+      "goal": true
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 500,
+      "y": 548,
+      "width": 72,
+      "height": 224,
+      "layer": 7,
+      "palette": "wood",
+      "linkedGroup": "stage-038-relay",
+      "goal": true
+    }
+  ]
+}

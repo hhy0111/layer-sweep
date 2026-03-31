@@ -1,0 +1,275 @@
+{
+  "id": "stage-101",
+  "name": "Archive Lattice I",
+  "theme": "Archive Stored Gate",
+  "description": "Peel the stack, open the stored gate, and clear the final lock.",
+  "moves": 15,
+  "targetCoins": 387,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "cable",
+    "notebook",
+    "spoon",
+    "keyring",
+    "mug",
+    "tin",
+    "napkin",
+    "plate",
+    "tape",
+    "buttoncard",
+    "bowl",
+    "box",
+    "cup",
+    "scissors",
+    "tags"
+  ],
+  "objects": [
+    {
+      "id": "note",
+      "label": "Bonus Note",
+      "type": "collectible",
+      "shape": "sheet",
+      "x": 500,
+      "y": 548,
+      "width": 128,
+      "height": 96,
+      "layer": 0,
+      "palette": "cream",
+      "hiddenBy": [
+        "tape"
+      ],
+      "rewardCoins": 8
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 170,
+      "y": 706,
+      "width": 168,
+      "height": 112,
+      "layer": 1,
+      "palette": "white",
+      "hiddenBy": [
+        "mug",
+        "bowl"
+      ],
+      "goal": true
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 262,
+      "height": 198,
+      "layer": 1,
+      "palette": "navy",
+      "lockedBy": [
+        "cable",
+        "spoon",
+        "box"
+      ],
+      "goal": true,
+      "hiddenBy": [
+        "scissors",
+        "tags"
+      ]
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 320,
+      "y": 706,
+      "width": 72,
+      "height": 224,
+      "layer": 1,
+      "palette": "wood",
+      "hiddenBy": [
+        "keyring"
+      ],
+      "goal": true
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 500,
+      "y": 332,
+      "width": 156,
+      "height": 96,
+      "layer": 2,
+      "palette": "brass",
+      "hiddenBy": [
+        "plate"
+      ],
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 172,
+      "height": 172,
+      "layer": 2,
+      "palette": "sky",
+      "lockedBy": [
+        "tape",
+        "buttoncard"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tin",
+      "label": "Tin",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 332,
+      "width": 176,
+      "height": 156,
+      "layer": 3,
+      "palette": "tin",
+      "hiddenBy": [
+        "napkin"
+      ],
+      "goal": true
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "normal",
+      "shape": "sheet",
+      "x": 170,
+      "y": 332,
+      "width": 212,
+      "height": 154,
+      "layer": 4,
+      "palette": "sage",
+      "goal": true
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "normal",
+      "shape": "circle",
+      "x": 500,
+      "y": 332,
+      "width": 232,
+      "height": 232,
+      "layer": 5,
+      "palette": "ivory",
+      "goal": true
+    },
+    {
+      "id": "tape",
+      "label": "Tape Dispenser",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 196,
+      "height": 158,
+      "layer": 6,
+      "palette": "sage",
+      "linkedGroup": "stage-101-lattice",
+      "goal": true
+    },
+    {
+      "id": "buttoncard",
+      "label": "Button Card",
+      "type": "linked",
+      "shape": "sheet",
+      "x": 500,
+      "y": 548,
+      "width": 170,
+      "height": 136,
+      "layer": 7,
+      "palette": "sage",
+      "linkedGroup": "stage-101-lattice",
+      "goal": true
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "type": "normal",
+      "shape": "circle",
+      "x": 170,
+      "y": 706,
+      "width": 202,
+      "height": 202,
+      "layer": 8,
+      "palette": "coral",
+      "goal": true
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 320,
+      "y": 332,
+      "width": 182,
+      "height": 140,
+      "layer": 9,
+      "palette": "olive",
+      "hiddenBy": [
+        "cup"
+      ],
+      "goal": true
+    },
+    {
+      "id": "cup",
+      "label": "Measuring Cup",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 320,
+      "y": 332,
+      "width": 196,
+      "height": 160,
+      "layer": 10,
+      "palette": "glass",
+      "goal": true
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 170,
+      "y": 548,
+      "width": 124,
+      "height": 116,
+      "layer": 11,
+      "palette": "metal",
+      "linkedGroup": "stage-101-gate-notebook-14",
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "linked",
+      "shape": "sheet",
+      "x": 500,
+      "y": 548,
+      "width": 154,
+      "height": 112,
+      "layer": 11,
+      "palette": "cream",
+      "linkedGroup": "stage-101-gate-notebook-14",
+      "goal": true
+    }
+  ]
+}

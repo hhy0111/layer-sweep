@@ -1,12 +1,13 @@
 {
   "name": "layer-puzzle-mvp",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "generate:stages": "node scripts/generate_stage_expansion.mjs",
     "android:copy": "npx cap copy android",
     "android:sync": "npm run build && npx cap sync android",
     "android:open": "npx cap open android"

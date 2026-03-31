@@ -2,16 +2,19 @@ import { Container, Graphics } from 'pixi.js';
 import { AdManager } from './AdManager';
 import { AnimationManager } from './AnimationManager';
 import { AudioManager } from './AudioManager';
+import { BillingManager } from './BillingManager';
 import { DebugManager } from './DebugManager';
 import { EffectManager } from './EffectManager';
 import { LayerBoardManager } from './LayerBoardManager';
 import { ProgressManager } from './ProgressManager';
 import { StageManager } from './StageManager';
 import { BOARD_FRAME, GAME_HEIGHT, GAME_WIDTH } from './core/config';
-import { GameMode, StageData } from './core/types';
+import { DailyPlayStatus, GameMode, StageData } from './core/types';
 import { MENU_NATIVE_AD_FRAME } from './data/adLayout';
 import type { AdPlacementDebugAction } from './data/adDebugPlacements';
 import { stageManifest } from './data/stageManifest';
+import { LocalizationManager, type LanguageCode } from './LocalizationManager';
+import { ENABLE_AD_TESTING_TOOLS, ENABLE_INTERNAL_DEBUG_TOOLS } from './runtimeConfig';
 import { UIManager } from './UIManager';
 
 const TRANSITION_REWARD_COINS = 20;
@@ -21,6 +24,8 @@ const SHOP_CONTINUE_COST = 50;
 const SHOP_FOCUS_PACK_COST = 55;
 const SHOP_RECOVERY_PACK_COST = 70;
 const HELP_STORAGE_KEY = 'layer-sweep-help-seen-v1';
+const CAREFUL_MODE_START_STAGE_INDEX = 5;
+const INVALID_TAP_MOVE_PENALTY = 1;
 
 export class GameManager {
   private readonly background = new Graphics();
@@ -33,7 +38,9 @@ export class GameManager {
   private readonly stageManager = new StageManager();
   private readonly progressManager = new ProgressManager(stageManifest.length);
   private readonly animationManager = new AnimationManager();
-  private readonly adManager = new AdManager();
+  private readonly i18n = new LocalizationManager();
+  private readonly adManager = new AdManager(this.i18n);
+  private readonly billingManager = new BillingManager(this.i18n);
   private readonly effectManager = new EffectManager(this.effectRoot);
   private readonly debugManager = new DebugManager(this.debugRoot);
   private readonly boardManager = new LayerBoardManager(
@@ -42,7 +49,7 @@ export class GameManager {
     this.effectManager,
     (message) => this.debugManager.log(message)
   );
-  private readonly uiManager = new UIManager(this.uiRoot, GAME_WIDTH, GAME_HEIGHT, {
+  private readonly uiManager = new UIManager(this.uiRoot, GAME_WIDTH, GAME_HEIGHT, this.i18n, {
     onStartStage: (index) => {
       void this.startStage(index);
     },
@@ -79,8 +86,14 @@ export class GameManager {
     onClaimDailyReward: () => {
       void this.claimDailyReward();
     },
+    onClaimDailyPlayRefill: () => {
+      void this.claimDailyPlayRefill();
+    },
     onClaimTransitionReward: () => {
       void this.claimTransitionReward();
+    },
+    onBuyDailyPlayPass: () => {
+      void this.buyDailyPlayPass();
     },
     onBuyHintCharge: () => {
       this.buyHintCharge();
@@ -99,6 +112,12 @@ export class GameManager {
     },
     onRunAdPlacementTest: (action) => {
       void this.runAdPlacementTest(action);
+    },
+    onSetLanguage: (language) => {
+      this.setLanguage(language);
+    },
+    onMenuOverlayVisibilityChange: (visible) => {
+      void this.syncMenuPlacementsForOverlay(visible);
     }
   });
 
@@ -113,11 +132,16 @@ export class GameManager {
   private resultWasWin = false;
   private transitionRewardUsed = false;
   private autoHelpPending = false;
+  private stageMistakes = 0;
+  private hintUsedThisStage = false;
+  private carefulModeIntroShown = false;
   private viewportMetrics = {
     sceneX: 0,
     sceneY: 0,
     scale: 1
   };
+  private menuOverlayVisible = false;
+  private menuPlacementSync: Promise<void> = Promise.resolve();
 
   constructor(private readonly root: Container, private readonly audioManager: AudioManager) {
     this.root.addChild(this.background, this.dangerOverlay, this.boardRoot, this.effectRoot, this.uiRoot, this.debugRoot);
@@ -132,6 +156,7 @@ export class GameManager {
   async init(): Promise<void> {
     this.mode = 'menu';
     this.autoHelpPending = this.shouldAutoShowHelp();
+    await this.billingManager.init();
     this.uiManager.setAudioEnabled(this.audioManager.isEnabled());
     this.uiManager.setHintCount(this.progressManager.getSnapshot().hintCharges);
     this.showMenu();
@@ -152,24 +177,54 @@ export class GameManager {
   }
 
   async startStage(index: number): Promise<void> {
+    const startedFromResult = this.mode === 'result';
+
     if (!this.progressManager.isUnlocked(index)) {
-      this.uiManager.showToast('Stage locked', 0xf1d7bd);
+      this.uiManager.showToast(this.i18n.localize('Stage locked'), 0xf1d7bd);
       this.debugManager.log(`Locked stage ${index + 1}`);
+      this.updateDebug();
+      return;
+    }
+
+    const dailyPlayStatus = this.getDailyPlayStatus();
+    if (!dailyPlayStatus.canSpendAttempt) {
+      if (startedFromResult) {
+        this.showMenu();
+      }
+      this.uiManager.showToast(this.i18n.localize('No plays left today'), 0xf1d7bd);
+      this.debugManager.log('Daily play limit reached');
       this.updateDebug();
       return;
     }
 
     this.mode = 'loading';
     this.currentStageIndex = index;
+    const stage = await this.stageManager.loadStage(index);
+    const spendResult = this.progressManager.spendDailyPlayAttempt(
+      this.getTodayKey(),
+      this.billingManager.getDailyBonusAttempts()
+    );
+
+    if (!spendResult.success) {
+      this.mode = 'menu';
+      this.showMenu();
+      this.uiManager.showToast(this.i18n.localize('No plays left today'), 0xf1d7bd);
+      this.debugManager.log('Daily play spend rejected');
+      this.updateDebug();
+      return;
+    }
+
     await this.adManager.hideMenuPlacements();
     this.progressManager.markStageOpened(index);
-    this.currentStage = await this.stageManager.loadStage(index);
+    this.currentStage = stage;
     this.movesLeft = this.currentStage.moves;
     this.coins = 0;
     this.continueUsed = false;
     this.extraMovesUsed = false;
     this.resultWasWin = false;
     this.transitionRewardUsed = false;
+    this.stageMistakes = 0;
+    this.hintUsedThisStage = false;
 
     this.boardManager.loadStage(this.currentStage);
     this.boardRoot.visible = true;
@@ -181,8 +236,8 @@ export class GameManager {
     this.uiManager.setHintCount(this.progressManager.getSnapshot().hintCharges);
     this.uiManager.hideResult();
     this.uiManager.showHud(
-      this.currentStage.name,
-      this.currentStage.description,
+      this.i18n.localize(this.currentStage.name),
+      this.i18n.localize(this.currentStage.description),
       this.currentStageIndex,
       this.stageManager.getStageCount()
     );
@@ -193,8 +248,12 @@ export class GameManager {
       coins: this.coins
     });
     this.uiManager.setExtraMovesState(true, false, this.progressManager.getSnapshot().extraMoveCharges > 0);
+    if (this.isCarefulModeActive() && !this.carefulModeIntroShown) {
+      this.uiManager.showToast(this.getCarefulModeToastLabel(), 0xf6efbe);
+      this.carefulModeIntroShown = true;
+    }
 
-    this.debugManager.log(`Stage start ${this.currentStage.id}`);
+    this.debugManager.log(`Stage start ${this.currentStage.id} (${spendResult.attemptsRemaining} plays left)`);
     this.updateDebug();
   }
 
@@ -220,21 +279,23 @@ export class GameManager {
   showMenu(): void {
     const progress = this.progressManager.getSnapshot();
     const dailyReward = this.progressManager.getDailyRewardStatus(this.getTodayKey());
+    const dailyPlay = this.getDailyPlayStatus();
+    const dailyPass = this.billingManager.getSnapshot().products.daily_play_pass;
 
     this.mode = 'menu';
     this.resultWasWin = false;
     this.boardRoot.visible = false;
     this.effectRoot.visible = false;
     this.audioManager.enterMenu();
-    void this.adManager.showMenuPlacements(this.getMenuNativeOverlayFrame());
     this.uiManager.setAudioEnabled(this.audioManager.isEnabled());
     this.uiManager.setHintCount(progress.hintCharges);
     this.uiManager.showMenu(
       stageManifest.map((stage, index) => ({
         index,
-        title: stage.title,
-        flavor: stage.flavor,
+        title: this.i18n.localize(stage.title),
+        flavor: this.i18n.localize(stage.flavor),
         locked: !this.progressManager.isUnlocked(index),
+        playLocked: dailyPlay.attemptsRemaining <= 0,
         completed: progress.completedStageIds.includes(stage.id),
         recommended: index === progress.lastPlayedStageIndex && this.progressManager.isUnlocked(index),
         bestCoins: progress.bestCoinsByStage[stage.id],
@@ -249,9 +310,31 @@ export class GameManager {
         extraMoveCharges: progress.extraMoveCharges,
         continueCharges: progress.continueCharges,
         collectionCount: progress.collectedItemIds.length,
+        dailyPlayLabel: this.i18n.format('menu.dailyPlays', {
+          remaining: dailyPlay.attemptsRemaining,
+          total: dailyPlay.totalAttempts
+        }),
+        dailyPlayDetail: dailyReward.claimable
+          ? `${this.getDailyRewardLabel(dailyReward.rewardCoins, dailyReward.rewardHints, true)} | ${this.getDailyPassSummaryLabel(dailyPlay)}`
+          : `${this.getDailyRewardLabel(dailyReward.rewardCoins, dailyReward.rewardHints, false)} | ${this.getDailyPassSummaryLabel(dailyPlay)}`,
+        canClaimDailyPlayRefill: dailyPlay.attemptsRemaining <= 0,
+        dailyPlayRefillLabel: this.i18n.localize('+5 Plays'),
         dailyRewardLabel: this.getDailyRewardLabel(dailyReward.rewardCoins, dailyReward.rewardHints, dailyReward.claimable),
         dailyRewardClaimable: dailyReward.claimable,
         dailyRewardStreak: dailyReward.streak,
+        dailyPassStatusLabel: dailyPass.title,
+        dailyPassPriceLabel: dailyPass.owned
+          ? this.i18n.localize('Daily +10 active')
+          : dailyPass.available
+            ? dailyPass.priceLabel
+            : this.i18n.localize('Google Play sync pending'),
+        dailyPassOwned: dailyPass.owned,
+        dailyPassButtonLabel: dailyPass.owned
+          ? this.i18n.localize('Active')
+          : dailyPass.available
+            ? this.i18n.format('billing.buyPrice', { price: dailyPass.priceLabel })
+            : this.i18n.localize('Pending'),
+        canBuyDailyPass: !dailyPass.owned && dailyPass.available,
         shopHintCost: SHOP_HINT_COST,
         shopExtraMoveCost: SHOP_EXTRA_MOVE_COST,
         shopContinueCost: SHOP_CONTINUE_COST,
@@ -268,6 +351,7 @@ export class GameManager {
     if (this.autoHelpPending) {
       this.openHelpPanel(true);
     }
+    void this.syncMenuPlacementsForOverlay(this.uiManager.isMenuOverlayVisible());
     this.debugManager.log('Menu opened');
     this.updateDebug();
   }
@@ -291,12 +375,20 @@ export class GameManager {
     const result = this.boardManager.handlePointer(boardX, boardY, this.elapsed);
 
     if (!result.success) {
-      if (result.reason === 'locked') {
-        this.uiManager.showToast('Still locked', 0xf6dbad);
-      } else if (result.reason === 'obstacle') {
-        this.uiManager.showToast('Blocked by a divider', 0xf2d7bd);
-      } else if (result.reason === 'linked-blocked') {
-        this.uiManager.showToast('Linked pair is not ready', 0xf1d7b6);
+      const feedback = this.getInvalidTapFeedback(result.reason);
+      if (feedback) {
+        if (this.isPenalizedInvalidTap(result.reason)) {
+          this.stageMistakes += 1;
+          this.movesLeft = Math.max(0, this.movesLeft - this.getInvalidTapMovePenalty());
+          this.updateStageHud();
+          this.uiManager.showToast(`${feedback.label}  ${this.getPenaltyMoveSuffixLabel()}`, feedback.color);
+          if (this.tryResolveStageEnd()) {
+            this.updateDebug();
+            return;
+          }
+        } else {
+          this.uiManager.showToast(feedback.label, feedback.color);
+        }
       }
       this.updateDebug();
       return;
@@ -306,74 +398,25 @@ export class GameManager {
     this.coins += result.rewardCoins ?? 0;
 
     const newCollections = this.progressManager.recordCollectedItems(result.removedCollectibleIds ?? []);
-    const chainLabel = result.chainSize && result.chainSize > 1 ? `Link x${result.chainSize}` : '';
+    const chainLabel = result.chainSize && result.chainSize > 1
+      ? this.i18n.format('toast.linkChain', { count: result.chainSize })
+      : '';
 
-    this.uiManager.updateHud({
-      movesLeft: this.movesLeft,
-      goalRemaining: this.boardManager.getRemainingGoalCount(),
-      totalGoals: this.boardManager.getTotalGoalCount(),
-      coins: this.coins,
-      chainLabel
-    });
+    this.updateStageHud(chainLabel);
 
     if (newCollections.length > 0) {
       const label = newCollections.length === 1
-        ? `New keepsake: ${this.getObjectLabel(newCollections[0])}`
-        : `New keepsakes +${newCollections.length}`;
+        ? this.i18n.format('toast.newKeepsake', { label: this.getObjectLabel(newCollections[0]) })
+        : this.i18n.format('toast.newKeepsakes', { count: newCollections.length });
       this.uiManager.showToast(label, 0xffefb6);
       this.debugManager.log(`Collection ${newCollections.join(', ')}`);
     } else if (chainLabel) {
       this.uiManager.showToast(chainLabel, 0xf6efbe);
     } else {
-      this.uiManager.showToast('Clean move', 0xf4efdc);
+      this.uiManager.showToast(this.i18n.localize('Clean move'), 0xf4efdc);
     }
 
-    if (this.boardManager.areGoalsComplete()) {
-      const progressResult = this.progressManager.recordStageClear(
-        this.currentStage.id,
-        this.currentStageIndex,
-        this.coins,
-        this.movesLeft
-      );
-      const nextIndex = this.currentStageIndex + 1;
-      const canNext = nextIndex < this.stageManager.getStageCount() && this.progressManager.isUnlocked(nextIndex);
-      const unlockLabel = progressResult.newlyUnlockedStageIndex !== null
-        ? ` ${this.stageManager.getStageLabel(progressResult.newlyUnlockedStageIndex)} unlocked.`
-        : '';
-
-      this.mode = 'result';
-      this.resultWasWin = true;
-      this.transitionRewardUsed = false;
-      this.audioManager.enterResultClear();
-      this.uiManager.showResult({
-        win: true,
-        title: 'Board Cleared',
-        subtitle: `Finished with ${this.movesLeft} moves left and ${this.coins} run coins. Bank ${progressResult.progress.totalCoins}.${unlockLabel}`,
-        canNext,
-        canContinue: false,
-        bonusActionLabel: canNext ? 'Ad Bonus +20C Next' : 'Ad Bonus +20C'
-      });
-      this.debugManager.log(`Stage clear ${this.currentStage.id}`);
-      if (progressResult.newlyUnlockedStageIndex !== null) {
-        this.debugManager.log(`Unlocked ${stageManifest[progressResult.newlyUnlockedStageIndex].id}`);
-      }
-    } else if (this.movesLeft <= 0) {
-      this.mode = 'result';
-      this.resultWasWin = false;
-      const continueCharges = this.progressManager.getSnapshot().continueCharges;
-      this.audioManager.enterResultFail();
-      this.uiManager.showResult({
-        win: false,
-        title: 'Out of Moves',
-        subtitle: continueCharges > 0
-          ? 'Use a saved continue for 3 more moves or spend a saved hint on the retry.'
-          : 'Use a continue for 3 more moves or spend a saved hint on the retry.',
-        canNext: false,
-        canContinue: !this.continueUsed,
-        continueActionLabel: continueCharges > 0 ? 'Use Continue' : 'Ad +3 Moves'
-      });
-      this.debugManager.log('Stage failed');
-    }
+    this.tryResolveStageEnd();
 
     this.updateDebug();
   }
@@ -385,7 +428,7 @@ export class GameManager {
 
     const previewHintId = this.boardManager.peekHintTargetId();
     if (!previewHintId) {
-      this.uiManager.showToast('No available hint', 0xf0ddc4);
+      this.uiManager.showToast(this.i18n.localize('No available hint'), 0xf0ddc4);
       this.updateDebug();
       return;
     }
@@ -404,9 +447,12 @@ export class GameManager {
     }
 
     const hintId = this.boardManager.applyHint(this.elapsed) ?? previewHintId;
+    this.hintUsedThisStage = true;
     this.uiManager.setHintCount(spendResult.progress.hintCharges);
     this.uiManager.showToast(
-      usedRewardedAd ? `Ad hint: ${this.getObjectLabel(hintId)}` : `Hint: ${this.getObjectLabel(hintId)}`,
+      usedRewardedAd
+        ? this.i18n.format('toast.adHint', { label: this.getObjectLabel(hintId) })
+        : this.i18n.format('toast.hint', { label: this.getObjectLabel(hintId) }),
       0xffe1a0
     );
     this.debugManager.log(`Hint ${hintId}`);
@@ -438,7 +484,10 @@ export class GameManager {
       totalGoals: this.boardManager.getTotalGoalCount(),
       coins: this.coins
     });
-    this.uiManager.showToast(usedSavedContinue ? 'Saved continue +3 moves' : 'Ad continue +3 moves', 0xd8efc4);
+    this.uiManager.showToast(
+      usedSavedContinue ? this.i18n.format('toast.savedContinue', {}) : this.i18n.format('toast.adContinue', {}),
+      0xd8efc4
+    );
     this.debugManager.log(usedSavedContinue ? 'Continue charge used' : 'Continue ad used');
     this.updateDebug();
   }
@@ -449,7 +498,7 @@ export class GameManager {
     }
 
     if (this.extraMovesUsed) {
-      this.uiManager.showToast('Extra moves already claimed', 0xf1ddc4);
+      this.uiManager.showToast(this.i18n.localize('Extra moves already claimed'), 0xf1ddc4);
       this.updateDebug();
       return;
     }
@@ -472,12 +521,19 @@ export class GameManager {
       totalGoals: this.boardManager.getTotalGoalCount(),
       coins: this.coins
     });
-    this.uiManager.showToast(usedSavedBoost ? 'Saved boost +2 moves' : 'Ad reward +2 moves', 0xd8efc4);
+    this.uiManager.showToast(
+      usedSavedBoost ? this.i18n.format('toast.savedBoost', {}) : this.i18n.format('toast.adBoost', {}),
+      0xd8efc4
+    );
     this.debugManager.log(usedSavedBoost ? 'Extra move charge used' : 'Extra moves ad used');
     this.updateDebug();
   }
 
   toggleDebug(): void {
+    if (!ENABLE_INTERNAL_DEBUG_TOOLS) {
+      return;
+    }
+
     this.debugManager.toggle();
     this.updateDebug();
   }
@@ -485,7 +541,7 @@ export class GameManager {
   toggleAudio(): void {
     const enabled = this.audioManager.toggleEnabled();
     this.uiManager.setAudioEnabled(enabled);
-    this.uiManager.showToast(enabled ? 'Audio on' : 'Audio off', enabled ? 0xd9efda : 0xe8ddd2);
+    this.uiManager.showToast(this.i18n.localize(enabled ? 'Audio on' : 'Audio off'), enabled ? 0xd9efda : 0xe8ddd2);
     this.debugManager.log(`Audio ${enabled ? 'enabled' : 'disabled'}`);
     this.updateDebug();
   }
@@ -493,6 +549,8 @@ export class GameManager {
   renderGameToText(): string {
     const progress = this.progressManager.getSnapshot();
     const dailyReward = this.progressManager.getDailyRewardStatus(this.getTodayKey());
+    const dailyPlay = this.getDailyPlayStatus();
+    const billing = this.billingManager.getSnapshot();
     const audio = this.audioManager.getDebugState();
     const ad = this.adManager.getDebugState();
     const payload = {
@@ -510,9 +568,16 @@ export class GameManager {
       collectionCount: progress.collectedItemIds.length,
       dailyRewardClaimable: dailyReward.claimable,
       dailyRewardStreak: dailyReward.streak,
+      dailyPlay,
       unlockedStageCount: progress.unlockedStageCount,
       completedStageIds: progress.completedStageIds,
       lastPlayedStageIndex: progress.lastPlayedStageIndex,
+      billing,
+      carefulModeActive: this.isCarefulModeActive(),
+      invalidTapPenalty: this.getInvalidTapMovePenalty(),
+      mistakeCount: this.stageMistakes,
+      hintUsedThisStage: this.hintUsedThisStage,
+      sharpClearBonusPreview: this.getSharpClearBonus(),
       continueUsed: this.continueUsed,
       extraMovesUsed: this.extraMovesUsed,
       transitionRewardUsed: this.transitionRewardUsed,
@@ -531,14 +596,38 @@ export class GameManager {
   }
 
   getAudioDebugState(): string {
+    if (!ENABLE_INTERNAL_DEBUG_TOOLS) {
+      return '{}';
+    }
+
     return JSON.stringify(this.audioManager.getDebugState());
   }
 
   getAdDebugState(): string {
+    if (!ENABLE_INTERNAL_DEBUG_TOOLS) {
+      return '{}';
+    }
+
     return JSON.stringify(this.adManager.getDebugState());
   }
 
+  getBillingDebugState(): string {
+    if (!ENABLE_INTERNAL_DEBUG_TOOLS) {
+      return '{}';
+    }
+
+    return JSON.stringify(this.billingManager.getSnapshot());
+  }
+
   async runAdPlacementTest(action: AdPlacementDebugAction): Promise<string> {
+    if (!ENABLE_AD_TESTING_TOOLS) {
+      return JSON.stringify({
+        action,
+        shown: false,
+        error: 'ad placement testing disabled in release builds'
+      });
+    }
+
     let shown = false;
 
     switch (action) {
@@ -593,13 +682,13 @@ export class GameManager {
     const opened = await this.adManager.showPrivacyOptions();
 
     if (!opened) {
-      this.uiManager.showToast('Privacy options unavailable', 0xf1ddc4);
+      this.uiManager.showToast(this.i18n.localize('Privacy options unavailable'), 0xf1ddc4);
       this.updateDebug();
       return;
     }
 
     this.showMenu();
-    this.uiManager.showToast('Privacy options updated', 0xd8efc4);
+    this.uiManager.showToast(this.i18n.localize('Privacy options updated'), 0xd8efc4);
     this.debugManager.log('Privacy options reviewed');
     this.updateDebug();
   }
@@ -627,16 +716,56 @@ export class GameManager {
   }
 
   async resetAdConsentForDebug(): Promise<boolean> {
+    if (!ENABLE_AD_TESTING_TOOLS) {
+      return false;
+    }
+
     const reset = await this.adManager.resetConsentForDebug();
 
     if (reset) {
       this.showMenu();
-      this.uiManager.showToast('Consent reset for debug', 0xffefbb);
+      this.uiManager.showToast(this.i18n.localize('Consent reset for debug'), 0xffefbb);
       this.debugManager.log('Consent reset');
       this.updateDebug();
     }
 
     return reset;
+  }
+
+  private setLanguage(language: LanguageCode): void {
+    this.i18n.setLanguage(language);
+
+    if (this.mode === 'menu') {
+      this.showMenu();
+    }
+
+    this.uiManager.refreshLocalizedChrome();
+
+    this.uiManager.showToast(
+      this.i18n.format('toast.languageChanged', {
+        language: this.i18n.getLanguageLabel(language)
+      }),
+      0xd8efc4
+    );
+    this.updateDebug();
+  }
+
+  private async syncMenuPlacementsForOverlay(overlayVisible: boolean): Promise<void> {
+    this.menuOverlayVisible = overlayVisible;
+    this.menuPlacementSync = this.menuPlacementSync.then(async () => {
+      if (this.mode !== 'menu') {
+        return;
+      }
+
+      if (this.menuOverlayVisible) {
+        await this.adManager.hideMenuPlacements();
+        return;
+      }
+
+      await this.adManager.showMenuPlacements(this.getMenuNativeOverlayFrame());
+    });
+
+    await this.menuPlacementSync;
   }
 
   private async claimDailyReward(): Promise<void> {
@@ -646,7 +775,7 @@ export class GameManager {
 
     const status = this.progressManager.getDailyRewardStatus(this.getTodayKey());
     if (!status.claimable) {
-      this.uiManager.showToast('Daily reward already claimed', 0xf1ddc4);
+      this.uiManager.showToast(this.i18n.localize('Daily reward already claimed'), 0xf1ddc4);
       this.updateDebug();
       return;
     }
@@ -657,17 +786,45 @@ export class GameManager {
 
     const claimResult = this.progressManager.claimDailyReward(this.getTodayKey());
     if (!claimResult.claimed) {
-      this.uiManager.showToast('Daily reward already claimed', 0xf1ddc4);
+      this.uiManager.showToast(this.i18n.localize('Daily reward already claimed'), 0xf1ddc4);
       this.updateDebug();
       return;
     }
 
     this.showMenu();
     this.uiManager.showToast(
-      `Daily reward +${claimResult.rewardCoins} coins${claimResult.rewardHints > 0 ? ` +${claimResult.rewardHints} hint` : ''}`,
+      claimResult.rewardHints > 0
+        ? this.i18n.format('toast.dailyRewardWithHint', { coins: claimResult.rewardCoins, hints: claimResult.rewardHints })
+        : this.i18n.format('toast.dailyReward', { coins: claimResult.rewardCoins }),
       0xffefbb
     );
     this.debugManager.log(`Daily reward ${claimResult.rewardCoins}c ${claimResult.rewardHints}h`);
+    this.updateDebug();
+  }
+
+  private async claimDailyPlayRefill(): Promise<void> {
+    if (this.mode !== 'menu') {
+      return;
+    }
+
+    const dailyPlayStatus = this.getDailyPlayStatus();
+    if (dailyPlayStatus.attemptsRemaining > 0) {
+      this.uiManager.showToast(this.i18n.localize('Use current plays first'), 0xf1ddc4);
+      this.updateDebug();
+      return;
+    }
+
+    if (!await this.adManager.showRewardedPlayRefill()) {
+      return;
+    }
+
+    const claimResult = this.progressManager.claimDailyAdPlayBundle(
+      this.getTodayKey(),
+      this.billingManager.getDailyBonusAttempts()
+    );
+    this.showMenu();
+    this.uiManager.showToast(this.i18n.format('toast.adRefill', { plays: claimResult.bundleSize }), 0xd8efc4);
+    this.debugManager.log(`Daily play refill +${claimResult.bundleSize}`);
     this.updateDebug();
   }
 
@@ -683,7 +840,7 @@ export class GameManager {
     this.transitionRewardUsed = true;
     this.progressManager.grantCoins(TRANSITION_REWARD_COINS);
     this.debugManager.log(`Transition reward ${TRANSITION_REWARD_COINS}c`);
-    this.uiManager.showToast(`Ad bonus +${TRANSITION_REWARD_COINS} coins`, 0xffefbb);
+    this.uiManager.showToast(this.i18n.format('toast.adBonusCoins', { coins: TRANSITION_REWARD_COINS }), 0xffefbb);
 
     const nextIndex = this.currentStageIndex + 1;
     if (nextIndex < this.stageManager.getStageCount() && this.progressManager.isUnlocked(nextIndex)) {
@@ -701,13 +858,13 @@ export class GameManager {
 
     const purchase = this.progressManager.purchaseHintCharge(SHOP_HINT_COST);
     if (!purchase.success) {
-      this.uiManager.showToast('Need more coins for a hint', 0xf1ddc4);
+      this.uiManager.showToast(this.i18n.localize('Need more coins for a hint'), 0xf1ddc4);
       this.updateDebug();
       return;
     }
 
     this.showMenu();
-    this.uiManager.showToast('Shop: +1 hint', 0xffefbb);
+    this.uiManager.showToast(this.i18n.localize('Shop: +1 hint'), 0xffefbb);
     this.debugManager.log(`Shop hint ${SHOP_HINT_COST}c`);
     this.updateDebug();
   }
@@ -719,13 +876,13 @@ export class GameManager {
 
     const purchase = this.progressManager.purchaseExtraMoveCharge(SHOP_EXTRA_MOVE_COST);
     if (!purchase.success) {
-      this.uiManager.showToast('Need more coins for +2 moves', 0xf1ddc4);
+      this.uiManager.showToast(this.i18n.localize('Need more coins for +2 moves'), 0xf1ddc4);
       this.updateDebug();
       return;
     }
 
     this.showMenu();
-    this.uiManager.showToast('Shop: +2 moves boost stored', 0xffefbb);
+    this.uiManager.showToast(this.i18n.localize('Shop: +2 moves boost stored'), 0xffefbb);
     this.debugManager.log(`Shop moves ${SHOP_EXTRA_MOVE_COST}c`);
     this.updateDebug();
   }
@@ -737,13 +894,13 @@ export class GameManager {
 
     const purchase = this.progressManager.purchaseContinueCharge(SHOP_CONTINUE_COST);
     if (!purchase.success) {
-      this.uiManager.showToast('Need more coins for a continue', 0xf1ddc4);
+      this.uiManager.showToast(this.i18n.localize('Need more coins for a continue'), 0xf1ddc4);
       this.updateDebug();
       return;
     }
 
     this.showMenu();
-    this.uiManager.showToast('Shop: continue stored', 0xffefbb);
+    this.uiManager.showToast(this.i18n.localize('Shop: continue stored'), 0xffefbb);
     this.debugManager.log(`Shop continue ${SHOP_CONTINUE_COST}c`);
     this.updateDebug();
   }
@@ -755,13 +912,13 @@ export class GameManager {
 
     const purchase = this.progressManager.purchaseFocusPack(SHOP_FOCUS_PACK_COST);
     if (!purchase.success) {
-      this.uiManager.showToast('Need more coins for the focus pack', 0xf1ddc4);
+      this.uiManager.showToast(this.i18n.localize('Need more coins for the focus pack'), 0xf1ddc4);
       this.updateDebug();
       return;
     }
 
     this.showMenu();
-    this.uiManager.showToast('Shop: focus pack stocked', 0xffefbb);
+    this.uiManager.showToast(this.i18n.localize('Shop: focus pack stocked'), 0xffefbb);
     this.debugManager.log(`Shop focus pack ${SHOP_FOCUS_PACK_COST}c`);
     this.updateDebug();
   }
@@ -773,14 +930,37 @@ export class GameManager {
 
     const purchase = this.progressManager.purchaseRecoveryPack(SHOP_RECOVERY_PACK_COST);
     if (!purchase.success) {
-      this.uiManager.showToast('Need more coins for the recovery pack', 0xf1ddc4);
+      this.uiManager.showToast(this.i18n.localize('Need more coins for the recovery pack'), 0xf1ddc4);
       this.updateDebug();
       return;
     }
 
     this.showMenu();
-    this.uiManager.showToast('Shop: recovery pack stocked', 0xffefbb);
+    this.uiManager.showToast(this.i18n.localize('Shop: recovery pack stocked'), 0xffefbb);
     this.debugManager.log(`Shop recovery pack ${SHOP_RECOVERY_PACK_COST}c`);
+    this.updateDebug();
+  }
+
+  private async buyDailyPlayPass(): Promise<void> {
+    if (this.mode !== 'menu') {
+      return;
+    }
+
+    const purchase = await this.billingManager.purchase('daily_play_pass');
+    this.showMenu();
+
+    if (!purchase.success) {
+      this.uiManager.showToast(
+        this.i18n.localize(purchase.cancelled ? 'Purchase cancelled' : 'Daily pass not purchased'),
+        0xf1ddc4
+      );
+      this.debugManager.log(`Daily pass purchase skipped: ${purchase.message}`);
+      this.updateDebug();
+      return;
+    }
+
+    this.uiManager.showToast(this.i18n.localize('Daily pass active: +10 plays/day'), 0xd8efc4);
+    this.debugManager.log(`Daily pass active via ${purchase.snapshot.provider}`);
     this.updateDebug();
   }
 
@@ -810,8 +990,14 @@ export class GameManager {
   }
 
   private updateDebug(): void {
+    if (!this.debugManager.isVisible()) {
+      return;
+    }
+
     const progress = this.progressManager.getSnapshot();
     const dailyReward = this.progressManager.getDailyRewardStatus(this.getTodayKey());
+    const dailyPlay = this.getDailyPlayStatus();
+    const billing = this.billingManager.getSnapshot();
     const audio = this.audioManager.getDebugState();
     const ad = this.adManager.getDebugState();
     const visibleObjects = this.boardManager.getVisibleSnapshots();
@@ -821,8 +1007,10 @@ export class GameManager {
       `movesLeft: ${this.movesLeft}`,
       `goalRemaining: ${this.boardManager.getRemainingGoalCount()}`,
       `coins: ${this.coins}`,
-      `meta: bank ${progress.totalCoins}, hints ${progress.hintCharges}, boosts ${progress.extraMoveCharges}, continues ${progress.continueCharges}, keepsakes ${progress.collectedItemIds.length}, daily ${dailyReward.claimable ? 'ready' : 'claimed'}`,
+      `careful: ${this.isCarefulModeActive() ? `on (-${this.getInvalidTapMovePenalty()} move)` : 'off'} / mistakes ${this.stageMistakes} / hintUsed ${this.hintUsedThisStage ? 'yes' : 'no'} / sharpBonus ${this.getSharpClearBonus()}`,
+      `meta: bank ${progress.totalCoins}, hints ${progress.hintCharges}, boosts ${progress.extraMoveCharges}, continues ${progress.continueCharges}, keepsakes ${progress.collectedItemIds.length}, daily ${dailyReward.claimable ? 'ready' : 'claimed'}, plays ${dailyPlay.attemptsRemaining}/${dailyPlay.totalAttempts}`,
       `progress: ${progress.completedStageIds.length}/${this.stageManager.getStageCount()} clear, ${progress.unlockedStageCount} unlocked`,
+      `billing: ${billing.products.daily_play_pass.owned ? 'daily pass active' : billing.products.daily_play_pass.available ? billing.products.daily_play_pass.priceLabel : 'pending'} / ${billing.provider}`,
       `ads: launch ${ad.launchShown ? 'shown' : ad.launchAttempted ? 'attempted' : 'pending'}, last ${ad.lastShownUnit ?? 'none'}, units ${ad.configuredUnitCount}`,
       `help: ${this.uiManager.isHelpPanelVisible() ? (this.uiManager.isFirstRunHelpVisible() ? 'first-run' : 'open') : 'hidden'}`,
       `audio: ${audio.enabled ? 'on' : 'off'} / ${audio.userActivated ? 'ready' : 'locked'} / ${audio.activeLoopTrack ?? 'none'} / cue ${audio.activeCue ?? 'none'}`,
@@ -831,6 +1019,182 @@ export class GameManager {
     ].join('\n');
 
     this.debugManager.update(snapshot);
+  }
+
+  private updateStageHud(chainLabel = ''): void {
+    this.uiManager.updateHud({
+      movesLeft: this.movesLeft,
+      goalRemaining: this.boardManager.getRemainingGoalCount(),
+      totalGoals: this.boardManager.getTotalGoalCount(),
+      coins: this.coins,
+      chainLabel
+    });
+  }
+
+  private tryResolveStageEnd(): boolean {
+    if (!this.currentStage) {
+      return false;
+    }
+
+    if (this.boardManager.areGoalsComplete()) {
+      const sharpBonusCoins = this.getSharpClearBonus();
+      if (sharpBonusCoins > 0) {
+        this.coins += sharpBonusCoins;
+      }
+
+      const progressResult = this.progressManager.recordStageClear(
+        this.currentStage.id,
+        this.currentStageIndex,
+        this.coins,
+        this.movesLeft
+      );
+      const nextIndex = this.currentStageIndex + 1;
+      const dailyPlayStatus = this.getDailyPlayStatus();
+      const hasPlayForNext = dailyPlayStatus.canSpendAttempt;
+      const canNext = nextIndex < this.stageManager.getStageCount()
+        && this.progressManager.isUnlocked(nextIndex)
+        && hasPlayForNext;
+      const performanceLabel = sharpBonusCoins > 0
+        ? this.getSharpClearSuffix(sharpBonusCoins)
+        : this.stageMistakes > 0
+          ? this.getMistakeSummarySuffix()
+          : '';
+      const unlockLabel = progressResult.newlyUnlockedStageIndex !== null
+        ? this.i18n.format('result.unlockSuffix', {
+          stage: this.i18n.localize(this.stageManager.getStageLabel(progressResult.newlyUnlockedStageIndex))
+        })
+        : '';
+      const playLabel = hasPlayForNext
+        ? this.i18n.format('result.playsRemainSuffix', { plays: dailyPlayStatus.attemptsRemaining })
+        : this.i18n.format('result.noPlaysSuffix', {});
+
+      this.mode = 'result';
+      this.resultWasWin = true;
+      this.transitionRewardUsed = false;
+      this.audioManager.enterResultClear();
+      this.uiManager.showResult({
+        win: true,
+        title: this.i18n.localize('Board Cleared'),
+        subtitle: `${this.i18n.format('result.clearSubtitleBase', {
+          moves: this.movesLeft,
+          runCoins: this.coins,
+          bankCoins: progressResult.progress.totalCoins
+        })}${performanceLabel}${unlockLabel}${playLabel}`,
+        canNext,
+        canContinue: false,
+        bonusActionLabel: canNext ? this.i18n.localize('Ad Bonus +20C Next') : this.i18n.localize('Ad Bonus +20C')
+      });
+      this.debugManager.log(`Stage clear ${this.currentStage.id}`);
+      if (progressResult.newlyUnlockedStageIndex !== null) {
+        this.debugManager.log(`Unlocked ${stageManifest[progressResult.newlyUnlockedStageIndex].id}`);
+      }
+      return true;
+    }
+
+    if (this.movesLeft <= 0) {
+      this.mode = 'result';
+      this.resultWasWin = false;
+      const continueCharges = this.progressManager.getSnapshot().continueCharges;
+      this.audioManager.enterResultFail();
+      this.uiManager.showResult({
+        win: false,
+        title: this.i18n.localize('Out of Moves'),
+        subtitle: continueCharges > 0
+          ? this.i18n.localize('Use a saved continue for 3 more moves or spend a saved hint on the retry.')
+          : this.i18n.localize('Use a continue for 3 more moves or spend a saved hint on the retry.'),
+        canNext: false,
+        canContinue: !this.continueUsed,
+        continueActionLabel: continueCharges > 0 ? this.i18n.localize('Use Continue') : this.i18n.localize('Ad +3 Moves')
+      });
+      this.debugManager.log('Stage failed');
+      return true;
+    }
+
+    return false;
+  }
+
+  private getInvalidTapMovePenalty(): number {
+    return this.currentStage && this.currentStageIndex >= CAREFUL_MODE_START_STAGE_INDEX ? INVALID_TAP_MOVE_PENALTY : 0;
+  }
+
+  private isCarefulModeActive(): boolean {
+    return this.getInvalidTapMovePenalty() > 0;
+  }
+
+  private isPenalizedInvalidTap(reason: string | undefined): reason is 'locked' | 'obstacle' | 'linked-blocked' {
+    return this.getInvalidTapMovePenalty() > 0
+      && (reason === 'locked' || reason === 'obstacle' || reason === 'linked-blocked');
+  }
+
+  private getInvalidTapFeedback(reason: string | undefined): { label: string; color: number } | null {
+    switch (reason) {
+      case 'locked':
+        return { label: this.i18n.localize('Still locked'), color: 0xf6dbad };
+      case 'obstacle':
+        return { label: this.i18n.localize('Blocked by a divider'), color: 0xf2d7bd };
+      case 'linked-blocked':
+        return { label: this.i18n.localize('Linked pair is not ready'), color: 0xf1d7b6 };
+      default:
+        return null;
+    }
+  }
+
+  private getSharpClearBonus(): number {
+    if (!this.currentStage || this.stageMistakes > 0 || this.hintUsedThisStage || this.continueUsed || this.extraMovesUsed) {
+      return 0;
+    }
+
+    return Math.max(
+      6,
+      Math.min(
+        18,
+        Math.floor(this.currentStage.goalIds.length * 1.5) + Math.min(4, this.movesLeft)
+      )
+    );
+  }
+
+  private getCarefulModeToastLabel(): string {
+    switch (this.i18n.getLanguage()) {
+      case 'ko':
+        return '신중 보드: 막힌 탭도 이동 1을 씁니다.';
+      case 'ja':
+        return '慎重ボード: 詰まったタップでも 1 ムーブ消費します。';
+      default:
+        return 'Careful board: blocked taps cost 1 move.';
+    }
+  }
+
+  private getPenaltyMoveSuffixLabel(): string {
+    switch (this.i18n.getLanguage()) {
+      case 'ko':
+        return '-1 이동';
+      case 'ja':
+        return '-1 ムーブ';
+      default:
+        return '-1 move';
+    }
+  }
+
+  private getSharpClearSuffix(coins: number): string {
+    switch (this.i18n.getLanguage()) {
+      case 'ko':
+        return ` 정밀 클리어 +${coins}C.`;
+      case 'ja':
+        return ` 手堅いクリア +${coins}C。`;
+      default:
+        return ` Sharp clear +${coins}C.`;
+    }
+  }
+
+  private getMistakeSummarySuffix(): string {
+    switch (this.i18n.getLanguage()) {
+      case 'ko':
+        return ` 실수 ${this.stageMistakes}회.`;
+      case 'ja':
+        return ` ミス ${this.stageMistakes} 回。`;
+      default:
+        return ` Mistakes ${this.stageMistakes}.`;
+    }
   }
 
   private drawBackground(): void {
@@ -868,14 +1232,34 @@ export class GameManager {
 
   private getDailyRewardLabel(rewardCoins: number, rewardHints: number, claimable: boolean): string {
     if (!claimable) {
-      return 'Daily Claimed';
+      return this.i18n.localize('Daily Claimed');
     }
 
-    return rewardHints > 0 ? `Ad +${rewardCoins}C +${rewardHints}H` : `Ad +${rewardCoins}C`;
+    return rewardHints > 0
+      ? this.i18n.format('menu.dailyRewardCoinsHints', { coins: rewardCoins, hints: rewardHints })
+      : this.i18n.format('menu.dailyRewardCoins', { coins: rewardCoins });
+  }
+
+  private getDailyPlayStatus(): DailyPlayStatus {
+    return this.progressManager.getDailyPlayStatus(this.getTodayKey(), this.billingManager.getDailyBonusAttempts());
+  }
+
+  private getDailyPassSummaryLabel(status: DailyPlayStatus): string {
+    if (status.paidBonusAttempts > 0) {
+      return status.adBonusAttempts > 0
+        ? this.i18n.format('menu.passPlusAd', { paid: status.paidBonusAttempts, ad: status.adBonusAttempts })
+        : this.i18n.format('menu.passOnly', { paid: status.paidBonusAttempts });
+    }
+
+    if (status.adBonusAttempts > 0) {
+      return this.i18n.format('menu.adOnly', { ad: status.adBonusAttempts });
+    }
+
+    return this.i18n.format('menu.baseAttempts', {});
   }
 
   private getObjectLabel(id: string): string {
-    return this.currentStage?.objects.find((item) => item.id === id)?.label ?? id;
+    return this.i18n.localize(this.currentStage?.objects.find((item) => item.id === id)?.label ?? id);
   }
 
   private getTodayKey(): string {

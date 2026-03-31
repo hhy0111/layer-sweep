@@ -1,0 +1,194 @@
+{
+  "id": "stage-044",
+  "name": "Studio Relay III",
+  "theme": "Studio Split Relay",
+  "description": "Split the reveal routes, clear the linked pair, and open the late lock.",
+  "moves": 12,
+  "targetCoins": 180,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "jar",
+    "pencilcase",
+    "tags",
+    "sponge",
+    "tin",
+    "keyring",
+    "notebook",
+    "pouch",
+    "mug",
+    "cable"
+  ],
+  "objects": [
+    {
+      "id": "shell",
+      "label": "Shell Button",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 170,
+      "y": 332,
+      "width": 74,
+      "height": 74,
+      "layer": 0,
+      "palette": "cream",
+      "hiddenBy": [
+        "notebook"
+      ],
+      "rewardCoins": 10
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "locked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 706,
+      "width": 214,
+      "height": 250,
+      "layer": 1,
+      "palette": "glass",
+      "lockedBy": [
+        "tags",
+        "pencilcase"
+      ],
+      "goal": true
+    },
+    {
+      "id": "pencilcase",
+      "label": "Pencil Case",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 320,
+      "y": 706,
+      "width": 214,
+      "height": 118,
+      "layer": 1,
+      "palette": "navy",
+      "hiddenBy": [
+        "tin"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 170,
+      "y": 706,
+      "width": 154,
+      "height": 112,
+      "layer": 1,
+      "palette": "cream",
+      "hiddenBy": [
+        "sponge"
+      ],
+      "goal": true
+    },
+    {
+      "id": "sponge",
+      "label": "Sponge",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 184,
+      "height": 118,
+      "layer": 2,
+      "palette": "teal",
+      "hiddenBy": [
+        "mug",
+        "cable"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tin",
+      "label": "Tin",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 176,
+      "height": 156,
+      "layer": 2,
+      "palette": "tin",
+      "hiddenBy": [
+        "pouch"
+      ],
+      "goal": true
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 170,
+      "y": 332,
+      "width": 156,
+      "height": 96,
+      "layer": 3,
+      "palette": "brass",
+      "hiddenBy": [
+        "notebook"
+      ],
+      "goal": true
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 332,
+      "width": 262,
+      "height": 198,
+      "layer": 4,
+      "palette": "navy",
+      "goal": true
+    },
+    {
+      "id": "pouch",
+      "label": "Coin Pouch",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 220,
+      "height": 188,
+      "layer": 5,
+      "palette": "coral",
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 172,
+      "height": 172,
+      "layer": 6,
+      "palette": "sky",
+      "linkedGroup": "stage-044-relay",
+      "goal": true
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 500,
+      "y": 548,
+      "width": 168,
+      "height": 112,
+      "layer": 7,
+      "palette": "white",
+      "linkedGroup": "stage-044-relay",
+      "goal": true
+    }
+  ]
+}

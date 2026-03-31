@@ -1,0 +1,309 @@
+{
+  "id": "stage-160",
+  "name": "Pantry Spiral II",
+  "theme": "Pantry Twin Pair Loop",
+  "description": "Clear both linked bundles, free the route keys, and cash out the lock.",
+  "moves": 14,
+  "targetCoins": 588,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "pencilcase",
+    "soap",
+    "sponge",
+    "spoon",
+    "napkin",
+    "buttoncard",
+    "plate",
+    "cup",
+    "cable",
+    "bowl",
+    "keyring",
+    "notebook",
+    "scissors",
+    "tags",
+    "pouch",
+    "box",
+    "jar"
+  ],
+  "objects": [
+    {
+      "id": "acorn",
+      "label": "Acorn Charm",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 170,
+      "y": 332,
+      "width": 82,
+      "height": 82,
+      "layer": 0,
+      "palette": "moss",
+      "hiddenBy": [
+        "buttoncard"
+      ],
+      "rewardCoins": 8
+    },
+    {
+      "id": "pencilcase",
+      "label": "Pencil Case",
+      "type": "locked",
+      "shape": "capsule",
+      "x": 500,
+      "y": 706,
+      "width": 214,
+      "height": 118,
+      "layer": 1,
+      "palette": "navy",
+      "lockedBy": [
+        "sponge",
+        "soap",
+        "keyring",
+        "box"
+      ],
+      "goal": true,
+      "hiddenBy": [
+        "tags",
+        "scissors"
+      ]
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 178,
+      "height": 214,
+      "layer": 1,
+      "palette": "sage",
+      "hiddenBy": [
+        "spoon"
+      ],
+      "goal": true
+    },
+    {
+      "id": "sponge",
+      "label": "Sponge",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 184,
+      "height": 118,
+      "layer": 1,
+      "palette": "teal",
+      "hiddenBy": [
+        "buttoncard",
+        "plate",
+        "bowl",
+        "pouch"
+      ],
+      "goal": true
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 500,
+      "y": 548,
+      "width": 72,
+      "height": 224,
+      "layer": 2,
+      "palette": "wood",
+      "hiddenBy": [
+        "cup",
+        "cable"
+      ],
+      "goal": true
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 320,
+      "y": 332,
+      "width": 212,
+      "height": 154,
+      "layer": 3,
+      "palette": "sage",
+      "hiddenBy": [
+        "buttoncard",
+        "plate"
+      ],
+      "goal": true
+    },
+    {
+      "id": "buttoncard",
+      "label": "Button Card",
+      "type": "linked",
+      "shape": "sheet",
+      "x": 170,
+      "y": 332,
+      "width": 170,
+      "height": 136,
+      "layer": 4,
+      "palette": "sage",
+      "linkedGroup": "stage-160-spiral-a",
+      "goal": true
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "linked",
+      "shape": "circle",
+      "x": 500,
+      "y": 332,
+      "width": 232,
+      "height": 232,
+      "layer": 5,
+      "palette": "ivory",
+      "linkedGroup": "stage-160-spiral-a",
+      "goal": true
+    },
+    {
+      "id": "cup",
+      "label": "Measuring Cup",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 196,
+      "height": 160,
+      "layer": 6,
+      "palette": "glass",
+      "linkedGroup": "stage-160-spiral-b",
+      "goal": true
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 500,
+      "y": 548,
+      "width": 168,
+      "height": 112,
+      "layer": 7,
+      "palette": "white",
+      "linkedGroup": "stage-160-spiral-b",
+      "goal": true
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "type": "normal",
+      "shape": "circle",
+      "x": 320,
+      "y": 706,
+      "width": 202,
+      "height": 202,
+      "layer": 8,
+      "palette": "coral",
+      "goal": true
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 170,
+      "y": 548,
+      "width": 156,
+      "height": 96,
+      "layer": 9,
+      "palette": "brass",
+      "hiddenBy": [
+        "notebook"
+      ],
+      "goal": true
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 262,
+      "height": 198,
+      "layer": 10,
+      "palette": "navy",
+      "goal": true
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 500,
+      "y": 548,
+      "width": 124,
+      "height": 116,
+      "layer": 11,
+      "palette": "metal",
+      "linkedGroup": "stage-160-gate-pencilcase-13",
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "linked",
+      "shape": "sheet",
+      "x": 320,
+      "y": 332,
+      "width": 154,
+      "height": 112,
+      "layer": 11,
+      "palette": "cream",
+      "linkedGroup": "stage-160-gate-pencilcase-13",
+      "goal": true
+    },
+    {
+      "id": "pouch",
+      "label": "Coin Pouch",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 500,
+      "y": 548,
+      "width": 220,
+      "height": 188,
+      "layer": 12,
+      "palette": "coral",
+      "goal": true
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 182,
+      "height": 140,
+      "layer": 13,
+      "palette": "olive",
+      "hiddenBy": [
+        "jar"
+      ],
+      "goal": true
+    },
+    {
+      "id": "jar",
+      "label": "Jar",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 214,
+      "height": 250,
+      "layer": 14,
+      "palette": "glass",
+      "goal": true
+    }
+  ]
+}

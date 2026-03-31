@@ -1,0 +1,307 @@
+{
+  "id": "stage-143",
+  "name": "Washroom Spiral III",
+  "theme": "Washroom Twin Pair Loop",
+  "description": "Clear both linked bundles, free the route keys, and cash out the lock.",
+  "moves": 14,
+  "targetCoins": 525,
+  "board": {
+    "width": 640,
+    "height": 820
+  },
+  "goalIds": [
+    "bowl",
+    "plate",
+    "tin",
+    "box",
+    "spoon",
+    "napkin",
+    "mug",
+    "scissors",
+    "soap",
+    "notebook",
+    "keyring",
+    "tags",
+    "tape",
+    "cable",
+    "cup",
+    "pouch"
+  ],
+  "objects": [
+    {
+      "id": "marble",
+      "label": "Marble",
+      "type": "collectible",
+      "shape": "circle",
+      "x": 170,
+      "y": 332,
+      "width": 68,
+      "height": 68,
+      "layer": 0,
+      "palette": "sky",
+      "hiddenBy": [
+        "napkin"
+      ],
+      "rewardCoins": 10
+    },
+    {
+      "id": "bowl",
+      "label": "Bowl",
+      "type": "locked",
+      "shape": "circle",
+      "x": 500,
+      "y": 706,
+      "width": 202,
+      "height": 202,
+      "layer": 1,
+      "palette": "coral",
+      "lockedBy": [
+        "plate",
+        "tin",
+        "tags"
+      ],
+      "goal": true,
+      "hiddenBy": [
+        "cup",
+        "cable"
+      ]
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "hidden",
+      "shape": "circle",
+      "x": 170,
+      "y": 706,
+      "width": 232,
+      "height": 232,
+      "layer": 1,
+      "palette": "ivory",
+      "hiddenBy": [
+        "napkin",
+        "mug",
+        "notebook",
+        "pouch"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tin",
+      "label": "Tin",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 320,
+      "y": 706,
+      "width": 176,
+      "height": 156,
+      "layer": 1,
+      "palette": "tin",
+      "hiddenBy": [
+        "box"
+      ],
+      "goal": true
+    },
+    {
+      "id": "box",
+      "label": "Storage Box",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 500,
+      "y": 548,
+      "width": 182,
+      "height": 140,
+      "layer": 2,
+      "palette": "olive",
+      "hiddenBy": [
+        "scissors",
+        "soap"
+      ],
+      "goal": true
+    },
+    {
+      "id": "divider",
+      "label": "Divider",
+      "type": "obstacle",
+      "shape": "sheet",
+      "x": 320,
+      "y": 504,
+      "width": 104,
+      "height": 324,
+      "layer": 3,
+      "palette": "kraft",
+      "removable": false
+    },
+    {
+      "id": "spoon",
+      "label": "Spoon",
+      "type": "hidden",
+      "shape": "capsule",
+      "x": 320,
+      "y": 332,
+      "width": 72,
+      "height": 224,
+      "layer": 3,
+      "palette": "wood",
+      "hiddenBy": [
+        "napkin",
+        "mug"
+      ],
+      "goal": true
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "type": "linked",
+      "shape": "sheet",
+      "x": 170,
+      "y": 332,
+      "width": 212,
+      "height": 154,
+      "layer": 4,
+      "palette": "sage",
+      "linkedGroup": "stage-143-spiral-a",
+      "goal": true
+    },
+    {
+      "id": "mug",
+      "label": "Mug",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 332,
+      "width": 172,
+      "height": 172,
+      "layer": 5,
+      "palette": "sky",
+      "linkedGroup": "stage-143-spiral-a",
+      "goal": true
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 170,
+      "y": 548,
+      "width": 124,
+      "height": 116,
+      "layer": 6,
+      "palette": "metal",
+      "linkedGroup": "stage-143-spiral-b",
+      "goal": true
+    },
+    {
+      "id": "soap",
+      "label": "Soap Pump",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 500,
+      "y": 548,
+      "width": 178,
+      "height": 214,
+      "layer": 7,
+      "palette": "sage",
+      "linkedGroup": "stage-143-spiral-b",
+      "goal": true
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "type": "hidden",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 262,
+      "height": 198,
+      "layer": 8,
+      "palette": "navy",
+      "hiddenBy": [
+        "keyring"
+      ],
+      "goal": true
+    },
+    {
+      "id": "keyring",
+      "label": "Keyring",
+      "type": "normal",
+      "shape": "capsule",
+      "x": 170,
+      "y": 548,
+      "width": 156,
+      "height": 96,
+      "layer": 9,
+      "palette": "brass",
+      "goal": true
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "type": "hidden",
+      "shape": "sheet",
+      "x": 170,
+      "y": 706,
+      "width": 154,
+      "height": 112,
+      "layer": 10,
+      "palette": "cream",
+      "hiddenBy": [
+        "tape"
+      ],
+      "goal": true
+    },
+    {
+      "id": "tape",
+      "label": "Tape Dispenser",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 170,
+      "y": 706,
+      "width": 196,
+      "height": 158,
+      "layer": 11,
+      "palette": "sage",
+      "goal": true
+    },
+    {
+      "id": "cable",
+      "label": "Cable",
+      "type": "linked",
+      "shape": "capsule",
+      "x": 320,
+      "y": 706,
+      "width": 168,
+      "height": 112,
+      "layer": 12,
+      "palette": "white",
+      "linkedGroup": "stage-143-gate-bowl-14",
+      "goal": true
+    },
+    {
+      "id": "cup",
+      "label": "Measuring Cup",
+      "type": "linked",
+      "shape": "rounded",
+      "x": 170,
+      "y": 548,
+      "width": 196,
+      "height": 160,
+      "layer": 12,
+      "palette": "glass",
+      "linkedGroup": "stage-143-gate-bowl-14",
+      "goal": true
+    },
+    {
+      "id": "pouch",
+      "label": "Coin Pouch",
+      "type": "normal",
+      "shape": "rounded",
+      "x": 320,
+      "y": 332,
+      "width": 220,
+      "height": 188,
+      "layer": 13,
+      "palette": "coral",
+      "goal": true
+    }
+  ]
+}

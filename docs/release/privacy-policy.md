@@ -1,12 +1,12 @@
 # Privacy Policy For Layer Sweep
 
-Last updated: 2026-03-23
+Last updated: 2026-03-24
 
 This Privacy Policy explains how `Layer Sweep` handles information when you use the app.
 
 ## 1. Overview
 
-`Layer Sweep` is an ad-supported mobile puzzle game. The app does not require account creation and does not provide direct in-app purchases in the current release.
+`Layer Sweep` is an ad-supported mobile puzzle game. The app does not require account creation. The Android release may also offer a Google Play Billing daily-pass purchase that adds extra daily play attempts.
 
 If you have questions about this policy, contact:
 
@@ -24,6 +24,7 @@ The app may use the following categories of information:
   - daily reward state
   - collection progress
 - Advertising and consent-related information provided through advertising SDKs
+- Purchase-related information provided through Google Play Billing when a billing product is offered
 - Basic device and app information required by the Android platform and ad services
 
 ## 3. Local Storage
@@ -36,6 +37,7 @@ This locally stored data is used for gameplay features only, such as:
 - keeping your audio setting
 - remembering saved boosts
 - preserving daily reward progress
+- preserving daily play state
 - remembering whether the first-run help has already been shown
 
 ## 4. Advertising
@@ -54,44 +56,52 @@ Ad formats used by the app may include:
 
 Rewarded ads are intended to be optional and tied to gameplay benefits such as hints, continues, daily bonuses, and extra moves.
 
-## 5. Third-Party Services
+## 5. Billing
+
+The Android version may include Google Play Billing for optional paid products such as a daily pass that grants additional daily plays.
+
+When billing is enabled, Google Play may process information related to product catalog queries, purchases, subscriptions, payment status, and entitlement restoration according to Google's own policies and store requirements.
+
+## 6. Third-Party Services
 
 The app may use third-party services including:
 
 - Google AdMob
 - Google User Messaging Platform (UMP)
+- Google Play Billing / Google Play Store
 
 These services may process data according to their own privacy policies and legal obligations.
 
-## 6. Children
+## 7. Children
 
 The intended audience setting for release must be configured in the store and ad console before launch.
 
 If the released version is directed to children or subject to child-specific privacy rules, additional disclosures and configuration may be required.
 
-## 7. Data Sharing
+## 8. Data Sharing
 
 The app does not include its own account backend in the current release.
 
-However, third-party advertising and consent providers may receive information needed to deliver ads, measure performance, and manage privacy choices.
+However, third-party advertising, consent, and billing providers may receive information needed to deliver ads, measure performance, manage privacy choices, and process purchases.
 
-## 8. Your Choices
+## 9. Your Choices
 
 Depending on your region and platform, you may be able to:
 
 - review or update ad privacy options
 - limit ad personalization through platform or provider controls
+- manage purchases and subscriptions through Google Play, when applicable
 - reset local app data by clearing app storage on your device
 
-## 9. Security
+## 10. Security
 
 Reasonable efforts are made to avoid unnecessary data collection in the app code. However, no method of electronic storage or transmission is guaranteed to be completely secure.
 
-## 10. Changes To This Policy
+## 11. Changes To This Policy
 
 This Privacy Policy may be updated from time to time. The latest version should be published at the public URL linked from the store listing.
 
-## 11. Contact
+## 12. Contact
 
 For privacy-related questions, contact:
 

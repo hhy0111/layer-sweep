@@ -1,42 +1,42 @@
 # Legal And Policy
 
-코드가 아니라 문안/정책/콘솔 입력으로 마무리해야 하는 항목입니다.
+This file covers the release-facing policy work that still needs human completion.
 
-## 꼭 답해야 하는 항목
+## Product Facts To Reflect
 
-- 개인정보처리방침 공개 URL
-- 아동 대상 여부 최종 확정
-- 광고 SDK 사용 고지 방식
-- 수집 데이터 항목 정의
-  - 현재 코드 기준 추정 항목:
-  - 로컬 저장 진행 데이터
-  - AdMob/UMP 관련 광고 및 동의 정보
-- 타깃 국가/지역
-- 지원 연락처 이메일
-  - 현재 기본값: `young02hwi@gmail.com`
+- The app is ad-supported.
+- The app now also includes Google Play Billing for a paid daily pass.
+- Save/progression data is stored locally with `localStorage` in the web build and app storage in the packaged app context.
+- The game uses AdMob and UMP on Android.
+- The game includes optional rewarded ads and an optional paid entitlement.
 
-## 스토어 설문에서 보통 같이 답해야 하는 것
+## Policy Areas That Must Match The Shipping Build
 
-- 광고 포함 여부
-- 사용자 데이터 수집/공유 여부
-- 데이터 삭제 요청 처리 경로
-- 계정 생성 여부
-  - 현재 앱은 자체 계정 생성 기능 없음
-- 로그인 기능 여부
-  - 현재 앱은 로그인 기능 없음
+- Privacy policy must mention:
+  - local progression storage
+  - AdMob ad delivery / consent flow
+  - Google Play Billing purchase processing
+  - support contact
+- Google Play Data safety answers must reflect:
+  - ad / analytics style SDK data handling from AdMob
+  - purchase-related handling from Google Play Billing
+  - no first-party account system in the game itself
 
-## 현재 코드 기준 사실
+## Billing-Specific Notes
 
-- 저장은 로컬 `localStorage` 기반
-- 서버 계정 시스템 없음
-- 인앱 구매 없음
-- 광고는 AdMob 중심이며 포함 앱으로 출시 예정
-- UMP 동의 플로우 코드 포함
-- 개인정보처리방침 HTML 초안은 [privacy-policy.html](/D:/dev/game302/docs/release/privacy-policy.html)에 생성됨
-- GitHub Pages 공개용 짧은 경로는 [docs/privacy-policy.html](/D:/dev/game302/docs/privacy-policy.html)
+- Current paid product id: `daily_10_plays_pass`
+- Product concept: active pass adds `+10` plays per day
+- This is not a consumable coin pack in the current design.
+- If the shipped Play Console setup changes product type or benefits, docs and store text must be updated together.
 
-## 이 문서 작성 후 해야 할 일
+## Current Defaults
 
-1. 정책 URL 확정
-2. Play Console 데이터 보안 설문 작성
-3. AdMob Privacy & messaging 설정과 문구 연결
+- Support email: `young02hwi@gmail.com`
+- Public privacy policy target: [privacy-policy.html](/D:/dev/game302/docs/release/privacy-policy.html)
+- Short GitHub Pages path: [docs/privacy-policy.html](/D:/dev/game302/docs/privacy-policy.html)
+
+## Release TODO
+
+1. Update privacy policy text so ads + billing are both covered explicitly.
+2. Fill the final Play Console Data safety answers.
+3. Confirm whether any regional billing disclosures are needed for the chosen subscription setup.

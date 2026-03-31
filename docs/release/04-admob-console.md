@@ -1,27 +1,6 @@
 # AdMob Console
 
-코드는 거의 준비되어 있고, 실제 남은 핵심 블로커는 AdMob 콘솔 설정입니다.
-
-## 꼭 답해야 하는 항목
-
-- 현재 App ID를 그대로 유지할지 여부
-  - 현재 값: `ca-app-pub-4402708884038037~3332300646`
-- 광고 노출 국가/정책 대상
-- 아동 대상 여부
-- 개인정보 메시지 국가 범위
-- UMP Privacy & messaging 문구/옵션 구성
-- 실제 테스트 디바이스 목록 확보 여부
-
-## 현재 결정값
-
-- 광고는 포함 앱으로 출시
-- Android에서 다음 포맷을 사용
-  - rewarded
-  - interstitial
-  - banner
-  - native
-
-## 현재 코드에 연결된 Android 광고 unit
+## Current Android Ad Setup In Code
 
 - `app_open_launch`
 - `banner_meta_menu`
@@ -33,21 +12,33 @@
 - `rewarded_hint`
 - `rewarded_interstitial_transition`
 
-세부 ID는 [admob-setup.md](/D:/dev/game302/admob-setup.md)에 정리돼 있습니다.
+Real ids are tracked in [admob-setup.md](/D:/dev/game302/admob-setup.md).
 
-## 현재 남은 핵심 외부 블로커
+## Current Usage In Product Design
 
-- AdMob Privacy & messaging 설정이 완전히 끝나지 않으면 UMP가 `Publisher misconfiguration` 으로 실패할 수 있음
-- 실제 테스트 기기에서 9개 placement를 다시 검증해야 함
+- Daily reward claim
+- Daily play refill `+5 plays`
+- Hint fallback
+- Continue fallback
+- Extra moves fallback
+- Stage-break interstitial
+- Menu banner/native placements
 
-## 코드 반영 위치
+## Important Release Note
 
-- App ID: [strings.xml](/D:/dev/game302/android/app/src/main/res/values/strings.xml)
-- Android manifest meta-data: [AndroidManifest.xml](/D:/dev/game302/android/app/src/main/AndroidManifest.xml)
-- 웹/Android 광고 런타임: [AdManager.ts](/D:/dev/game302/src/game/AdManager.ts)
+- The same rewarded inventory currently covers both:
+  - daily reward claim
+  - daily play refill
 
-## 콘솔에서 끝나면 바로 할 일
+If production wants separate reporting for daily reward vs `+5 plays`, an additional rewarded unit should be created and wired later.
 
-1. clean emulator 재검증
-2. 실기기 test ad 검증
-3. release candidate 빌드
+## Known External Blocker
+
+- UMP / Privacy and messaging setup is still the main real-device blocker.
+- Until AdMob console messaging is configured correctly, Android can hit `Publisher misconfiguration`.
+
+## Release TODO
+
+1. Finish AdMob Privacy and messaging setup.
+2. Re-test all rewarded, interstitial, banner, and native placements on a real Android device.
+3. Confirm daily reward and daily play refill ad flows both pass policy review.

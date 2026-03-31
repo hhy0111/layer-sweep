@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { audioCueManifest, audioLoopManifest, CueTrackKey, getGameplayLoopKey, LoopTrackKey } from './data/audioManifest';
 
 const AUDIO_STORAGE_KEY = 'layer-sweep-audio-enabled-v1';
@@ -25,6 +26,7 @@ export class AudioManager {
   private activeLoopTrack: LoopTrackKey | null = null;
   private activeCueName: CueTrackKey | null = null;
   private activeCueAudio: HTMLAudioElement | null = null;
+  private readonly eagerPreloadEnabled = !(Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android');
 
   constructor() {
     this.enabled = this.loadEnabled();
@@ -122,10 +124,12 @@ export class AudioManager {
     for (const key of Object.keys(manifest) as T[]) {
       const definition = manifest[key];
       const audio = new Audio(definition.url);
-      audio.preload = 'auto';
+      audio.preload = this.eagerPreloadEnabled ? 'auto' : 'none';
       audio.loop = definition.loop;
       audio.volume = definition.volume;
-      audio.load();
+      if (this.eagerPreloadEnabled) {
+        audio.load();
+      }
       result[key] = audio;
     }
 

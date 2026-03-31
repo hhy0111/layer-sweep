@@ -7,6 +7,12 @@ import { GAME_HEIGHT, GAME_WIDTH } from './core/config';
 import { allImportedAssetUrls } from './data/assetManifest';
 import { AD_PLACEMENT_DEBUG_ACTIONS, type AdPlacementDebugAction } from './data/adDebugPlacements';
 import { LayerSweepAds } from './platform/layerSweepAdsPlugin';
+import {
+  ENABLE_AD_TESTING_TOOLS,
+  ENABLE_INTERNAL_DEBUG_TOOLS,
+  ENABLE_WEB_AUTOMATION_HOOKS,
+  IS_SHIPPING_NATIVE_BUILD
+} from './runtimeConfig';
 
 export class GameApp {
   private app!: Application;
@@ -22,15 +28,20 @@ export class GameApp {
   constructor(private readonly rootElement: HTMLElement) {}
 
   async init(): Promise<void> {
-    await this.ensureAdMobDebugDefaults();
+    await this.configureAndroidRuntimeEnvironment();
     this.reportBootStage('create-application');
+    const isNativeAndroid = this.isNativeAndroid();
+    const resolution = this.getPreferredResolution();
     this.app = new Application({
       width: GAME_WIDTH,
       height: GAME_HEIGHT,
-      backgroundAlpha: 0,
-      antialias: true,
+      backgroundColor: 0xefe8d9,
+      backgroundAlpha: isNativeAndroid ? 1 : 0,
+      antialias: !isNativeAndroid,
       autoDensity: true,
-      resolution: window.devicePixelRatio || 1
+      resolution,
+      useContextAlpha: isNativeAndroid ? false : undefined,
+      powerPreference: isNativeAndroid ? 'low-power' : 'default'
     });
 
     this.app.ticker.stop();
@@ -60,7 +71,7 @@ export class GameApp {
       onRunAdPlacementTest: (placement: AdPlacementDebugAction) => {
         void this.gameManager.runAdPlacementTest(placement);
       },
-      isAdPlacementTestInputEnabled: () => window.localStorage.getItem('admob_testing') === '1',
+      isAdPlacementTestInputEnabled: () => ENABLE_AD_TESTING_TOOLS && window.localStorage.getItem('admob_testing') === '1',
       onFullscreen: () => {
         void this.toggleFullscreen();
       }
@@ -75,20 +86,27 @@ export class GameApp {
     await this.gameManager.init();
 
     this.reportBootStage('hooks-ready');
-    window.render_game_to_text = () => this.gameManager.renderGameToText();
-    window.render_audio_debug = () => this.gameManager.getAudioDebugState();
-    window.render_ad_debug = () => this.gameManager.getAdDebugState();
-    window.run_ad_placement_test = (placement: AdPlacementDebugAction) => this.gameManager.runAdPlacementTest(placement);
-    window.show_ad_privacy_options = () => this.gameManager.showAdPrivacyOptions();
-    window.reset_admob_consent = () => this.gameManager.resetAdConsentForDebug();
-    window.set_admob_debug_config = (config) => {
-      this.applyAdMobDebugConfig(config);
-      return this.gameManager.getAdDebugState();
-    };
-    window.advanceTime = (ms: number) => this.advanceTime(ms);
-    window.__LAYER_PUZZLE__ = this;
-    window.__AD_MOB_DEBUG_CONFIG__ = this.readAdMobDebugConfig();
-    this.startPendingAdPlacementAutomationPolling();
+    if (ENABLE_WEB_AUTOMATION_HOOKS) {
+      window.render_game_to_text = () => this.gameManager.renderGameToText();
+      window.advanceTime = (ms: number) => this.advanceTime(ms);
+      window.__LAYER_PUZZLE__ = this;
+    }
+    if (ENABLE_INTERNAL_DEBUG_TOOLS) {
+      window.render_audio_debug = () => this.gameManager.getAudioDebugState();
+      window.render_ad_debug = () => this.gameManager.getAdDebugState();
+      window.render_billing_debug = () => this.gameManager.getBillingDebugState();
+    }
+    if (ENABLE_AD_TESTING_TOOLS) {
+      window.run_ad_placement_test = (placement: AdPlacementDebugAction) => this.gameManager.runAdPlacementTest(placement);
+      window.show_ad_privacy_options = () => this.gameManager.showAdPrivacyOptions();
+      window.reset_admob_consent = () => this.gameManager.resetAdConsentForDebug();
+      window.set_admob_debug_config = (config) => {
+        this.applyAdMobDebugConfig(config);
+        return this.gameManager.getAdDebugState();
+      };
+      window.__AD_MOB_DEBUG_CONFIG__ = this.readAdMobDebugConfig();
+      this.startPendingAdPlacementAutomationPolling();
+    }
 
     this.reportBootStage('loop-start');
     this.lastFrameTime = performance.now();
@@ -101,8 +119,16 @@ export class GameApp {
   };
 
   private startLoop(): void {
+    const targetFrameDurationMs = this.getTargetFrameDurationMs();
+
     const tick = (timestamp: number): void => {
-      const deltaSeconds = Math.min(0.05, (timestamp - this.lastFrameTime) / 1000 || 0.016);
+      const elapsedMs = timestamp - this.lastFrameTime;
+      if (elapsedMs < targetFrameDurationMs) {
+        this.frameHandle = window.requestAnimationFrame(tick);
+        return;
+      }
+
+      const deltaSeconds = Math.min(0.05, elapsedMs / 1000 || 0.016);
       this.lastFrameTime = timestamp;
       this.gameManager.update(deltaSeconds);
       this.render();
@@ -139,25 +165,51 @@ export class GameApp {
   }
 
   private bindPointerInput(): void {
-    const canvas = this.app.view as HTMLCanvasElement;
-    canvas.addEventListener('pointerdown', (event) => {
+    this.app.stage.eventMode = 'static';
+    this.app.stage.hitArea = this.app.screen;
+    this.app.stage.on('pointerdown', (event) => {
       this.audioManager.handleUserGesture();
-      const point = this.toGamePoint(event.clientX, event.clientY);
+      const point = this.scene.toLocal(event.global);
       this.gameManager.handlePointer(point.x, point.y);
     });
   }
 
-  private toGamePoint(clientX: number, clientY: number): { x: number; y: number } {
-    const canvas = this.app.view as HTMLCanvasElement;
-    const rect = canvas.getBoundingClientRect();
-    const rendererX = ((clientX - rect.left) / rect.width) * this.app.renderer.width;
-    const rendererY = ((clientY - rect.top) / rect.height) * this.app.renderer.height;
-    const scale = this.scene.scale.x || 1;
+  private getPreferredResolution(): number {
+    const deviceResolution = window.devicePixelRatio || 1;
 
-    return {
-      x: (rendererX - this.scene.x) / scale,
-      y: (rendererY - this.scene.y) / scale
-    };
+    if (this.isNativeAndroid()) {
+      if (this.isAndroidEmulatorRuntime()) {
+        return Math.min(0.85, deviceResolution);
+      }
+
+      return Math.min(0.85, deviceResolution);
+    }
+
+    return Math.min(2, deviceResolution);
+  }
+
+  private getTargetFrameDurationMs(): number {
+    if (this.isNativeAndroid()) {
+      return this.isAndroidEmulatorRuntime() ? 1000 / 20 : 1000 / 30;
+    }
+
+    return 1000 / 60;
+  }
+
+  private isNativeAndroid(): boolean {
+    return Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
+  }
+
+  private isAndroidEmulatorRuntime(): boolean {
+    if (!this.isNativeAndroid()) {
+      return false;
+    }
+
+    try {
+      return window.localStorage.getItem('android_runtime_is_emulator') === '1';
+    } catch {
+      return false;
+    }
   }
 
   private async toggleFullscreen(): Promise<void> {
@@ -172,6 +224,10 @@ export class GameApp {
   }
 
   private applyAdMobDebugConfig(config: Partial<AdMobDebugConfig>): void {
+    if (!ENABLE_AD_TESTING_TOOLS) {
+      return;
+    }
+
     const current = this.readAdMobDebugConfig();
     const next = {
       ...current,
@@ -192,6 +248,16 @@ export class GameApp {
   }
 
   private readAdMobDebugConfig(): AdMobDebugConfig {
+    if (!ENABLE_AD_TESTING_TOOLS) {
+      return {
+        testing: false,
+        testDevices: [],
+        debugGeography: 'DISABLED',
+        underAgeOfConsent: false,
+        allowTestAdsWithoutConsent: false
+      };
+    }
+
     const testDevices = (window.localStorage.getItem('admob_test_devices') ?? '')
       .split(/[,\n\r\t ]+/)
       .map((value) => value.trim())
@@ -215,18 +281,25 @@ export class GameApp {
     console.info(`[boot] ${stage}`);
   }
 
-  private async ensureAdMobDebugDefaults(): Promise<void> {
+  private async configureAndroidRuntimeEnvironment(): Promise<void> {
     if (!(Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android')) {
-      return;
-    }
-
-    if (window.localStorage.getItem('admob_testing_force_off') === '1') {
       return;
     }
 
     try {
       const environment = await LayerSweepAds.getEnvironment();
-      if (!environment.isDebugBuild && !environment.isEmulator) {
+      window.localStorage.setItem('android_runtime_is_emulator', environment.isEmulator ? '1' : '0');
+
+      if (IS_SHIPPING_NATIVE_BUILD) {
+        this.clearAdMobDebugOverrides();
+        return;
+      }
+
+      if (window.localStorage.getItem('admob_testing_force_off') === '1') {
+        return;
+      }
+
+      if (!ENABLE_AD_TESTING_TOOLS || (!environment.isDebugBuild && !environment.isEmulator)) {
         return;
       }
 
@@ -246,7 +319,24 @@ export class GameApp {
     }
   }
 
+  private clearAdMobDebugOverrides(): void {
+    [
+      'admob_testing',
+      'admob_testing_force_off',
+      'admob_test_devices',
+      'admob_debug_geography',
+      'admob_under_age_of_consent',
+      'admob_allow_test_ads_without_consent'
+    ].forEach((key) => {
+      window.localStorage.removeItem(key);
+    });
+  }
+
   private startPendingAdPlacementAutomationPolling(): void {
+    if (!ENABLE_AD_TESTING_TOOLS) {
+      return;
+    }
+
     if (!(Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android')) {
       return;
     }
@@ -262,6 +352,10 @@ export class GameApp {
   }
 
   private async consumePendingAdPlacementAutomation(): Promise<void> {
+    if (!ENABLE_AD_TESTING_TOOLS) {
+      return;
+    }
+
     if (!(Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android')) {
       return;
     }

@@ -362,3 +362,259 @@
   - support/store languages `Korean, English`
   - release mode `staged rollout`
   - deployment track `production`
+
+## 2026-03-24
+
+- Expanded the playable stage catalog from `25` to `200`.
+- Added `scripts/generate_stage_expansion.mjs` so late-game content is generated deterministically from the existing stage object catalog instead of being hand-edited one file at a time.
+- The generator now writes:
+  - `public/stages/stage-026.json` through `public/stages/stage-200.json`
+  - refreshed `src/game/data/stageManifest.ts`
+- The generated pass uses 8 reusable late-game board templates with different dependency graphs:
+  - split reveal + linked gate
+  - divider gate
+  - twin stack
+  - stored gate
+  - obstacle crown
+  - twin linked bundles
+  - twin vault sequence
+  - cross-current reveal
+- Generation includes structural validation before files are written:
+  - duplicate object ids rejected
+  - missing dependency refs rejected
+  - incomplete linked groups rejected
+  - unsolvable dependency graphs rejected
+  - stages with insufficient move budgets rejected
+- Added `npm run generate:stages` to rerun the stage expansion script later.
+- Updated `src/game/UIManager.ts` stage navigation for the 200-stage menu:
+  - page label now shows the visible stage range
+  - added `<<` / `Prev` / `Next` / `>>` buttons so users can jump to the first or last page quickly
+- Verification after the 200-stage pass:
+  - `npm run generate:stages` passes
+  - stage file count is now `200`
+  - `npm run build` passes
+  - Vite build output remains chunk-split and successful
+  - official web-game Playwright client was rerun against the preview server and produced fresh artifacts under `output/web-game/stage1-200stage-regression/`
+  - an additional direct Playwright browser check confirmed fresh-save stage 1 start -> clear still works, `completedStageIds` includes `stage-001`, and `unlockedStageCount` becomes `2`
+- Current follow-up candidates after the content expansion:
+  - add batch browser verification for representative late pages such as stage `026`, `100`, `150`, and `200`
+  - consider chapter/jump UX beyond page buttons if the player needs faster non-linear browsing across 40 pages
+- Retuned the generated late-game stage pass so `stage-026` through `stage-200` now ramp by chapter instead of repeating a flat template band:
+  - chapter-specific template pools
+  - extra hidden chains
+  - extra final-lock key chains
+  - extra linked gates
+  - tighter move slack later in the catalog
+- Added a daily play system into saved progression:
+  - base `10` plays per day
+  - rewarded refill `+5` plays
+  - save fields `dailyPlayDate`, `dailyAttemptsUsed`, `dailyAdBundleClaims`
+  - progress version bumped from `3` to `4`
+- Added Google Play Billing scaffolding for the new daily-pass concept:
+  - TS bridge `src/game/platform/layerSweepBillingPlugin.ts`
+  - runtime manager `src/game/BillingManager.ts`
+  - manifest `src/game/data/billingManifest.ts`
+  - Android plugin `android/app/src/main/java/com/layersweep/game/LayerSweepBillingPlugin.java`
+  - Gradle dependency `com.android.billingclient:billing:8.0.0`
+- Updated menu/shop runtime UX for the new monetization loop:
+  - stage cards lock when daily plays are exhausted
+  - menu shows daily plays remaining
+  - rewarded `+5 plays` action is available from the menu after depletion
+  - shop now includes the `Daily Sweep Pass`
+  - `render_game_to_text()` now includes daily-play and billing state
+  - new debug hook `window.render_billing_debug()`
+- Release / handoff docs were refreshed to the new concept:
+  - `reboot-handoff.md`
+  - `docs/release/README.md`
+  - `docs/release/02-legal-and-policy.md`
+  - `docs/release/03-store-listing.md`
+  - `docs/release/04-admob-console.md`
+  - `docs/release/05-release-ops-and-qa.md`
+  - `docs/release/06-pre-release-status.md`
+  - `admob-setup.md`
+- Verification completed in this pass so far:
+  - `npm run generate:stages` passes
+  - stage-band inspection shows generated late-game complexity now climbs materially across 26~200
+  - `npm run build` passes after the daily-play / billing / UI changes
+- Remaining immediate follow-up from this pass:
+  - real Android device purchase validation against live Play Console products
+  - production AdMob / billing console setup
+- Additional verification completed after the first note above:
+  - `npm run android:sync` passes
+  - `android\\gradlew.bat assembleDebug` passes when `JAVA_HOME` points at Android Studio JBR (`C:\\Program Files\\Android\\Android Studio\\jbr`)
+  - added `scripts/verify_daily_play_flow.mjs`
+  - `scripts/verify_daily_play_flow.mjs` passes against preview output, covering:
+    - exhausted daily plays block stage start
+    - rewarded refill adds `+5` plays
+    - starting a stage spends one daily play
+    - Daily Sweep Pass purchase flips billing ownership on web simulation
+    - reload preserves the pass entitlement and updated daily totals
+  - official `develop-web-game` Playwright client was rerun against the preview server and produced fresh artifacts under `output/web-game/stage1-dailyplay-regression/`
+- Release bundle prep on 2026-03-25:
+  - `android\\gradlew.bat bundleRelease` passes when `JAVA_HOME` points at Android Studio JBR (`C:\\Program Files\\Android\\Android Studio\\jbr`)
+  - output AAB path: `android\\app\\build\\outputs\\bundle\\release\\app-release.aab`
+  - current repo still has no release keystore / `signingConfigs` setup, so this AAB is an unsigned release bundle
+  - intentionally did not sign with the default debug keystore because that would be a bad upload-key choice for Play Console
+- Stage HUD layout fix on 2026-03-25:
+  - moved the in-stage `Audio`, `Hint`, and `Retry` buttons into a dedicated top row in `src/game/UIManager.ts`
+  - increased the HUD card height and shifted the stage title, subtitle, and stat row downward so portrait captures keep the text clear
+  - widened title/subtitle wrap width for the stage HUD to better fit narrow mobile screenshots
+  - verification:
+    - `node --experimental-default-type=module ...web_game_playwright_client.js` reran successfully after the layout change
+    - `node scripts/verify_daily_play_flow.mjs http://127.0.0.1:5173/ output/web-game/ui-hud-fix-daily-flow` passes and produces `stage-started.png`
+    - Android debug build reinstalled on `Pixel_7_API_35`; `output/android-hud-fix-current-device.png` confirms the buttons sit above the title instead of overlapping it
+- Stage HUD micro-tweak on 2026-03-25:
+  - added an in-stage `Lobby` button to the top button row in `src/game/UIManager.ts`
+  - nudged the stage title, subtitle, and stat row slightly upward for a more balanced portrait composition
+  - verification:
+    - `node scripts/verify_daily_play_flow.mjs http://127.0.0.1:5173/ output/web-game/ui-hud-tweak-daily-flow` passes
+    - `output/web-game/ui-hud-tweak-daily-flow/stage-started.jpg` visually confirms the new `Lobby / Audio On / Hint / Retry` row with cleaner spacing
+    - Android debug build updated again on `Pixel_7_API_35`
+- Android emulator quality pass on 2026-03-25:
+  - root cause of the blurry emulator captures was the temporary Android Pixi cap in `src/game/GameApp.ts` that forced native Android to `resolution = 0.5`
+  - adjusted native Android renderer policy:
+    - emulator runtime now uses `resolution = 0.85`
+    - non-emulator Android keeps `resolution = 0.85`
+    - emulator frame cap raised from `5fps` to `20fps`
+    - non-emulator Android frame cap raised from `5fps` to `30fps`
+  - attempted `emulator = 1.0` first, but that regressed launch stability and kicked back to launcher; backed off to `0.85`
+  - verification:
+    - `npm run build` passes
+    - Android debug build reinstalls on `Pixel_7_API_35`
+    - launch reaches `[boot] ready` again without ANR
+    - fresh portrait capture saved at `output/android-quality-check.png` / `output/android-quality-check.jpg`
+- Android launcher icon swap on 2026-03-25:
+  - replaced the default Android launcher assets under `android/app/src/main/res/mipmap-*` with generated outputs from `docs/release/store-assets/layer-sweep-play-icon-1024.png`
+  - removed the edge-connected white canvas around the provided store icon before resizing so the installed app icon uses the actual Layer Sweep artwork instead of a white square placeholder
+  - regenerated `ic_launcher.png`, `ic_launcher_round.png`, and `ic_launcher_foreground.png` for all Android density buckets
+  - updated the adaptive icon background color in `android/app/src/main/res/values/ic_launcher_background.xml` to match the new artwork
+- Mobile menu layout cleanup on 2026-03-31:
+  - moved the menu top-row controls in `src/game/UIManager.ts` into a dedicated header band so `Help`, `Shop`, `Privacy`, `Ads QA`, and `Audio` no longer sit on top of the `Layer Sweep` title
+  - nudged the menu title / subtitle / summary block downward to create clean separation from the header controls on phone-sized screens
+  - set the Pixi application background color in `src/game/GameApp.ts` to the game's warm neutral so tall Android aspect ratios no longer show black letterbox bars around the scene
+  - verification:
+    - `npm run build` passes
+    - official `develop-web-game` Playwright client reran against the preview server and produced fresh captures under `output/web-game/menu-layout-check/`
+    - the first-run help overlay capture shows the header buttons separated cleanly above the title instead of overlapping it
+    - `npm run android:sync` and `android\\gradlew.bat assembleDebug` both pass after the layout change
+    - Android reinstall on `Pixel_7_API_35` completed, but adb screencap returned a black frame and focus bounced back to launcher again, so native visual confirmation remained less reliable than the browser capture on this pass
+- Menu header spacing pass on 2026-03-31:
+  - reworked the menu top section in `src/game/UIManager.ts` into a roomier header card plus a separate `Daily Cycle` / sponsored-offer row instead of stacking everything into one shallow strip
+  - reduced menu pagination from `5` to `4` stages per page so the top section can breathe on portrait phones without compressing the first stage cards
+  - tightened the top button row with slightly smaller `Help`, `Shop`, `Privacy`, `Ads QA`, and `Audio` buttons and more inset margins
+  - moved the menu native-offer frame in `src/game/data/adLayout.ts` to match the new upper-card composition
+  - shortened the page label text so pagination controls stay readable in portrait layout
+  - verification:
+    - `npm run build` passes
+    - `npm run android:sync` passes
+    - `android\\gradlew.bat assembleDebug` passes
+    - mobile browser capture with help dismissed saved to `output/web-game/menu-layout-mobile-page3.png`
+    - debug APK reinstalled and relaunched on `emulator-5556`
+- HUD audio button sizing fix on 2026-03-31:
+  - split the shared stage/menu audio control in `src/game/UIManager.ts` into `menuAudioButton` and `hudAudioButton` so the in-stage top row can keep the same `58px` height as `Lobby`, `Hint`, and `Retry`
+  - kept the menu header audio button at its slimmer `50px` height so the tighter menu top row still fits cleanly on portrait screens
+  - confirmed the `Ad +2 Moves` CTA is still a rewarded-ad trigger wired through `GameManager.requestExtraMoves()` and `AdManager.showRewardedExtraMoves()`, so it does not render as an inline banner or native-card ad
+  - verification:
+    - `npm run build` passes
+    - `android\\gradlew.bat assembleDebug` passes
+    - debug APK reinstalls on `emulator-5556`
+    - forced relaunch on `emulator-5556` returns `topResumedActivity` and `mFocusedApp` as `com.layersweep.game/.MainActivity`
+- Menu top-gap tightening on 2026-03-31:
+  - moved the menu top-row controls up in `src/game/UIManager.ts` by reducing `MENU_TOP_ROW_Y` from `48` to `32`
+  - pulled the menu overlay, title card, daily panel, pagination strip, ad status text, and stage-card stack upward together so the large blank area above the menu is roughly halved without changing the lower composition
+  - updated `src/game/data/adLayout.ts` so the native menu ad frame stays aligned with the shifted upper panels
+  - verification:
+    - `npm run android:sync` passes
+    - `android\\gradlew.bat assembleDebug` passes
+    - debug APK reinstalls on `emulator-5556`
+    - refreshed Android capture saved to `output/menu-top-gap-tightened.jpg`
+- Localization system and menu language selector on 2026-03-31:
+  - added `src/game/LocalizationManager.ts` plus `src/game/data/i18n.ts`, `src/game/data/i18nStageTitleBases.ts`, `src/game/data/i18nStaticTexts.ts`, `src/game/data/i18nStaticTextsUi.ts`, and `src/game/data/i18nStaticTextsContent.ts` to centralize UI text, stage titles, stage flavor text, object labels, billing copy, and ad/status copy into language packs
+  - introduced three selectable languages in the new menu `Options` panel: Korean (`ko`), English (`en`), and Japanese (`ja`), persisted in `localStorage` with browser-language fallback
+  - rewired `src/game/GameManager.ts`, `src/game/UIManager.ts`, `src/game/AdManager.ts`, and `src/game/BillingManager.ts` so visible game text resolves through the localization layer instead of scattered hardcoded UI strings
+  - fixed a runtime initialization bug in `src/game/BillingManager.ts` by delaying localized snapshot creation until after the constructor receives the `LocalizationManager`
+  - added a `refreshLocalizedChrome()` path in `src/game/UIManager.ts` so language changes also update persistent top-row buttons and the in-stage keyboard hint footer, not just rerendered menu cards
+  - filled the remaining missing static keys for purchase/ad labels and added the missing `Divider Draft` flavor translation in `src/game/data/i18nStaticTextsContent.ts`
+  - verification:
+    - `npm run build` passes
+    - `npm run android:sync` passes
+    - official `develop-web-game` Playwright client reran against the local Vite server with no console/page errors
+    - Korean initial/help capture saved under `output/web-game/localize-initial/`
+    - options-panel capture saved under `output/web-game/localize-options/`
+    - English menu capture saved under `output/web-game/localize-english/`
+    - Japanese menu capture saved under `output/web-game/localize-japanese/`
+    - English in-stage HUD capture saved under `output/web-game/localize-english-stage/`
+- Korean menu width pass and popup ad-overlay fix on 2026-03-31:
+  - widened the menu header, daily cycle card, navigation bar, stage cards, action buttons, and menu banner frame in `src/game/UIManager.ts` and `src/game/data/adLayout.ts` so Korean labels have more horizontal room instead of feeling pinched inside the portrait layout
+  - widened the top-right menu `Options` / `Audio` buttons in `src/game/UIManager.ts` so `오디오 켜짐` no longer presses against the button edge
+  - added `onMenuOverlayVisibilityChange` plumbing between `src/game/UIManager.ts` and `src/game/GameManager.ts` so help/shop/options/ads-QA overlays explicitly hide Android menu placements while open
+  - serialized menu placement show/hide operations in `src/game/GameManager.ts` so rapid overlay toggles cannot leave a native AdMob banner above the popup because of async race conditions
+  - verification:
+    - `npm run build` passes
+    - `npm run android:sync` passes
+    - `android\\gradlew.bat assembleDebug` passes
+    - refreshed Korean browser capture saved under `output/web-game/localize-korean-menu/`
+    - debug APK reinstall on `emulator-5554` succeeds
+    - relaunch on `emulator-5554` returns `mCurrentFocus` and `mFocusedApp` as `com.layersweep.game/.MainActivity`
+- Result popup dynamic layout pass on 2026-03-31:
+  - replaced the fixed result-modal coordinates in `src/game/UIManager.ts` with a content-driven layout so the clear/fail popup grows around the localized title, subtitle, rewarded-bonus CTA, and bottom action buttons instead of assuming short English copy
+  - widened the result panel and bonus CTA, then stacked the bonus button and action row using measured text height so Korean clear text no longer collides with `다음으로 광고 보너스 +20C`
+  - browser verification used the official `develop-web-game` Playwright client plus a direct Korean result-overlay injection against the preview build; artifacts are under `output/web-game/result-modal-layout-client/` and `output/web-game/result-modal-layout-check/`
+  - the measured Korean clear overlay now leaves visible gaps between subtitle, bonus CTA, and the bottom action row (`subtitle bottom ~= 373.5`, `bonus top ~= 389.25`, `action row top ~= 433.125`)
+  - Windows kept locking files inside `dist/`, so Android asset refresh was completed by building to `dist-temp/` and copying the output directly into `android/app/src/main/assets/public/` before rebuilding the debug APK
+  - verification:
+    - `npm run build` passes
+    - preview-server screenshot saved to `output/web-game/result-modal-layout-check/shot-0.png`
+    - browser layout dump saved to `output/web-game/result-modal-layout-check/layout-check.json`
+    - debug APK rebuilt with Android Studio `jbr` as `JAVA_HOME`
+    - relaunch on `emulator-5554` returns `mCurrentFocus` and `mFocusedApp` as `com.layersweep.game/.MainActivity`
+- Difficulty / monetization pressure pass on 2026-03-31:
+  - identified the core design issue in `src/game/GameManager.ts`: failed probes (`locked`, `obstacle`, `linked-blocked`) cost nothing, so brute-force tapping was always optimal and hints / +2 moves / continues felt optional
+  - added a `careful mode` rule from stage 6 onward in `src/game/GameManager.ts`; blocked or premature taps now consume `1` move, increment a per-run mistake counter, update the HUD immediately, and can fail the stage if they exhaust the move budget
+  - added a `sharp clear` reward path in `src/game/GameManager.ts`; clears with no mistakes, no hints, no continue, and no extra-move use now grant an extra coin bonus that scales with goal count and remaining moves, so thoughtful play feeds the shop economy instead of only relying on rewarded ads
+  - exposed the new pressure state in `render_game_to_text` / debug output (`carefulModeActive`, `invalidTapPenalty`, `mistakeCount`, `hintUsedThisStage`, `sharpClearBonusPreview`) so automated checks can confirm the rule set
+  - updated the help overlay in `src/game/UIManager.ts` to explain the new `careful boards punish probing` rule and repositioned the meta section around saved boosts / daily plays so the monetization loop now matches the actual gameplay pressure
+  - browser verification:
+    - official `develop-web-game` Playwright client rerun saved fresh output under `output/web-game/difficulty-pass-client/`
+    - direct Playwright verification against stage 6 confirmed a locked-jar tap drops moves from `8` to `7` and raises `mistakeCount` from `0` to `1`
+    - a clean stage-6 clear now ends with `coins = 26`, `sharpClearBonusPreview = 12`, and the Korean result subtitle includes `정밀 클리어 +12C.`
+    - artifacts saved under `output/web-game/difficulty-pass-check-direct/`, including `stage6-after-locked-tap.json` and `stage6-clean-clear.png`
+  - Android verification:
+    - `npx tsc --noEmit` passes
+    - `npx vite build --outDir dist-temp-difficulty` passes
+    - refreshed web assets were copied into `android/app/src/main/assets/public/`
+    - `android\\gradlew.bat assembleDebug` passes with Android Studio `jbr`
+    - debug APK reinstalls on `emulator-5554`
+    - forced relaunch returns `mFocusedApp` as `com.layersweep.game/.MainActivity` after the launcher briefly reclaimed focus
+- Release hardening and signed Android release prep on 2026-03-31:
+  - added `src/game/runtimeConfig.ts` so native Android production builds now disable internal debug hooks, Ads QA controls, AdMob testing overrides, keyboard debug shortcuts, and emulator-only billing simulation while keeping browser automation hooks available for web QA
+  - updated `src/game/GameApp.ts`, `src/game/AdManager.ts`, `src/game/BillingManager.ts`, `src/game/InputManager.ts`, `src/game/GameManager.ts`, and `src/game/UIManager.ts` to respect the release gates:
+    - native release no longer auto-enables `admob_testing`
+    - native release clears leftover AdMob debug override storage on boot
+    - menu ad testing labels / Ads QA panel stay hidden in release
+    - debug JSON hooks are no longer exposed on native release
+    - keyboard debug/control footer is hidden in native release
+  - corrected the remaining careful-mode helper strings in `src/game/GameManager.ts` and `src/game/UIManager.ts` so Korean/Japanese release copy is no longer mojibake in the help overlay and result labels
+  - hardened Android release settings:
+    - `android/app/build.gradle`: conditional release signing config, `minifyEnabled true`, `shrinkResources true`, `debuggable false`, `versionName "1.0.0"`
+    - `android/app/src/main/AndroidManifest.xml`: `allowBackup="false"` and `usesCleartextTraffic="false"`
+    - `android/variables.gradle`: pinned `play-services-ads` from `24.7.+` to `24.7.0`
+    - `.gitignore`: ignore `android/keystore.properties` and local `keystore/`
+    - `android/keystore.properties.example`: added template for future reconfiguration
+  - generated a real local upload keystore for this workspace:
+    - keystore path: `keystore/layer-sweep-upload.jks`
+    - signing config file: `android/keystore.properties`
+    - DN: `CN=AppStudioOn, OU=Game302, O=AppStudioOn, L=Seoul, ST=Seoul, C=KR`
+    - certificate SHA-256: `010d3953c63c8ec1804e08b14d5fe4816decec35c3aa40cd9f4abcc91d51c23a`
+  - verification:
+    - `npx tsc --noEmit` passes
+    - `npx vite build --outDir dist-release-check` passes
+    - official `develop-web-game` Playwright client rerun against the production bundle on a clean Python static server
+    - verified screenshot saved to `output/web-game/release-hardening-check-2/shot-0.png`
+    - verified state dump saved to `output/web-game/release-hardening-check-2/state-0.json`
+    - refreshed Android web assets copied into `android/app/src/main/assets/public/`
+    - `android\\gradlew.bat assembleRelease --console plain` passes
+    - `android\\gradlew.bat bundleRelease --console plain` passes
+    - signed outputs:
+      - `android/app/build/outputs/apk/release/app-release.apk`
+      - `android/app/build/outputs/bundle/release/app-release.aab`

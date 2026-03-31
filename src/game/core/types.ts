@@ -58,6 +58,9 @@ export interface GameProgressData {
   collectedItemIds: string[];
   lastDailyRewardDate: string | null;
   dailyRewardStreak: number;
+  dailyPlayDate: string | null;
+  dailyAttemptsUsed: number;
+  dailyAdBundleClaims: number;
 }
 
 export interface StageClearProgressResult {
@@ -74,6 +77,29 @@ export interface DailyRewardStatus {
 
 export interface DailyRewardClaimResult extends DailyRewardStatus {
   claimed: boolean;
+  progress: GameProgressData;
+}
+
+export interface DailyPlayStatus {
+  dateKey: string;
+  baseAttempts: number;
+  paidBonusAttempts: number;
+  adBundleClaims: number;
+  adBonusAttempts: number;
+  attemptsUsed: number;
+  totalAttempts: number;
+  attemptsRemaining: number;
+  canSpendAttempt: boolean;
+}
+
+export interface DailyPlaySpendResult extends DailyPlayStatus {
+  success: boolean;
+  progress: GameProgressData;
+}
+
+export interface DailyPlayBundleClaimResult extends DailyPlayStatus {
+  claimed: boolean;
+  bundleSize: number;
   progress: GameProgressData;
 }
 
